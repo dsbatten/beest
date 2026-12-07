@@ -80,8 +80,8 @@ def descriptions(data):
         pct = round((1 - net_intensity(now) / net_intensity(then)) * 100)
         d["intensity.html"] = (f"Bitcoin's net carbon intensity on {day}: {net_intensity(now):.0f} gCO2e/kWh, "
                                f"{'down' if pct >= 0 else 'up'} {abs(pct)}% in seven years. Live daily chart from BEEST 2, by Daniel Batten.")
-    d["sustainable.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources. "
-                             "Live daily chart from BEEST 2, by Daniel Batten.")
+    d["sustainable.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources: "
+                             "renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.")
     if now.get("price_usd") and first.get("price_usd"):
         d["since-2019.html"] = (f"Since 1 Sep 2019, Bitcoin's hashrate has grown {now['hashrate_ehs_7d'] / first['hashrate_ehs_7d']:.1f}x "
                                 f"and its price {now['price_usd'] / first['price_usd']:.1f}x, while net emissions have stayed "
@@ -89,11 +89,24 @@ def descriptions(data):
     return d
 
 
+def titles(data):
+    """The search title for pages whose title carries the day's figure.
+
+    People search for the share by year ("bitcoin mining renewable energy share 2025"), so the
+    sustainable-energy page's title states the year and the figure, and says what the figure counts.
+    """
+    now = data["rows"][-1]
+    year = data["generated"][:4]
+    return {"sustainable.html": (f"Bitcoin mining sustainable energy share {year}: "
+                                 f"{100 * now['clean_share']:.1f}% (renewables and nuclear)")}
+
+
 def main():
     data = json.load(open("history.json"))
     updated = fmt_date(data["generated"])
     texts = latest_texts(data)
     descs = descriptions(data)
+    heads = titles(data)
     for page in ["index.html", "intensity.html", "mitigated.html", "sustainable.html", "since-2019.html"]:
         html = open(page).read()
         # The update date, so the static page no longer shows a dash before the chart's code runs.
@@ -108,6 +121,11 @@ def main():
             desc = descs[page].replace('"', "&quot;")
             for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
                 html = re.sub(r'<meta ' + attr + r' content="[^"]*">', f'<meta {attr} content="{desc}">', html, count=1)
+        if page in heads:
+            head = heads[page].replace('"', "&quot;")
+            html = re.sub(r'<title>[^<]*</title>', f'<title>{head}</title>', html, count=1)
+            for attr in ('property="og:title"', 'name="twitter:title"'):
+                html = re.sub(r'<meta ' + attr + r' content="[^"]*">', f'<meta {attr} content="{head}">', html, count=1)
         # The dataset label's last-modified date follows the data.
         html = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{data["generated"]}"', html, count=1)
         open(page, "w").write(html)
