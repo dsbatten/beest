@@ -54,7 +54,8 @@
     };
     const config = { responsive: true, displaylogo: false, displayModeBar: !narrow, scrollZoom: false, doubleClick: narrow ? false : "reset",
       modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d", "toggleSpikelines"], toImageButtonOptions: { filename: spec.file, scale: 2 } };
-    // Today's figure, drawn large on the chart for screenshots. Hidden until the reader switches it on from the toolbar.
+    // Today's figure, drawn large on the chart for screenshots. Off until the reader switches it on from the
+    // toolbar, unless the page asks for it up front (labelOn, or a spec.toggle with defaultOn).
     let label = null;
     if (spec.label && window.beestLabel) { const L = spec.label(rows);
       if (L) { label = window.beestLabel(Array.isArray(L.big) ? L.big.map((l) => ({ text: l.text, color: css(l.color) })) : L.big, L.small, css(L.color), narrow, css, L.y, { size: L.size, smallFirst: L.smallFirst });
@@ -63,7 +64,7 @@
     // brings into view, and a hook for anything outside the plot, such as the page title.
     const tog = spec.toggle ? spec.toggle(rows, css, narrow) : null;
     // A switch can start switched on (defaultOn); after the first render the reader's choice is kept.
-    if (window.__beestLabelOn === undefined) window.__beestLabelOn = !!(tog && tog.defaultOn);
+    if (window.__beestLabelOn === undefined) window.__beestLabelOn = !!((tog && tog.defaultOn) || spec.labelOn);
     const on = window.__beestLabelOn;
     const annFor = (state) => state ? (tog ? tog.annotations : (label ? [label] : [])) : [];
     layout.annotations = annFor(on);

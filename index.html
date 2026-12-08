@@ -141,6 +141,8 @@
 <script>
 window.ESG = {
   file: "beest2-bitcoin-mining-sustainable-energy",
+  // The sustainable share is the headline figure of this chart, so it is drawn on the plot from the start.
+  labelOn: true,
   traces: (rows, css, lw) => [
     { name: "Sustainable energy share", y: rows.map((r) => 100 * r.clean_share), line: { color: css("--gas"), width: lw(2.2) },
       hovertemplate: "%{y:.1f}%<extra>Sustainable energy share</extra>" },
