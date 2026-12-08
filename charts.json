@@ -1,7 +1,13 @@
 [
  {
-  "title": "Emissions",
+  "title": "Sustainable",
   "file": "index.html",
+  "icon": "leaf",
+  "description": "Share of mining power from renewables and nuclear"
+ },
+ {
+  "title": "Emissions",
+  "file": "emissions.html",
   "icon": "leaf",
   "description": "Bitcoin network total, mitigated and net emissions since 2019"
  },
@@ -16,12 +22,6 @@
   "file": "intensity.html",
   "icon": "leaf",
   "description": "Total and net emissions per kWh consumed"
- },
- {
-  "title": "Sustainable",
-  "file": "sustainable.html",
-  "icon": "leaf",
-  "description": "Share of mining power from renewables and nuclear"
  },
  {
   "title": "Growth",

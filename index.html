@@ -2,10 +2,10 @@
 <html lang="en"><head><link rel="canonical" href="https://batcoinz.com/beest/"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192"><link rel="apple-touch-icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bitcoin emissions and energy consumption, live | BEEST 2</title>
-<meta name="description" content="Bitcoin's net emissions on 8 Dec 2026: 36.7 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
-<meta property="og:title" content="Bitcoin emissions and energy consumption, live | BEEST 2">
-<meta property="og:description" content="Bitcoin's net emissions on 8 Dec 2026: 36.7 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
+<title>Bitcoin mining sustainable energy share 2026: 60.8% (renewables and nuclear)</title>
+<meta name="description" content="On 8 Dec 2026, 60.8% of Bitcoin mining power came from sustainable sources: renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.">
+<meta property="og:title" content="Bitcoin mining sustainable energy share 2026: 60.8% (renewables and nuclear)">
+<meta property="og:description" content="On 8 Dec 2026, 60.8% of Bitcoin mining power came from sustainable sources: renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
@@ -13,19 +13,19 @@
 <!-- seo:start -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://batcoinz.com/beest/">
-<meta property="og:image" content="https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-emissions.jpg">
+<meta property="og:image" content="https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-sustainable.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Line chart of Bitcoin network total and net emissions since September 2019">
+<meta property="og:image:alt" content="Line chart of the share of Bitcoin mining powered by sustainable energy since September 2019">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bitcoin emissions and energy consumption, live | BEEST 2">
-<meta name="twitter:description" content="Bitcoin's net emissions on 8 Dec 2026: 36.7 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
-<meta name="twitter:image" content="https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-emissions.jpg">
-<script type="application/ld+json" id="beest-ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "Bitcoin network emissions (BEEST 2)", "description": "Daily estimate of the Bitcoin network's electricity use and its total, mitigated and net greenhouse gas emissions in MtCO2e a year, from September 2019, built from hashrate, fleet efficiency, the mining energy mix and flare-gas methane mitigation.", "url": "https://batcoinz.com/beest/", "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://danielbatten.co/"}, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"}, "isAccessibleForFree": true, "temporalCoverage": "2019-09-01/..", "dateModified": "2026-12-08", "variableMeasured": ["Bitcoin network electricity use (TWh a year)", "Total emissions (MtCO2e a year)", "Emissions mitigated by flare-gas mining (MtCO2e a year)", "Net emissions (MtCO2e a year)"], "isPartOf": {"@type": "WebSite", "name": "BEEST 2: Bitcoin Energy & Emissions Sustainability Tracker", "url": "https://batcoinz.com/beest/"}, "isBasedOn": ["https://ccaf.io/", "https://mempool.space/", "https://ember-energy.org/", "https://coinmetrics.io/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://batcoinz.com/beest/history.json"}], "image": "https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-emissions.jpg"}</script>
+<meta name="twitter:title" content="Bitcoin mining sustainable energy share 2026: 60.8% (renewables and nuclear)">
+<meta name="twitter:description" content="On 8 Dec 2026, 60.8% of Bitcoin mining power came from sustainable sources: renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.">
+<meta name="twitter:image" content="https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-sustainable.jpg">
+<script type="application/ld+json" id="beest-ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "Bitcoin mining sustainable energy share (BEEST 2)", "description": "Daily share of Bitcoin mining power from sustainable sources, from September 2019.", "url": "https://batcoinz.com/beest/sustainable.html", "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://danielbatten.co/"}, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"}, "isAccessibleForFree": true, "temporalCoverage": "2019-09-01/..", "dateModified": "2026-12-08", "variableMeasured": ["Sustainable energy share of mining power (%)"], "isPartOf": {"@type": "WebSite", "name": "BEEST 2: Bitcoin Energy & Emissions Sustainability Tracker", "url": "https://batcoinz.com/beest/"}, "isBasedOn": ["https://ccaf.io/", "https://mempool.space/", "https://ember-energy.org/", "https://coinmetrics.io/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://batcoinz.com/beest/history.json"}], "image": "https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-sustainable.jpg"}</script>
 <!-- seo:end -->
 </head><body>
 <style>
-  /* Layout: navy canvas in the woocharts manner. Centred light headline, one line of sources beneath it, one Plotly chart with three overlaid axes and a clickable legend, a footnote. Single-theme by design. */
+  /* Layout: navy canvas in the woocharts manner. Centred light headline, one line of sources beneath it, one Plotly chart and a clickable legend, a footnote. Single-theme by design. */
   :root {
     --bg: #092142;
     --ink: #EEEEEE;
@@ -113,137 +113,54 @@
 
 <div class="site">
 <div class="wrap">
-  <h1>Bitcoin Network Emissions</h1>
+  <h1>Bitcoin Mining: Usage of Sustainable Energy</h1>
   <div class="source" id="source">
     <b>author:</b> <a href="https://x.com/dsbatten" target="_blank" rel="noopener">@dsbatten</a> <span class="sep">|</span>
     <b>source:</b> <a href="methodology.html" target="_blank" rel="noopener">BEEST 2</a> <span class="sep">|</span>
-    <b>data:</b> <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/" target="_blank" rel="noopener">Cambridge CCAF</a>, <a href="https://hashrateindex.com/blog/luxor-hashrate-lookback-series-july-2026/" target="_blank" rel="noopener">Luxor</a>, <a href="https://mempool.space/docs/api/rest#get-mining-hashrate" target="_blank" rel="noopener">mempool.space</a>, <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a>, <a href="https://ember-energy.org/data/monthly-electricity-data/" target="_blank" rel="noopener">Ember</a>, <a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics</a>
-    <span class="sep">|</span> <b>updated:</b> <span id="updated">8 Dec 2026</span><br><b>latest:</b> <span id="latest">net emissions 36.7 MtCO2e a year, down 2.9% vs 8 Dec 2019</span>
+    <b>data:</b> <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/" target="_blank" rel="noopener">Cambridge CCAF</a>, <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a>, <a href="https://ember-energy.org/data/monthly-electricity-data/" target="_blank" rel="noopener">Ember</a>, <a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics</a>
+    <span class="sep">|</span> <b>updated:</b> <span id="updated">8 Dec 2026</span><br><b>latest:</b> <span id="latest">sustainable energy share 60.8%</span>
   </div>
 
-  <div id="chart" role="img" aria-label="Bitcoin network total, mitigated and net emissions in MtCO2e a year since September 2019, with network hashrate and bitcoin price on their own axes"></div>
+  <div id="chart" role="img" aria-label="Share of Bitcoin mining powered by sustainable energy (renewables and nuclear) since September 2019, with bitcoin price on its own axis"></div>
 
   <div class="status" id="status" hidden></div>
   <hr class="notes-rule">
   <section class="notes" aria-label="Chart notes">
-    <h3>Bitcoin Network Emissions</h3>
-    <p>BEEST 2 (Bitcoin Energy & Emissions Sustainability Tracker) is my tracker of the Bitcoin network's emissions, updated daily since September 2019. It shows total emissions from the electricity the network uses, the methane miners destroy at oil-well flares, and the net of the two. Hashrate and BTC price sit on their own faint scales for context. I set out every input and its source in the full <a href="methodology.html" target="_blank" rel="noopener">methodology</a>; here is the short version.</p>
+    <h3>Bitcoin Mining: Usage of Sustainable Energy</h3>
+    <p>In this chart I track the share of mining power that comes from sustainable energy: renewables (hydro, wind, solar and other) plus nuclear. That is the definition Cambridge uses: its 52.4% sustainable share is 42.6% renewables plus 9.8% nuclear (<a href="https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf#page=67" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, April 2025</a>, page 67).</p>
     <ul>
-      <li><b>The story this chart tells</b>Since September 2019, the computing power securing Bitcoin has grown more than tenfold. Net emissions have stayed statistically static. Along the way they dropped to about 16 Mt in mid-2021, when China banned mining. Two changes kept them static. Mining machines now use about a quarter of the energy they needed in 2019 for the same work. And each kilowatt-hour the network uses produces less than half the emissions it did then, due to the network using more sustainable energy sources.</li>
-      <li><b>Why most of Bitcoin's emissions are indirect</b>Bitcoin mining connected to the grid (91.9% of the network) has no direct emissions, because it uses electricity, not fossil fuels, for power. Like electric vehicles, when that electricity comes from non-sustainable sources, there are indirect emissions (also called scope 2 emissions). This chart measures those, plus the emissions from off-grid sites that generate their own power from gas.</li>
-      <li><b>How I calculate it</b>Each day I multiply the network's hashrate (7-day average) by the fleet's efficiency to get electricity use (<a href="methodology.html#hashrate" target="_blank" rel="noopener">hashrate</a>, <a href="methodology.html#network-efficiency-jth" target="_blank" rel="noopener">network efficiency</a>). I multiply that by the carbon intensity of the mining energy mix to get total emissions (<a href="methodology.html#carbon-intensity" target="_blank" rel="noopener">carbon intensity</a>), then subtract the methane destroyed at flare sites to get net emissions (<a href="methodology.html#emission-mitigation-flare" target="_blank" rel="noopener">emission mitigation</a>).</li>
-      <li><b>Fleet efficiency</b>I estimate the network runs at ~19.3 J/TH at the facility meter in November 2026, within a range of 17.3 to 22.2 depending on the assumptions. I built that figure from Luxor's and Cambridge's 2026 fleet data (<a href="methodology.html#network-efficiency-jth" target="_blank" rel="noopener">how the efficiency figure is built</a>).</li>
-      <li><b>Energy mix</b>I start from Cambridge's December 2025 survey, which puts the mining mix at 59.4% low-carbon and 252 gCO2e/kWh. Since then I move the grid-connected part with the world grid each month (<a href="methodology.html#grid-greening-since-december-2025" target="_blank" rel="noopener">grid greening</a>).</li>
-      <li><b>Methane</b>I use Cambridge's figure for its 44 flare-gas respondents: 4.69 MtCO2e a year destroyed, on the 20-year warming potential of methane and the field-measured 91.1% flare destruction efficiency (<a href="methodology.html#emission-mitigation-flare" target="_blank" rel="noopener">emission mitigation</a>).</li>
-      <li><b>Before December 2025</b>I built the series back to September 2019 from <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a> and Cambridge's survey points (<a href="methodology.html#history-before-december-2025" target="_blank" rel="noopener">history before December 2025</a>). I first published BEEST 1's figures in February 2023 (<a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1 write-up</a>), and the dynamic BEEST 1 charts I built with Willy Woo went public on 7 March 2023.</li>
-      <li><b>Why the chart slightly overestimates emissions</b>Three of my inputs come from surveys that are only refreshed every so often: how efficient the mining fleet is, how much mining runs on new low-carbon sites, and how much flare gas miners destroy. All three keep improving between surveys, and the chart only catches up when the next survey lands. Because of that lag, I expect the chart to show net emissions slightly higher than they really are, and by a little more the longer it has been since the last survey (<a href="methodology.html#direction-of-drift" target="_blank" rel="noopener">the lag effect</a>, <a href="methodology.html#limitations-and-what-would-tighten-them" target="_blank" rel="noopener">limitations</a>).</li>
-      <li><b>Sources</b><ul><li>Hashrate, 7-day average: <a href="https://mempool.space/docs/api/rest#get-mining-hashrate" target="_blank" rel="noopener">mempool.space</a></li><li>Fleet efficiency: <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, 2nd edition, preliminary results</a> (20.8 J/TH, December 2025 survey) and <a href="https://hashrateindex.com/blog/luxor-hashrate-lookback-series-july-2026/" target="_blank" rel="noopener">Luxor Hashrate Lookback, July 2026</a>; before December 2025, Cambridge's survey points with the <a href="https://ccaf.io/cbnsi/cbeci" target="_blank" rel="noopener">CBECI</a> hardware-efficiency series between them</li><li>Carbon intensity: <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a> (September 2019 to October 2024) and <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, 2nd edition, preliminary results</a> (252 gCO2e/kWh, December 2025)</li><li>Grid greening from December 2025: <a href="https://ember-energy.org/data/monthly-electricity-data/" target="_blank" rel="noopener">Ember monthly electricity data</a>, with the on-grid share from <a href="https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, April 2025</a></li><li>Flare-gas mitigation: <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, 2nd edition, preliminary results</a> (4.69 MtCO2e a year from 44 respondents) and, before December 2025, <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a></li><li>Flare efficiency, 91.1%: <a href="https://www.science.org/doi/10.1126/science.abq0385" target="_blank" rel="noopener">Plant et al. 2022, Science</a>; warming potential of methane over 20 years: <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/" target="_blank" rel="noopener">IPCC AR6, Chapter 7</a></li><li>BTC price: <a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics</a></li></ul></li>
+      <li><b>The story this chart tells</b>In September 2019, just over a third of the energy used to mine Bitcoin came from sustainable sources. By February 2023 it had passed 50%, and today it is above 60%. The world grid, by comparison, used 42.9% sustainable energy in 2025. So Bitcoin mining now runs on a significantly higher share of sustainable energy than the world grid does.</li>
+      <li><b>Cambridge's figure is a snapshot</b>Cambridge's 59.4% comes from a single survey, in December 2025. Since then I move the grid-connected part of mining (91.9%) with the world grid's clean share, and hold off-grid mining as surveyed (<a href="methodology.html#grid-greening-since-december-2025" target="_blank" rel="noopener">Grid greening</a>). The world grid's clean share rose by ~1.1 percentage points a year from 2019 to 2025 (36.5% to 42.9%), by 1.5 points in the 12 months to September 2026, and by 1.0 point since the Cambridge survey (~1.3 a year). At the long-run pace that adds ~1.4 percentage points a year to the mining share until Cambridge's next survey resets it. So far it has moved from 59.4% to 60.6%. New mining sites built on clean power won't show up until that next survey.</li>
+      <li><b>Before December 2025</b>Before December 2025 I use <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a>'s clean-energy share, with straight lines between its dated points, then a straight line to Cambridge's 59.4%.</li>
+      <li><b>The points on the chart</b>The white diamonds are Cambridge's own estimates: 52.4%, from its survey of mining firms as of June 2024 (published April 2025), and 59.4% in December 2025. The orange dots are BEEST 1's estimates. The first marks February 2023, when I first reported that Bitcoin mining had passed 50% sustainable energy, at 52.6% (<a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1 write-up</a>). The second is 58.8% for November 2026, from a model last tuned in October 2024.</li>
+      <li><b>Sources</b><ul><li>Clean-energy share: <a href="https://batcoinz.com/beest-methodology/" target="_blank" rel="noopener">BEEST 1</a> (September 2019 to October 2024; 52.6% in February 2023; 58.8% for November 2026) and <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, 2nd edition, preliminary results</a> (59.4% low-carbon, December 2025)</li><li>Cambridge's survey estimate as of June 2024 (52.4%: 42.6% renewables, 9.8% nuclear): <a href="https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf#page=67" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, April 2025</a></li><li>World grid clean share from December 2025: <a href="https://ember-energy.org/data/monthly-electricity-data/" target="_blank" rel="noopener">Ember monthly electricity data</a></li><li>On-grid share (8.1% of mining power off-grid, 0.51 GW of it on flare gas): <a href="https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf" target="_blank" rel="noopener">Cambridge Digital Mining Industry Report, April 2025</a></li><li>BTC price: <a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics</a></li></ul></li>
     </ul>
   </section>
 </div>
 
-<script src="label.js"></script>
 <script>
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const MINUS = "−";
-
-  function render(data) {
-    const rows = data.rows;
-    const x = rows.map((r) => r.date);
-    const upd = new Date(data.generated + "T00:00:00Z");
-    $("updated").textContent = upd.getUTCDate() + " " + MONTHS[upd.getUTCMonth()] + " " + upd.getUTCFullYear();
-
-    const narrow = window.innerWidth < 700;
-    const fs = narrow ? Math.max(7, Math.round(window.innerWidth * 0.029)) : 15; // phone text follows screen width so page zoom does not blow it up
-    const font = { family: css("--font"), color: css("--ink"), size: fs };
-    const hasPrice = rows.some((r) => r.price_usd);
-    const lw = (w) => narrow ? Math.round(w * 0.55 * 10) / 10 : w; // thinner lines on phones; desktop widths unchanged
-    const mitigation = rows.map((r) => -r.mitigation_gas_mt);
-
-    const traces = [
-      { name: "Total emissions", x, y: rows.map((r) => r.gross_mt), mode: "lines", visible: "legendonly", line: { color: css("--gross"), width: lw(1.7), dash: "dash" },
-        customdata: rows.map((r) => [r.intensity_g_kwh]), hovertemplate: "%{y:.1f} MtCO2e/yr · %{customdata[0]:.0f} gCO2e/kWh<extra>Total emissions</extra>" },
-      { name: "Emission mitigation (flare)", x, y: mitigation, mode: "lines", visible: "legendonly", line: { color: css("--gas"), width: lw(1.7), dash: "dash" },
-        hovertemplate: "%{y:.1f} MtCO2e/yr<extra>Emission mitigation (flare)</extra>" },
-      { name: "Net emissions", x, y: rows.map((r) => r.net_mt), mode: "lines", line: { color: css("--net"), width: lw(2.2) },
-        customdata: rows.map((r) => [r.net_mt * 1000 / r.electricity_twh_yr, r.basis || ""]), hovertemplate: "%{y:.1f} MtCO2e/yr · %{customdata[0]:.0f} gCO2e/kWh net<br><span style='font-size:11px'>%{customdata[1]}</span><extra>Net emissions</extra>" },
-      { name: "Hashrate (7d avg)", x, y: rows.map((r) => r.hashrate_ehs_7d), yaxis: "y2", mode: "lines", line: { color: css("--hash"), width: lw(2) },
-        customdata: rows.map((r) => [r.power_gw, r.efficiency_jth]),
-        hovertemplate: "%{y:,.0f} EH/s · %{customdata[0]:.1f} GW at %{customdata[1]:.1f} J/TH<extra>Hashrate</extra>" },
-    ];
-    if (hasPrice) traces.push({ name: "BTC price", x, y: rows.map((r) => r.price_usd), yaxis: "y3", mode: "lines", line: { color: css("--price"), width: lw(2) },
-        hovertemplate: "$%{y:,.0f}<extra>BTC price</extra>" });
-
-    const emMax = Math.max(...rows.map((r) => r.gross_mt));
-    // The left axis names what is showing: "Net emissions" when only the net line is on, "Total emissions" when only total is, "Emissions" for any mix.
-    function axisTitle(ts) {
-      const on = ts.filter((s) => s.yaxis === undefined && s.visible !== "legendonly" && s.visible !== false).map((s) => s.name);
-      const kind = on.length === 1 && on[0] === "Net emissions" ? "Net emissions" : on.length === 1 && on[0] === "Total emissions" ? "Total emissions" : "Emissions";
-      return kind + (narrow ? ", MtCO2e/yr" : ": MtCO2e per year");
-    }
-    // Side axes are banded so their lines stay clear of the emissions lines: hashrate in the bottom fifth, price in the top fifth.
-    function band(values, fracTop, fracBottom) {
-      const logs = values.filter((v) => v > 0).map((v) => Math.log10(v));
-      const lo = Math.min(...logs), hi = Math.max(...logs), span = Math.max(hi - lo, 0.05);
-      const full = span / (fracTop - fracBottom);           // axis length in log units
-      const bottom = lo - fracBottom * full;
-      return [bottom, bottom + full];
-    }
-    const hashVals = rows.map((r) => r.hashrate_ehs_7d);
-    const priceVals = rows.map((r) => r.price_usd || 0).filter((v) => v > 0);
-    const hashRange = band(hashVals, 0.32, 0.13);
-    const priceRange = hasPrice ? band(priceVals, 0.98, 0.80) : [0, 1];
-    // Tick marks only where the data is, so the labels sit beside the line they describe.
-    const within = (cands, vals) => { const lo = Math.min(...vals) * 0.97, hi = Math.max(...vals) * 1.03; return cands.filter((v) => v >= lo && v <= hi); };
-    const nice = (lo, hi, steps) => { const out = []; for (let k = 0; k <= 7; k++) for (const s of steps) { const v = s * Math.pow(10, k); if (v >= lo && v <= hi) out.push(v); } return out; };
-    const spread = (vals) => Math.max(...vals) / Math.min(...vals);
-    const hashTicks = within(nice(1, 1e7, spread(hashVals) > 3 ? [1, 2, 5] : [1, 1.1, 1.2, 1.3, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 7, 8, 9]), hashVals);
-    const priceTicks = hasPrice ? within(nice(1, 1e7, spread(priceVals) > 3 ? [1, 2, 5] : [1, 2, 3, 4, 5, 6, 7, 8, 9]), priceVals) : [];
-    // Secondary axes stay quiet: no axis titles (the legend names the series, the hover gives units), small pale tick labels only.
-    const sideTick = { family: css("--font"), color: "rgba(184,192,204,0.7)", size: narrow ? 10 : 11, weight: 300 };
-    const layout = {
-      paper_bgcolor: css("--bg"), plot_bgcolor: css("--bg"), font,
-      margin: { l: narrow ? Math.round(fs * 3.7) : 80, r: narrow ? 12 : 90, t: narrow ? 12 : 20, b: narrow ? Math.round(fs * 5.8) : 80 },
-      hovermode: narrow ? false : "x unified",
-      dragmode: narrow ? false : "zoom", // on phones a touch on the chart scrolls the page instead of starting a zoom box
-      hoverlabel: { bgcolor: "#0D2B55", bordercolor: "rgba(238,238,238,0.2)", font: { family: css("--font"), color: css("--ink"), size: narrow ? 12 : 14 } },
-      legend: { orientation: "h", x: 0.5, xanchor: "center", y: narrow ? -0.13 : -0.16, yanchor: "top", font: { size: fs, color: css("--ink-muted") }, itemclick: "toggle", itemdoubleclick: "toggleothers", traceorder: "normal" },
-      xaxis: { type: "date", showgrid: false, zeroline: false, tickformat: "%b %Y", ticks: "outside", tickcolor: css("--ink-muted"), tickfont: { color: css("--ink-muted") }, linecolor: css("--grid"), hoverformat: "%-d %b %Y" },
-      yaxis: { title: { text: axisTitle(traces), font: { color: css("--ink-muted"), size: narrow ? Math.max(7, fs - 1) : 15 }, standoff: narrow ? 4 : 10 }, gridcolor: css("--grid"), zeroline: true, zerolinecolor: "rgba(238,238,238,0.4)", zerolinewidth: 1.5,
-        tickfont: { color: css("--ink-muted") }, range: [-10, Math.ceil(emMax * 1.4 / 10) * 10], fixedrange: narrow },
-      yaxis2: { type: "log", overlaying: "y", side: "right", showgrid: false, zeroline: false, showline: false, ticks: "",
-        tickfont: sideTick, range: hashRange, tickvals: hashTicks, ticktext: hashTicks.map((v) => v.toLocaleString("en-US") + " EH/s"), fixedrange: narrow, showticklabels: !narrow },
-      yaxis3: { type: "log", overlaying: "y", side: "right", anchor: "free", position: 1, autoshift: true, shift: narrow ? 40 : 10, showgrid: false, zeroline: false, showline: false, ticks: "",
-        tickfont: sideTick, range: priceRange, tickvals: priceTicks, ticktext: priceTicks.map((v) => v >= 1000 ? "$" + (v / 1000) + "k" : "$" + v), fixedrange: narrow, visible: hasPrice && !narrow },
-    };
-    // Today's figure, drawn large on the chart for screenshots. Hidden until the reader switches it on from the toolbar.
-    let label = null;
-    if (window.beestLabel) { const now = rows[rows.length - 1], then = window.beestSameDayYearsAgo(rows, 7);
-      if (then) { const yr = layout.yaxis.range, zeroFrac = (0 - yr[0]) / (yr[1] - yr[0]), pct = (now.net_mt / then.net_mt - 1) * 100;
-        label = window.beestLabel((pct >= 0 ? "Up " : "Down ") + Math.abs(pct).toFixed(1) + "%", "net emissions vs " + window.beestDate(then.date), css("--net"), narrow, css, zeroFrac + 0.015); } }
-    window.__beestLabelOn = !!window.__beestLabelOn;
-    layout.annotations = label && window.__beestLabelOn ? [label] : [];
-    const labelButton = { name: "Show or hide today's figure", icon: { width: 1000, height: 1000, path: "M150 250h700v130h-700z M150 470h500v130h-500z M150 690h300v130h-300z" },
-      click: (gd) => { window.__beestLabelOn = !window.__beestLabelOn; Plotly.relayout(gd, { annotations: label && window.__beestLabelOn ? [label] : [] }); } };
-    const config = { responsive: true, displaylogo: false, displayModeBar: !narrow, modeBarButtonsToAdd: label ? [labelButton] : [], scrollZoom: false, doubleClick: narrow ? false : "reset", modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d", "toggleSpikelines"], toImageButtonOptions: { filename: "beest2-bitcoin-network-emissions", scale: 2 } };
-    Plotly.react("chart", traces, layout, config).then((gd) => {
-      if (gd.__beestTitled) return;
-      gd.__beestTitled = true;
-      gd.on("plotly_restyle", () => { Plotly.relayout(gd, { "yaxis.title.text": axisTitle(gd.data) }); });
-    });
-  }
-
-  fetch("history.json", { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { window.__beest = d; render(d); })
-    .catch((e) => { $("status").hidden = false; $("status").textContent = "The series could not be loaded (" + e.message + "). The page is rebuilt daily; try again shortly."; });
-
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (window.__beest) render(window.__beest); }, 250); });
-})();
+window.ESG = {
+  file: "beest2-bitcoin-mining-sustainable-energy",
+  traces: (rows, css, lw) => [
+    { name: "Sustainable energy share", y: rows.map((r) => 100 * r.clean_share), line: { color: css("--gas"), width: lw(2.2) },
+      hovertemplate: "%{y:.1f}%<extra>Sustainable energy share</extra>" },
+    // Fixed points: published estimates, each drawn where and as it was made.
+    { name: "Cambridge estimates", x: ["2024-06-15", "2025-12-15"], y: [52.4, 59.4], mode: "markers+text",
+      text: ["Jun 2024: 52.4%", "Dec 2025: 59.4%"], textposition: ["bottom center", "top left"], textfont: { color: css("--ink"), size: 13 },
+      marker: { symbol: "diamond", size: 13, color: "#EEEEEE", line: { color: css("--bg"), width: 2 } },
+      hovertemplate: "%{y:.1f}%<extra>Cambridge estimate</extra>" },
+    { name: "BEEST 1 estimate", x: ["2023-02-01", "2026-11-15"], y: [52.6, 58.76], mode: "markers+text",
+      text: ["Feb 2023: 52.6%", "Nov 2026: 58.8%"], textposition: ["top center", "bottom left"], textfont: { color: css("--ink"), size: 13 }, cliponaxis: false,
+      marker: { symbol: "circle", size: 12, color: css("--hash"), line: { color: css("--bg"), width: 2 } },
+      hovertemplate: "%{y:.1f}%<extra>BEEST 1 estimate</extra>" },
+  ],
+  label: (rows) => { const now = rows[rows.length - 1];
+    return { big: (100 * now.clean_share).toFixed(1) + "%", small: "sustainable energy share · " + window.beestDate(now.date), color: "--gas" }; },
+  yaxis: () => ({ title: "Sustainable energy: % of mining power", titleShort: "Sustainable, % of power", axis: { range: [0, 100], ticksuffix: "%", dtick: 20 } }),
+};
 </script>
+<script src="label.js"></script>
+<script src="esg.js"></script>
 <aside class="nav" id="nav" aria-label="Charts"></aside>
 </div>
 <script src="nav.js"></script>

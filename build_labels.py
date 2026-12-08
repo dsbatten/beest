@@ -36,10 +36,10 @@ def latest_texts(data):
     rows = data["rows"]
     now = rows[-1]
     then = same_day_years_ago(rows, 7)
-    texts = {"index.html": f"net emissions {now['net_mt']:.1f} MtCO2e a year"}
+    texts = {"emissions.html": f"net emissions {now['net_mt']:.1f} MtCO2e a year"}
     if then:
         pct = (now["net_mt"] / then["net_mt"] - 1) * 100
-        texts["index.html"] += f", {'up' if pct >= 0 else 'down'} {abs(pct):.1f}% vs {fmt_date(then['date'])}"
+        texts["emissions.html"] += f", {'up' if pct >= 0 else 'down'} {abs(pct):.1f}% vs {fmt_date(then['date'])}"
     if then:
         pct = round((1 - net_intensity(now) / net_intensity(then)) * 100)
         word = "down" if pct >= 0 else "up"
@@ -54,7 +54,7 @@ def latest_texts(data):
     if now.get("price_usd") and first.get("price_usd"):
         texts["since-2019.html"] = (f"since {fmt_date(first['date'])}, hashrate {ch(now['hashrate_ehs_7d'], first['hashrate_ehs_7d'])}, "
                                     f"BTC price {ch(now['price_usd'], first['price_usd'])}, net emissions {ch(now['net_mt'], first['net_mt'])}")
-    texts["sustainable.html"] = f"sustainable energy share {100 * now['clean_share']:.1f}%"
+    texts["index.html"] = f"sustainable energy share {100 * now['clean_share']:.1f}%"
     share = 100 * now["mitigation_gas_mt_30d"] / now["gross_mt_30d"]
     texts["mitigated.html"] = (f"{share:.1f}% of total emissions mitigated "
                                f"({now['mitigation_gas_mt_30d']:.2f} MtCO2e a year)")
@@ -71,7 +71,7 @@ def descriptions(data):
     now, first = rows[-1], rows[0]
     day = fmt_date(data["generated"])
     then = same_day_years_ago(rows, 7)
-    d = {"index.html": f"Bitcoin's net emissions on {day}: {now['net_mt']:.1f} MtCO2e a year. "
+    d = {"emissions.html": f"Bitcoin's net emissions on {day}: {now['net_mt']:.1f} MtCO2e a year. "
                        "Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten."}
     share = 100 * now["mitigation_gas_mt_30d"] / now["gross_mt_30d"]
     d["mitigated.html"] = (f"On {day}, Bitcoin mining on flare gas canceled out {share:.1f}% of the network's emissions "
@@ -80,7 +80,7 @@ def descriptions(data):
         pct = round((1 - net_intensity(now) / net_intensity(then)) * 100)
         d["intensity.html"] = (f"Bitcoin's net carbon intensity on {day}: {net_intensity(now):.0f} gCO2e/kWh, "
                                f"{'down' if pct >= 0 else 'up'} {abs(pct)}% in seven years. Live daily chart from BEEST 2, by Daniel Batten.")
-    d["sustainable.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources: "
+    d["index.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources: "
                              "renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.")
     if now.get("price_usd") and first.get("price_usd"):
         d["since-2019.html"] = (f"Since 1 Sep 2019, Bitcoin's hashrate has grown {now['hashrate_ehs_7d'] / first['hashrate_ehs_7d']:.1f}x "
@@ -97,7 +97,7 @@ def titles(data):
     """
     now = data["rows"][-1]
     year = data["generated"][:4]
-    return {"sustainable.html": (f"Bitcoin mining sustainable energy share {year}: "
+    return {"index.html": (f"Bitcoin mining sustainable energy share {year}: "
                                  f"{100 * now['clean_share']:.1f}% (renewables and nuclear)")}
 
 
@@ -107,7 +107,7 @@ def main():
     texts = latest_texts(data)
     descs = descriptions(data)
     heads = titles(data)
-    for page in ["index.html", "intensity.html", "mitigated.html", "sustainable.html", "since-2019.html"]:
+    for page in ["index.html", "emissions.html", "intensity.html", "mitigated.html", "since-2019.html"]:
         html = open(page).read()
         # The update date, so the static page no longer shows a dash before the chart's code runs.
         html = re.sub(r'<span id="updated">[^<]*</span>', f'<span id="updated">{updated}</span>', html, count=1)
