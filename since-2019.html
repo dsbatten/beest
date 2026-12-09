@@ -136,20 +136,20 @@
 
 <script>
 const idx = (rows, f) => { const b = f(rows[0]); return rows.map((r) => 100 * f(r) / b); };
-// Hover: each series' growth since 1 September 2019 divided by net emissions' growth, so net emissions read 1.00.
-const rel = (rows, f) => { const n = idx(rows, (r) => r.net_mt), v = idx(rows, f); return v.map((x, i) => x / n[i]); };
+// Hover: each series' own growth since 1 September 2019, the same quantity the index axis plots.
+const mult = (rows, f) => idx(rows, f).map((v) => v / 100);
 window.ESG = {
   file: "beest2-bitcoin-growth-vs-emissions",
   price: false,
   traces: (rows, css, lw) => [
     { name: "Total emissions", y: idx(rows, (r) => r.gross_mt), visible: "legendonly", line: { color: css("--gross"), width: lw(1.7), dash: "dash" },
-      customdata: rel(rows, (r) => r.gross_mt).map((v, i) => [v, rows[i].gross_mt]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:.1f} MtCO2e/yr<extra>Total emissions</extra>" },
+      customdata: mult(rows, (r) => r.gross_mt).map((v, i) => [v, rows[i].gross_mt]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:.1f} MtCO2e/yr<extra>Total emissions</extra>" },
     { name: "Net emissions", y: idx(rows, (r) => r.net_mt), line: { color: css("--net"), width: lw(2.2) },
-      customdata: rows.map((r) => [1, r.net_mt]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:.1f} MtCO2e/yr<extra>Net emissions</extra>" },
+      customdata: mult(rows, (r) => r.net_mt).map((v, i) => [v, rows[i].net_mt]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:.1f} MtCO2e/yr<extra>Net emissions</extra>" },
     { name: "Hashrate (7d avg)", y: idx(rows, (r) => r.hashrate_ehs_7d), line: { color: css("--hash"), width: lw(2) },
-      customdata: rel(rows, (r) => r.hashrate_ehs_7d).map((v, i) => [v, rows[i].hashrate_ehs_7d]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:,.0f} EH/s<extra>Hashrate</extra>" },
+      customdata: mult(rows, (r) => r.hashrate_ehs_7d).map((v, i) => [v, rows[i].hashrate_ehs_7d]), hovertemplate: "%{customdata[0]:.2f}× · %{customdata[1]:,.0f} EH/s<extra>Hashrate</extra>" },
     { name: "BTC price", y: idx(rows, (r) => r.price_usd), line: { color: css("--price"), width: lw(2) },
-      customdata: rel(rows, (r) => r.price_usd).map((v, i) => [v, rows[i].price_usd]), hovertemplate: "%{customdata[0]:.2f}× · $%{customdata[1]:,.0f}<extra>BTC price</extra>" },
+      customdata: mult(rows, (r) => r.price_usd).map((v, i) => [v, rows[i].price_usd]), hovertemplate: "%{customdata[0]:.2f}× · $%{customdata[1]:,.0f}<extra>BTC price</extra>" },
   ],
   label: (rows) => { const now = rows[rows.length - 1], then = rows[0]; /* the chart's own index start, 1 Sep 2019 */ if (!now.price_usd || !then.price_usd) return null;
     const ch = (a, b) => { const r = a / b; return r >= 1 ? "up " + r.toFixed(1) + "x" : "down " + Math.round((1 - r) * 100) + "%"; };
