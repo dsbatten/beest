@@ -216,17 +216,23 @@ def build():
     # World grid carbon intensity (Ember, 12 months to each month), for the banking-sector comparison on the
     # intensity chart: banks are taken to run entirely on grid electricity at the world average. Each day takes
     # its month's figure; days after Ember's latest month carry that month's figure forward.
+    # The same applies to the sustainable chart's banking line: the world grid's clean share (renewables plus
+    # nuclear, Ember's "Clean"), the definition Cambridge uses for mining.
     try:
-        grid = {m: g for m, _, g in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "grid_greening.json")))["rows"]}
+        grid_rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "grid_greening.json")))["rows"]
+        grid = {m: g for m, _, g in grid_rows}
+        grid_clean = {m: c for m, c, _ in grid_rows}
     except (OSError, ValueError, KeyError):
-        grid = {}
-    last_grid = None
+        grid, grid_clean = {}, {}
+    last_grid = last_clean = None
     first_month = min(grid) if grid else None
     for r in rows:
         m = r["date"][:7]
         if m in grid:
             last_grid = grid[m]
+            last_clean = grid_clean[m]
         r["grid_g_kwh"] = round(last_grid, 1) if (last_grid is not None and first_month and m >= first_month) else None
+        r["grid_clean_share"] = round(last_clean, 4) if (last_clean is not None and first_month and m >= first_month) else None
     # Mitigated chart only: total emissions on a 30-day hashrate average. Flare-gas mining is off-grid and runs
     # near-continuously, so it does not rise and fall with the grid-price swings that move the network's hashrate
     # week to week; a 30-day average keeps those short swings out of the mitigated share. Total emissions scale
