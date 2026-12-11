@@ -174,7 +174,7 @@ window.ESG = {
     const start = rows.find((r) => r.grid_clean_share != null);
     const size = narrow ? 12 : 24, small = narrow ? 12 : 26;
     const change = (a, b) => { const p = Math.round((a - b) * 1000) / 10; return (p >= 0 ? "Up " : "Down ") + Math.abs(p).toFixed(1) + " percentage points"; };
-    const tag = (word, val, ch, color, above) => ({ xref: "x", yref: "y", x: now.date, y: 100 * val, xanchor: "right", yanchor: above ? "bottom" : "top", yshift: above ? (narrow ? 46 : 34) : -8,
+    const tag = (word, val, ch, color, above) => ({ xref: "x", yref: "y", x: now.date, y: 100 * val, xanchor: "right", yanchor: above ? "bottom" : "top", yshift: above ? (narrow ? 40 : 26) : -8,
       showarrow: false, align: "right", bgcolor: "rgba(0,0,0,0)", font: { size: size },
       text: above
         ? "<span style='font-size:" + small + "px;color:" + color + "'>" + ch + "</span><br><span style='font-size:" + size + "px;font-weight:700;color:" + color + "'>" + word + ": " + (100 * val).toFixed(1) + "%</span>"
