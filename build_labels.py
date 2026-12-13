@@ -80,8 +80,9 @@ def descriptions(data):
         pct = round((1 - net_intensity(now) / net_intensity(then)) * 100)
         d["intensity.html"] = (f"Bitcoin's net carbon intensity on {day}: {net_intensity(now):.0f} gCO2e/kWh, "
                                f"{'down' if pct >= 0 else 'up'} {abs(pct)}% in seven years. Live daily chart from BEEST 2, by Daniel Batten.")
-    d["index.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources: "
-                             "renewable energy plus nuclear. Updated daily in BEEST 2, by Daniel Batten.")
+    d["index.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources "
+                       f"(renewables plus nuclear), against {100 * now['grid_clean_share']:.1f}% for the banking sector. "
+                       "Updated daily in BEEST 2, by Daniel Batten.")
     if now.get("price_usd") and first.get("price_usd"):
         d["since-2019.html"] = (f"Since 1 Sep 2019, Bitcoin's hashrate has grown {now['hashrate_ehs_7d'] / first['hashrate_ehs_7d']:.1f}x "
                                 f"and its price {now['price_usd'] / first['price_usd']:.1f}x, while net emissions have stayed "
@@ -92,13 +93,14 @@ def descriptions(data):
 def titles(data):
     """The search title for pages whose title carries the day's figure.
 
-    People search for the share by year ("bitcoin mining renewable energy share 2025"), so the
-    sustainable-energy page's title states the year and the figure, and says what the figure counts.
+    People search for the share by year ("bitcoin mining renewable energy share 2025") and for
+    Bitcoin against banking, so the sustainable-energy page's title states the year, Bitcoin's figure
+    and the banking sector's. The description says what the figure counts (renewables plus nuclear).
     """
     now = data["rows"][-1]
     year = data["generated"][:4]
     return {"index.html": (f"Bitcoin mining sustainable energy share {year}: "
-                                 f"{100 * now['clean_share']:.1f}% (renewables and nuclear)")}
+                           f"{100 * now['clean_share']:.1f}% vs {100 * now['grid_clean_share']:.1f}% for banking")}
 
 
 def main():
