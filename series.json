@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "hashrate_source": "mempool.space",
  "price_source": "Coin Metrics community API (PriceUSD), fallback blockchain.com",
  "inputs": {
@@ -5398,7 +5398,21 @@
    "mitigation_gas_mt": 4.69,
    "mitigation_landfill_mt": null,
    "net_mt": 34.17,
-   "price_usd": 47070,
+   "price_usd": 46324,
+   "intensity_g_kwh": 247.7,
+   "clean_share": 0.608
+  },
+  {
+   "date": "2026-12-21",
+   "hashrate_ehs_7d": 897.3,
+   "efficiency_jth": 19.29,
+   "power_gw": 17.31,
+   "electricity_twh_yr": 151.6,
+   "gross_mt": 37.56,
+   "mitigation_gas_mt": 4.69,
+   "mitigation_landfill_mt": null,
+   "net_mt": 32.87,
+   "price_usd": 46324,
    "intensity_g_kwh": 247.7,
    "clean_share": 0.608
   }
