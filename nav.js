@@ -43,7 +43,13 @@
     if (!outer) return;
     var nav = document.createElement("div"); nav.className = "nav-inner"; outer.appendChild(nav);
     var h = document.createElement("h2"); h.textContent = "BEEST 2 charts"; nav.appendChild(h);
+    // A chart with a "section" in charts.json goes under its own heading, below the energy charts.
+    var section = "";
     charts.forEach(function (c) {
+      if ((c.section || "") !== section) {
+        section = c.section || "";
+        var sh = document.createElement("h2"); sh.textContent = section || "BEEST 2 charts"; sh.style.marginTop = "22px"; nav.appendChild(sh);
+      }
       var a = document.createElement("a");
       a.className = "nav-link";
       a.href = c.file; a.title = c.description || "";

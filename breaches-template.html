@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
+<meta property="og:type" content="website"><meta property="og:url" content="{{URL}}"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{LD}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+<style>
+  /* Same look as the BEEST chart pages: navy canvas, centred light headline, one line of sources, panel on the right. */
+  :root { --bg: #092142; --ink: #EEEEEE; --ink-title: #CCCCCC; --ink-muted: #B8C0CC; --link: #6CB2EA; --rule: rgba(238,238,238,0.13);
+    --font: "Open Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color-scheme: dark; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); margin: 0; padding-block: 26px 22px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-variant-numeric: tabular-nums; }
+  h1 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.1; font-weight: 300; color: var(--ink-title); margin: 0; text-align: center; text-wrap: balance; }
+  .source { text-align: center; font-size: 15px; margin-top: 16px; line-height: 1.6; }
+  .source b { font-weight: 600; } .source .sep { color: var(--ink-muted); margin: 0 8px; }
+  a { color: var(--link); text-decoration: none; } a:hover, a:focus { text-decoration: underline; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 52px; margin: 30px 0 14px; text-align: center; }
+  .stats b { display: block; font-size: 40px; font-weight: 700; line-height: 1.15; } .stats span { font-size: 15px; color: var(--ink-muted); }
+  .longer { text-align: center; font-size: 15px; line-height: 1.5; margin: 0 0 28px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+  thead th { text-align: left; font-weight: 600; background: #0F2E57; padding: 10px; white-space: nowrap; }
+  tbody th { text-align: left; font-weight: 600; } tbody th i { font-weight: 400; color: var(--ink-muted); }
+  tbody th, td { padding: 9px 9px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td { color: #D8DEE6; } td b { color: var(--ink); font-weight: 700; } td.d { white-space: nowrap; }
+  @media (min-width: 1200px) { tbody th, td { white-space: nowrap; } }
+  .note { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin: 24px auto 0; max-width: 900px; }
+  .site { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 20px; max-width: 1480px; margin: 0 auto; } .wrap { min-width: 0; }
+  .nav { padding-top: 10px; border-left: 2px dotted rgba(238,238,238,0.25); padding-left: 16px; align-self: start; position: sticky; top: 16px; }
+  .nav h2 { font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 8px 0 14px; }
+  .nav a { display: flex; align-items: center; gap: 8px; color: #3B86C6; font-size: 15px; font-weight: 300; line-height: 1.3; padding: 7px 0; }
+  .nav a svg { width: 15px; height: 15px; flex: none; fill: none; stroke: #3B86C6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 900px) {
+    .site { grid-template-columns: 1fr; gap: 10px; }
+    .nav { border-left: 0; padding-left: 0; position: static; border-top: 1px solid rgba(238,238,238,0.14); margin-top: 18px; padding-top: 14px; }
+    .nav a { display: inline-flex; margin-right: 18px; font-size: 13px; padding: 6px 0; }
+  }
+  @media (max-width: 640px) {
+    .source { font-size: 13px; } .stats { gap: 12px 30px; } .stats b { font-size: 28px; } .stats span { font-size: 13px; }
+    table { font-size: 13px; min-width: 760px; }
+  }
+</style>
+</head><body>
+<div class="site">
+<div class="wrap">
+  <h1>{{H1}}</h1>
+  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> {{UPDATED}} <span class="sep">|</span> <b>last searched for new ones:</b> {{CHECKED}}</div>
+  <div class="stats">{{STATS}}</div>
+  <p class="longer">{{LONGER}}</p>
+  <div class="scroll"><table id="{{KIND}}"><thead><tr>{{HEAD}}</tr></thead>
+<tbody>
+{{ROWS}}
+</tbody></table></div>
+  <p class="note">{{NOTE}}</p>
+</div>
+<aside class="nav" id="nav" aria-label="Charts"></aside>
+</div>
+<script src="nav.js"></script>
+</body></html>

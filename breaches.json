@@ -1,0 +1,1596 @@
+[
+ {
+  "name": "Jeju Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11",
+  "records": 30,
+  "what": "Corporate customers and partner-firm employees",
+  "source": "https://en.sedaily.com/finance/2026/12/08/fss-launches-on-site-inspection-of-jeju-bank-over-data-leak",
+  "bank": true
+ },
+ {
+  "name": "ORIX Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": 164,
+  "what": "Customer identifiers",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tama Shinkin Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": 1269,
+  "what": "Identifiers, 1,123 with email addresses",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Toho Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": null,
+  "what": "Card reference codes, via JCB",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tokushima Taisho Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": 350,
+  "what": "Email addresses and identifiers",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Yamagata Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": 196,
+  "what": "87 email addresses, 109 identifiers",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Yokohama Shinkin Bank",
+  "country": "Japan",
+  "disclosed": "2026-11",
+  "records": 184,
+  "what": "Identifiers, 109 with email addresses",
+  "source": "https://note.com/minna_security/n/n40ff27904a09",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Bank of the Ryukyus",
+  "country": "Japan",
+  "disclosed": "2026-11-02",
+  "records": 96477,
+  "what": "Email addresses",
+  "source": "https://www.ryugin.co.jp/corporate/news/100767/",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Bank SinoPac",
+  "country": "Taiwan",
+  "disclosed": "2026-11-04",
+  "records": null,
+  "what": "Money taken",
+  "source": "https://econotimes.com/Bank-SinoPac-Says-Supplier-Settings-Enabled-NT-41-76-Million-in-Unauthorized-Transfers-1770936",
+  "bank": true,
+  "usd": 1300000,
+  "no_data": true
+ },
+ {
+  "name": "Crédit Mutuel Arkéa",
+  "country": "France",
+  "disclosed": "2026-11-04",
+  "records": null,
+  "what": "Money taken",
+  "source": "https://www.insurancejournal.com/news/international/2026/12/21/896618.htm",
+  "bank": true,
+  "usd": 106660000,
+  "no_data": true
+ },
+ {
+  "name": "Shikoku Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-04",
+  "records": null,
+  "what": "Email addresses, system identifiers",
+  "source": "https://www.shikokubank.co.jp/info/post_203.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "33 Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 914,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Aichi Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 1,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Bank of Yokohama",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 116500,
+  "what": "App identifiers; separately up to 60,505 loan applicant records",
+  "source": "https://ssl4.eir-parts.net/doc/7186/ir_material33/290732/00.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Chugin Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Dai-Shi Hokuetsu Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 1307,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Docomo SMTB",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 122635,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Ehime Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicant details; app data and access tokens",
+  "source": "https://www.himegin.co.jp/new_csr/pdf/20261217_1.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Fukui Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 1,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Fukuoka Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 8132,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Hiroshima Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.hirogin.co.jp/information/info261105/info261105.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Hokuyo Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Juhachi Shinwa Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 4,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Kansai Mirai Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 5793,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Kiyo Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Possible: loan applicant details",
+  "source": "https://jouhourouei.clipmaster.jp/sectors/bank",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Kumamoto Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 1,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Minato Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 3,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Ogaki Kyoritsu Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.okb.co.jp/archive/2026/20261105-03.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Resona Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 139,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "San-in Godo Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 1585,
+  "what": "Loan applicants' personal details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "SMBC Consumer Finance"
+ },
+ {
+  "name": "Shonai Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.shonai.co.jp/cms_source/data/shonai/info/files/info20261105_2.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tomato Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tsukuba Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-05",
+  "records": 3983,
+  "what": "Loan applicant details",
+  "source": "https://www.tsukubabank.co.jp/cms/article/76ee6818987f5e1c31d22e2302d6e0e18688c745/",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Bank of Okinawa",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": 211,
+  "what": "Names, emails, phones, debt-collection notes",
+  "source": "https://www.okinawa-bank.co.jp/news_release/2026110600037/file_contents/nr.pdf",
+  "bank": true,
+  "via": "LENDY"
+ },
+ {
+  "name": "Chiba Kogyo Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": 171260,
+  "what": "Email addresses; separately 3,398 loan applicants",
+  "source": "https://www.chibakogyo-bank.co.jp/news/important/of_ja_important_2.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Rakuten Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": 907,
+  "what": "Possible: merchant user names and email addresses",
+  "source": "https://www.rakuten-bank.co.jp/info/2026/261106.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Suruga Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.surugabank.co.jp/surugabank/kojin/topics/261113.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tajima Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.tajimabank.co.jp/news/important/data_leak_SMBCCF.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Tottori Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": 20,
+  "what": "Loan applicant details",
+  "source": "https://www.tottoribank.co.jp/oshirase/pdf/2026-11-06.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Toyama Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-06",
+  "records": null,
+  "what": "Loan applicant details",
+  "source": "https://www.toyamabank.co.jp/pages/oshirase/2026/20261106.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "GMO Aozora Net Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-10",
+  "records": null,
+  "what": "None, per bank",
+  "source": "https://gmo-aozora.com/news/2026/20261110-01.html",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Seven Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-11",
+  "records": 150,
+  "what": "Residence card details",
+  "source": "https://www.sevenbank.co.jp/support/info_notice127.html",
+  "bank": true
+ },
+ {
+  "name": "Hyakujushi Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-12",
+  "records": 1500,
+  "what": "Email addresses of shareholders",
+  "source": "https://www.114bank.co.jp/important/pdf/imp20261112.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "SBI Shinsei Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-13",
+  "records": null,
+  "what": "Possible: account applicants' email addresses",
+  "source": "https://www.sbishinseibank.co.jp/info/news2611_monex.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Banco do Brasil",
+  "country": "Brazil",
+  "disclosed": "2026-11-18",
+  "records": null,
+  "what": "Name, tax ID, email, branch, some account numbers",
+  "source": "https://www.moneytimes.com.br/atencao-clientes-do-banco-do-brasil-bb-identifica-acesso-indevido-a-dados-e-alerta-para-risco-de-novos-golpes-miql/",
+  "bank": true
+ },
+ {
+  "name": "Herring Bank",
+  "country": "US",
+  "disclosed": "2026-11-18",
+  "records": 422332,
+  "what": "Social Security numbers, financial data",
+  "source": "https://www.claimdepot.com/data-breach/herring-bank-2026-11",
+  "bank": true
+ },
+ {
+  "name": "Higo Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-18",
+  "records": 288035,
+  "what": "Internal customer numbers and birth dates",
+  "source": "https://www.higobank.co.jp/article/newsrelease/files/8fd2efd2f36acf7ffc3528883ab8c68ad28e69d4.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "MUFG Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-18",
+  "records": 6500000,
+  "what": "Gender, age, prefecture. No names or contact details",
+  "source": "https://security-karte.jp/incidents/mufg-bank-karte-2026/",
+  "bank": true,
+  "via": "KARTE"
+ },
+ {
+  "name": "Mitsubishi UFJ Trust and Banking",
+  "country": "Japan",
+  "disclosed": "2026-11-18",
+  "records": 230000,
+  "what": "Identifiers, sex and other attributes",
+  "source": "https://www.tr.mufg.jp/ippan/release/pdf_mutb/261118_2.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Hana Savings Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11-19",
+  "records": 552,
+  "what": "Names, resident registration numbers, addresses, employers",
+  "source": "https://m.news.nate.com/view/20261126n12769",
+  "bank": true
+ },
+ {
+  "name": "JPMorgan Chase",
+  "country": "US",
+  "disclosed": "2026-11-19",
+  "records": 16000,
+  "what": "Customer names and email addresses",
+  "source": "https://www.consumeraffairs.com/news/jpmorgan-chase-confirms-data-breach-affecting-thousands-of-customers-112026.html",
+  "bank": true,
+  "via": "vendors"
+ },
+ {
+  "name": "Nedbank (Avo app)",
+  "country": "South Africa",
+  "disclosed": "2026-11-19",
+  "records": null,
+  "what": "Names, ID or passport numbers, card numbers and expiry dates",
+  "source": "https://iol.co.za/news/2026-11-19-nedbank-warns-avo-customers-after-security-breach-exposes-personal-information-and-bank-card-details/",
+  "bank": true
+ },
+ {
+  "name": "Kagoshima Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-20",
+  "records": null,
+  "what": "Payment app data",
+  "source": "https://www.kagin.co.jp/important/20261120_094.html",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Minami-Nippon Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-20",
+  "records": null,
+  "what": "Payment app data",
+  "source": "https://nangin.jp/information/contents/RELEASE_20261120_paydon_service_suspended.pdf",
+  "bank": true,
+  "via": "supplier"
+ },
+ {
+  "name": "Sumitomo Mitsui Banking Corporation",
+  "country": "Japan",
+  "disclosed": "2026-11-20",
+  "records": 14000000,
+  "what": "Birth dates, age band, gender. No names, contact details or account numbers",
+  "source": "https://security-karte.jp/incidents/smbc-karte-2026/",
+  "bank": true,
+  "via": "KARTE"
+ },
+ {
+  "name": "Banque Delubac & Cie",
+  "country": "France",
+  "disclosed": "2026-11-23",
+  "records": null,
+  "what": "Some customers data; attempted fraudulent transfers failed",
+  "source": "https://www.cyberattaque.org/banque-delubac-des-pirates-echouent-a-voler-de-largent-mais-derobent-des-donnees-clients/",
+  "bank": true
+ },
+ {
+  "name": "Banco do Nordeste",
+  "country": "Brazil",
+  "disclosed": "2026-11-24",
+  "records": null,
+  "what": "Money taken",
+  "source": "https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-adota-medidas-de-seguran%C3%A7a-para-os-seus-canais-digitais/44540",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Banpara (Banco do Estado do Para)",
+  "country": "Brazil",
+  "disclosed": "2026-11-24",
+  "records": null,
+  "what": "Money taken",
+  "source": "https://diariodopara.com.br/para/banpara-confirma-ataque-cibernetico-suspende-pix-e-aciona-policia-civil/",
+  "bank": true,
+  "usd": 1450000,
+  "no_data": true
+ },
+ {
+  "name": "Korea Investment Savings Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11-25",
+  "records": 86611,
+  "what": "Names, birth dates and phone numbers",
+  "source": "https://www.hankyung.com/article/2026112505211",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Mizuho Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-26",
+  "records": 33224,
+  "what": "Internal customer numbers",
+  "source": "https://www.mizuhobank.co.jp/release/pdf/20261126release_jp.pdf",
+  "bank": true,
+  "via": "KARTE",
+  "max": true
+ },
+ {
+  "name": "Renta 4 Banco",
+  "country": "Spain",
+  "disclosed": "2026-11-26",
+  "records": null,
+  "what": "Personal identification data",
+  "source": "https://bitlifemedia.com/2026/11/un-ciberataque-a-renta-4-banco-expone-datos-personales-de-sus-clientes/",
+  "bank": true
+ },
+ {
+  "name": "Barclays US",
+  "country": "US",
+  "disclosed": "2026-11-27",
+  "records": null,
+  "what": "Credit card application data",
+  "source": "https://databreaches.net/2026/11/27/barclays-us-banking-arm-confirms-data-breach/",
+  "bank": true
+ },
+ {
+  "name": "Chiba Bank",
+  "country": "Japan",
+  "disclosed": "2026-11-27",
+  "records": 1031,
+  "what": "Internal management codes for cards",
+  "source": "https://www.chibabank.co.jp/news/news20261127_02",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Jeonbuk Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11-27",
+  "records": 467,
+  "what": "Account numbers, phone numbers and emails",
+  "source": "https://en.nocutnews.co.kr/news/6613546",
+  "bank": true
+ },
+ {
+  "name": "Sh Suhyup Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11-27",
+  "records": 54,
+  "what": "Customers' personal data",
+  "source": "https://finance.biggo.com/news/2522ee95-a98c-4c41-b148-f0a083773810",
+  "bank": true
+ },
+ {
+  "name": "SangSangIn Plus Savings Bank",
+  "country": "South Korea",
+  "disclosed": "2026-11-30",
+  "records": null,
+  "what": "Account numbers and account passwords",
+  "source": "https://news2day.co.kr/article/20261218500167",
+  "bank": true
+ },
+ {
+  "name": "Azalea",
+  "country": "Singapore",
+  "disclosed": "2026-12-01",
+  "records": 87000,
+  "what": "ID and passport numbers, nationality",
+  "source": "https://mothership.sg/2026/12/mas-places-financial-sector-on-heightened-alert-after-data-breaches-hit-spore-investment-firms/",
+  "kyc": true,
+  "sector": "Investments"
+ },
+ {
+  "name": "CIBC Bank USA",
+  "country": "US",
+  "disclosed": "2026-12-01",
+  "records": 48439,
+  "what": "Social Security and account numbers, taken by a former employee",
+  "source": "https://oag.ca.gov/system/files/CIBC_Individual%20Notification%20Sample.pdf",
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Maerki Baumann",
+  "country": "Switzerland",
+  "disclosed": "2026-12-01",
+  "records": null,
+  "what": "Archived client and staff data",
+  "source": "https://www.maerki-baumann.ch/en",
+  "bank": true
+ },
+ {
+  "name": "BRED Banque Populaire",
+  "country": "France",
+  "disclosed": "2026-12-02",
+  "records": 51000,
+  "what": "ID details and bank account numbers",
+  "source": "https://therecord.media/france-cyberattack-bred-breach",
+  "bank": true,
+  "max": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Bank of Kyoto",
+  "country": "Japan",
+  "disclosed": "2026-12-02",
+  "records": 10638,
+  "what": "Loan applications, ID photos of 26 people",
+  "source": "https://www.kyotobank.co.jp/news/2026/1202_01.pdf",
+  "bank": true,
+  "via": "NTT Data",
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Fukoku Life",
+  "country": "Japan",
+  "disclosed": "2026-12-02",
+  "records": 322234,
+  "what": "Names, birth dates and bank account details",
+  "source": "https://www.fukoku-life.co.jp/about/news/upload/20261208.pdf",
+  "kyc": true,
+  "sector": "Life insurer"
+ },
+ {
+  "name": "Osaic Wealth",
+  "country": "US",
+  "disclosed": "2026-12-02",
+  "records": 3336120,
+  "what": "Social Security and account numbers",
+  "source": "https://bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people",
+  "kyc": true,
+  "sector": "Wealth manager"
+ },
+ {
+  "name": "Socram Banque",
+  "country": "France",
+  "disclosed": "2026-12-02",
+  "records": null,
+  "what": "Loan files, income and bank account numbers",
+  "source": "https://www.selectronic.fr/web/socram-banque-fuite-donnees-credit/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Hokkoku Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-03",
+  "records": 12935,
+  "what": "Names, addresses, some account numbers",
+  "source": "https://www.ccig.co.jp/news/20261203-2/",
+  "bank": true
+ },
+ {
+  "name": "UOB Kay Hian",
+  "country": "Singapore",
+  "disclosed": "2026-12-03",
+  "records": 95000,
+  "what": "ID and passport numbers, birth dates",
+  "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Korea Development Bank",
+  "country": "South Korea",
+  "disclosed": "2026-12-04",
+  "records": 216,
+  "what": "Resident registration and account numbers",
+  "source": "https://en.nocutnews.co.kr/news/6618297",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "AU10TIX",
+  "country": "Israel",
+  "disclosed": "2026-12-05",
+  "records": 17382,
+  "what": "ID numbers, birth dates and ID images (Texas residents only)",
+  "source": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
+  "kyc": true,
+  "sector": "ID checks"
+ },
+ {
+  "name": "Taiwan Life",
+  "country": "Taiwan",
+  "disclosed": "2026-12-06",
+  "records": 545329,
+  "what": "National ID numbers and birth dates",
+  "source": "https://www.businessinsider.tw/article/10785",
+  "kyc": true,
+  "sector": "Life insurer"
+ },
+ {
+  "name": "Avant",
+  "country": "US",
+  "disclosed": "2026-12-07",
+  "records": 10986148,
+  "what": "Social Security numbers and government ID details",
+  "source": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/amp/",
+  "kyc": true,
+  "sector": "Online lender"
+ },
+ {
+  "name": "Bank of Khyber",
+  "country": "Pakistan",
+  "disclosed": "2026-12-07",
+  "records": null,
+  "what": "App and online banking down for 2 weeks",
+  "source": "https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe",
+  "bank": true,
+  "usd": 1142857,
+  "no_data": true
+ },
+ {
+  "name": "International Bank of Commerce (IBC)",
+  "country": "US",
+  "disclosed": "2026-12-08",
+  "records": null,
+  "what": "Social Security, government ID and account numbers",
+  "source": "https://www.sec.gov/Archives/edgar/data/0000315709/000110465926135614/iboc-20261202x8k.htm",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "NHN Payco",
+  "country": "South Korea",
+  "disclosed": "2026-12-08",
+  "records": 6060000,
+  "what": "Birth dates, some copies of ID cards",
+  "source": "https://www.thestar.com.my/tech/tech-news/2026/12/08/south-korea039s-nhn-payco-says-data-breach-exposed-personal-information-of-about-6-million-users",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Hargreaves Lansdown",
+  "country": "UK",
+  "disclosed": "2026-12-09",
+  "records": null,
+  "what": "National Insurance numbers and birth dates",
+  "source": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649",
+  "kyc": true,
+  "sector": "Investments"
+ },
+ {
+  "name": "National Australia Bank",
+  "country": "Australia",
+  "disclosed": "2026-12-09",
+  "records": null,
+  "what": "Online and mobile banking down for ~5 hours",
+  "source": "https://www.indailysa.com.au/news/just-in/2026/12/10/cyberattack-nab",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "LCNB National Bank",
+  "country": "US",
+  "disclosed": "2026-12-10",
+  "records": null,
+  "what": "Customer data reached through an employee's computer",
+  "source": "https://playciso.com/breach-index/lcnb",
+  "bank": true
+ },
+ {
+  "name": "Bank Kalsel",
+  "country": "Indonesia",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Taken from the bank's own holding account",
+  "source": "https://interaksi.co/serangan-siber-bank-kalsel-berdampak-rp36-miliar-manajemen-targetkan-layanan-pulih-17-desember/",
+  "bank": true,
+  "usd": 195000,
+  "no_data": true
+ },
+ {
+  "name": "First National Bank of Hartford",
+  "country": "US",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Social Security, driver's license and account numbers",
+  "source": "https://bytewire.news/first-national-bank-of-hartford-discloses-september-network-intrusion-affecting-ssns-financial-data/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Regional Australia Bank",
+  "country": "Australia",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Contact, account and transaction details may be affected",
+  "source": "https://www.bankingday.com/regional-australia-bank-is-investigating-a-cyber-security-incident-and-potential-data-breach",
+  "bank": true
+ },
+ {
+  "name": "Saxo Bank",
+  "country": "Denmark",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Copies and photos of ID documents",
+  "source": "https://www.welingelichtekringen.nl/economie/saxo-bank-waarschuwt-voor-phishing-na-datalek-bij-externe-partij",
+  "bank": true,
+  "via": "AU10TIX"
+ },
+ {
+  "name": "Andbank",
+  "country": "Andorra",
+  "disclosed": "2026-12-12",
+  "records": null,
+  "what": "Card numbers and security codes (~3% of the country's cards)",
+  "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
+  "bank": true,
+  "via": "Redsys"
+ },
+ {
+  "name": "Creand",
+  "country": "Andorra",
+  "disclosed": "2026-12-12",
+  "records": null,
+  "what": "Card numbers and security codes (~3% of the country's cards)",
+  "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
+  "bank": true,
+  "via": "Redsys"
+ },
+ {
+  "name": "MoraBanc",
+  "country": "Andorra",
+  "disclosed": "2026-12-12",
+  "records": null,
+  "what": "Card numbers and security codes (~3% of the country's cards)",
+  "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
+  "bank": true,
+  "via": "Redsys"
+ },
+ {
+  "name": "Artea",
+  "country": "Lithuania",
+  "disclosed": "2026-12-14",
+  "records": 25000,
+  "what": "Email addresses, some phone numbers",
+  "source": "https://www.lrt.lt/en/news-in-english/19/3144304/lithuania-s-artea-bank-reports-data-leak-affecting-25-000-customers",
+  "bank": true
+ },
+ {
+  "name": "BBVA",
+  "country": "Spain",
+  "disclosed": "2026-12-14",
+  "records": 397000,
+  "what": "Card numbers and security codes (total for all Spanish banks)",
+  "source": "https://www.democrata.es/economia/la-banca-comienza-a-bloquear-y-sustituir-tarjetas-tras-el-ciberataque-a-redsys/",
+  "bank": true,
+  "via": "Redsys",
+  "group": "redsys-spain"
+ },
+ {
+  "name": "Bankinter",
+  "country": "Spain",
+  "disclosed": "2026-12-14",
+  "records": 397000,
+  "what": "Card numbers and security codes (total for all Spanish banks)",
+  "source": "https://www.democrata.es/economia/la-banca-comienza-a-bloquear-y-sustituir-tarjetas-tras-el-ciberataque-a-redsys/",
+  "bank": true,
+  "via": "Redsys",
+  "group": "redsys-spain"
+ },
+ {
+  "name": "Buckeye State Bank",
+  "country": "US",
+  "disclosed": "2026-12-14",
+  "records": null,
+  "what": "Social Security and account numbers",
+  "source": "https://straussborrelli.com/2026/12/16/buckeye-state-bank-data-breach-investigation/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "CaixaBank",
+  "country": "Spain",
+  "disclosed": "2026-12-14",
+  "records": 397000,
+  "what": "Card numbers and security codes (total for all Spanish banks)",
+  "source": "https://www.democrata.es/economia/la-banca-comienza-a-bloquear-y-sustituir-tarjetas-tras-el-ciberataque-a-redsys/",
+  "bank": true,
+  "via": "Redsys",
+  "group": "redsys-spain"
+ },
+ {
+  "name": "Lunar Bank",
+  "country": "Denmark",
+  "disclosed": "2026-12-14",
+  "records": 2467,
+  "what": "Copies of driver's licenses and health cards, contact details",
+  "source": "https://aors.dk/lunar-hackerangreb-kunders-oplysninger-laekket/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Santander",
+  "country": "Spain",
+  "disclosed": "2026-12-14",
+  "records": 397000,
+  "what": "Card numbers and security codes (total for all Spanish banks)",
+  "source": "https://www.democrata.es/economia/la-banca-comienza-a-bloquear-y-sustituir-tarjetas-tras-el-ciberataque-a-redsys/",
+  "bank": true,
+  "via": "Redsys",
+  "group": "redsys-spain"
+ },
+ {
+  "name": "North Dallas Bank & Trust",
+  "country": "US",
+  "disclosed": "2026-12-15",
+  "records": 347,
+  "what": "Social Security and account numbers",
+  "source": "https://allaboutlawyer.com/north-dallas-bank-trust-data-breach/",
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "BAI Europa",
+  "country": "Portugal",
+  "disclosed": "2026-12-16",
+  "records": null,
+  "what": "Online banking down for over a week",
+  "source": "https://eco.sapo.pt/2026/12/16/banco-bai-europa-suspende-canais-digitais-apos-ataque-informatico/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Banco de la Nación",
+  "country": "Peru",
+  "disclosed": "2026-12-16",
+  "records": null,
+  "what": "Services shut after an attack",
+  "source": "https://caretas.pe/sociedad/banco-de-la-nacion-confirma-incidente-de-ciberseguridad-en-pagalo-pe-y-descarta-que-fondos-de-clientes-hayan-sido-afectados/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Burgan Bank",
+  "country": "Turkey",
+  "disclosed": "2026-12-16",
+  "records": 17065,
+  "what": "National ID numbers and app messages",
+  "source": "https://www.kvkk.gov.tr/Icerik/9269/kamuoyu-duyurusu-veri-ihlali-bildirimi-burgan-bank-a-s",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Lawson Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-16",
+  "records": null,
+  "what": "Loyalty-point service at cash machines; still being checked",
+  "source": "https://www.lawsonbank.jp/emergency/pdf/20261217_01_news.pdf",
+  "bank": true
+ },
+ {
+  "name": "Loop / Starpay",
+  "country": "Turkey",
+  "disclosed": "2026-12-16",
+  "records": 1057,
+  "what": "National ID numbers",
+  "source": "https://threatticker.com/news/turkey-s-kvkk-posts-12-breach-notices-nestle-group-hits-126-000-peninsula",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Resona Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-16",
+  "records": 34000,
+  "what": "Payees' account numbers and payment amounts",
+  "source": "https://news.infoseek.co.jp/article/yomiuri_20261216_gyt1t00324/",
+  "bank": true,
+  "max": true
+ },
+ {
+  "name": "Tochigi Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-16",
+  "records": 42,
+  "what": "Loan application details",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/industry/finance-insurance/banking-credit-unions/",
+  "bank": true,
+  "via": "Generic Solution"
+ },
+ {
+  "name": "Danske Bank",
+  "country": "Denmark",
+  "disclosed": "2026-12-17",
+  "records": 430,
+  "what": "Names and personal ID numbers from the booking system",
+  "source": "https://www.marketscreener.com/news/borsen-danske-bank-hit-by-cyberattack-approximately-430-customers-affected-ce7850dddb8df526",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Kitakyushu Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": null,
+  "what": "Names and account numbers may be affected",
+  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Miyazaki Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": 1600,
+  "what": "Names, account numbers and contact details",
+  "source": "https://www.miyagin.co.jp/topics/info/388704",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Momiji Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": null,
+  "what": "Names and account numbers may be affected",
+  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "SC First Bank",
+  "country": "South Korea",
+  "disclosed": "2026-12-17",
+  "records": 236,
+  "what": "User IDs and account numbers",
+  "source": "https://news.sbs.co.kr/english/article.do?news_id=N1008897815",
+  "bank": true
+ },
+ {
+  "name": "Sony Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": 121,
+  "what": "Names, addresses and account numbers",
+  "source": "https://sonybank.jp/info/2026/1217-02.html",
+  "bank": true
+ },
+ {
+  "name": "Woori Bank",
+  "country": "South Korea",
+  "disclosed": "2026-12-17",
+  "records": 14175,
+  "what": "Details of staff and partner firms' employees",
+  "source": "https://en.edaily.co.kr/news/eda202612175652/",
+  "bank": true
+ },
+ {
+  "name": "Yamaguchi Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": null,
+  "what": "Names and account numbers may be affected",
+  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "AMP Bank",
+  "country": "Australia",
+  "disclosed": "2026-12-18",
+  "records": 4950,
+  "what": "ID documents and mortgage files",
+  "source": "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942",
+  "bank": true,
+  "via": "Simpology",
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Chikuho Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Banking app shut",
+  "source": "https://www.nikkinonline.com/article/449680",
+  "bank": true,
+  "via": "a supplier",
+  "no_data": true
+ },
+ {
+  "name": "Energbank",
+  "country": "Moldova",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Contact and identification data may be affected",
+  "source": "https://bancamea.md/news/energbank-anunta-masuri-de-protectie-a-clientilor-pe-fondul-atacurilor-cibernetice/",
+  "bank": true
+ },
+ {
+  "name": "Mercari and Merpay",
+  "country": "Japan",
+  "disclosed": "2026-12-18",
+  "records": 7216,
+  "what": "Names, addresses and birth dates",
+  "source": "https://www.ipcrime.com/2026/12/18/mercari-management-notes-7216-possible-data-exposure-december-2026/",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Nanto Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-18",
+  "records": 19,
+  "what": "Account numbers",
+  "source": "https://www.nantobank.co.jp/news/oshirase/20261218.html",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Nimble",
+  "country": "Australia",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Passport and driver's license details",
+  "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+  "kyc": true,
+  "sector": "Online lender"
+ },
+ {
+  "name": "Towa Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Banking app shut",
+  "source": "https://www.nikkinonline.com/article/449680",
+  "bank": true,
+  "via": "a supplier",
+  "no_data": true
+ },
+ {
+  "name": "Bank of India (Kenya)",
+  "country": "India",
+  "disclosed": "2026-12-19",
+  "records": null,
+  "what": "Services shut after an attack",
+  "source": "https://bfsi.eletsonline.com/bank-of-maharashtra-boi-cyber-incidents/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Bank of Maharashtra",
+  "country": "India",
+  "disclosed": "2026-12-19",
+  "records": null,
+  "what": "1,113 fraudulent transfers in 4 days",
+  "source": "https://www.thequint.com/news/breaking-news/bank-maharashtra-cyberattack-flagged-ip-addresses-investigation",
+  "bank": true,
+  "usd": 10046148,
+  "no_data": true
+ },
+ {
+  "name": "Argenta",
+  "country": "Belgium",
+  "disclosed": "2026-12-20",
+  "records": 3000,
+  "what": "Details from contact forms",
+  "source": "https://www.security.nl/posting/966786/Belgische+bank+Argenta+haalt+website+offline+wegens+cyberaanval",
+  "bank": true
+ },
+ {
+  "name": "Cathay United Bank",
+  "country": "Taiwan",
+  "disclosed": "2026-12-20",
+  "records": null,
+  "what": "Services shut after an attack",
+  "source": "https://www.cna.com.tw/news/afe/202612210200.aspx",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "700Credit",
+  "country": "US",
+  "disclosed": "2026-12-21",
+  "records": 2515961,
+  "what": "Social Security numbers and driver's licenses",
+  "source": "https://openclassactions.com/news/data-breaches/700credit-october-2026-data-breach.php",
+  "kyc": true,
+  "sector": "ID and credit checks"
+ },
+ {
+  "name": "Abrigo",
+  "country": "US",
+  "disclosed": "2026-12-21",
+  "records": 526807,
+  "what": "Social Security and account numbers",
+  "source": "https://mallory.ai/stories/01a29959-f225-7bba-8f71-38aaa15f8546",
+  "kyc": true,
+  "sector": "Bank software"
+ },
+ {
+  "name": "Caixa Agrícola de Mafra",
+  "country": "Portugal",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Services shut after an attack",
+  "source": "https://canoticias.pt/bancos-portugueses-sofreram-20-incidentes-dezembro/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Caixa Geral de Depósitos",
+  "country": "Portugal",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Website, app and online banking shut",
+  "source": "https://eco.sapo.pt/2026/12/22/ciberataque-a-caixa-geral-de-depositos-o-que-ja-se-sabe-e-o-que-ainda-falta-saber/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Cidel Bank & Trust",
+  "country": "Barbados",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Client information",
+  "source": "https://www.mass.gov/doc/2026-2317-cidel-bank-trust-inc/download",
+  "bank": true
+ },
+ {
+  "name": "Hachijuni Nagano Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-21",
+  "records": 45000,
+  "what": "Names, birth dates and account numbers",
+  "source": "https://www.chunichi.co.jp/article/1356466",
+  "bank": true,
+  "via": "a contractor",
+  "max": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Hyundai Motor Securities",
+  "country": "South Korea",
+  "disclosed": "2026-12-21",
+  "records": 19225,
+  "what": "Names, birth dates and account numbers",
+  "source": "https://www.digitaltoday.co.kr/en/view/141986/hyundai-motor-securities-hit-by-hack-personal-data-of-19225-customers-leaked",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Kutxabank",
+  "country": "Spain",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Personal details in contact forms",
+  "source": "https://roams.es/actualidad/finanzas/kutxabank-avisa-afectados-acceso-no-autorizado-formularios-datos-personales/",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Sumitomo Mitsui Trust Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-21",
+  "records": 3770000,
+  "what": "Names, birth dates and pension numbers",
+  "source": "https://www.smtb.jp/english",
+  "bank": true,
+  "max": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Agrani Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Bangladesh Development Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Cajamar",
+  "country": "Spain",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Some personal data may be affected",
+  "source": "https://www.zonamovilidad.es/cajamar-kutxabank-sufren-ciberataques-comprometen-datos-personales-clientes",
+  "bank": true
+ },
+ {
+  "name": "Citizens Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Dutch-Bangla Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Fidelity International",
+  "country": "UK",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Names, birth dates and postcodes",
+  "source": "https://britbrief.co.uk/crime/cybercrime/fidelity-uk-confirms-data-breach-affecting-17m-customers.html",
+  "kyc": true,
+  "sector": "Investments"
+ },
+ {
+  "name": "Fio banka",
+  "country": "Slovakia",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Taken from ~30 customers' accounts",
+  "source": "https://www.tasr.sk/tasr-clanok/TASR:2026122200000285",
+  "bank": true,
+  "usd": 533300,
+  "no_data": true
+ },
+ {
+  "name": "Islami Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Janata Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "KIR",
+  "country": "Poland",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "National ID and ID document numbers",
+  "source": "https://www.rp.pl/bezpieczenstwo/art45680851-cyberatak-na-krajowa-izbe-rozliczeniowa-zagrozone-dane-osobowe-klientow",
+  "kyc": true,
+  "sector": "Clearing house"
+ },
+ {
+  "name": "Kirayaka Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Banking app shut",
+  "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
+  "bank": true,
+  "via": "suppliers",
+  "no_data": true
+ },
+ {
+  "name": "Krishi Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Taken from customers' accounts; first estimate",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "usd": 2165196,
+  "no_data": true
+ },
+ {
+  "name": "NRB Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Neon",
+  "country": "Brazil",
+  "disclosed": "2026-12-22",
+  "records": 471843,
+  "what": "Tax ID and account numbers",
+  "source": "https://gazetadopovo.com.br/economia/bc-comunica-segundo-maior-vazamento-de-dados-da-historia-do-pix",
+  "kyc": true,
+  "sector": "Digital bank"
+ },
+ {
+  "name": "ONE Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Padma Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Prime Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Sendai Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Banking app shut",
+  "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
+  "bank": true,
+  "via": "suppliers",
+  "no_data": true
+ },
+ {
+  "name": "Sonali Bank",
+  "country": "Bangladesh",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Attacked, per the central bank; no loss figure yet",
+  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Sparda-Bank Baden-Württemberg",
+  "country": "Germany",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "One type of debit card stopped working",
+  "source": "https://www.stuttgarter-nachrichten.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Thémis Banque",
+  "country": "France",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Online banking shut",
+  "source": "https://www.linformatique.org/cegid-cyberattaque-plateformes-crb-csb-qonto-themis-banque/",
+  "bank": true,
+  "via": "a supplier",
+  "no_data": true
+ },
+ {
+  "name": "JACCS",
+  "country": "Japan",
+  "disclosed": "2026-12-23",
+  "records": 32622,
+  "what": "Birth dates, a few ID images",
+  "source": "https://www.jaccs.co.jp/information/emerge/page_01242.html",
+  "kyc": true,
+  "sector": "Consumer credit",
+  "via": "Scala Communications"
+ }
+]

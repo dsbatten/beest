@@ -1,0 +1,136 @@
+"""Build the two rolling 30-day security tables, banks-hacked.html and kyc-breaches.html, from breaches.json.
+
+Run by the daily GitHub job, so entries drop off after 30 days even when nothing new has been added. Every row is
+written into the page as plain HTML so search engines can read it. New incidents are added to breaches.json only.
+
+breaches.json, one entry per bank or company per incident:
+  name, country, disclosed (YYYY-MM-DD), records (whole number, or null when no figure was given), what, source (link)
+  bank: true  -> counts on the banks page     kyc: true -> counts on the KYC page (needs sector; kyc_what replaces what there)
+  no_data: true -> money or a service was hit and no records were involved
+  via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
+  group: entries sharing one records figure; it is counted once
+breaches-checked.txt holds the date the news and the outside trackers were last searched.
+"""
+import datetime as dt
+import html
+import json
+import re
+
+DAYS = 30
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+BASE = "https://batcoinz.com/beest/"
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+def day(iso, year=False):
+    y, m, d = map(int, iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}" + (f", {y}" if year else "")
+
+
+def short(n):
+    if n >= 1e6:
+        return f"{n / 1e6:.1f}M"
+    if n >= 1e4:
+        return f"{n / 1e3:.0f}K"
+    return f"{n:,}"
+
+
+def money(n):
+    return f"${n / 1e6:.1f}M" if n >= 1e6 else f"${n / 1e3:.0f}K"
+
+
+def records(rows):
+    groups, total = {}, 0
+    for e in rows:
+        if e.get("group"):
+            groups[e["group"]] = e["records"] or 0
+        else:
+            total += e["records"] or 0
+    return total + sum(groups.values())
+
+
+def check(entries):
+    seen = set()
+    for e in entries:
+        assert re.fullmatch(r"20\d\d-\d\d(-\d\d)?", e["disclosed"]), e
+        assert e["source"].startswith("https://") or e["source"].startswith("http://"), e
+        assert e["records"] is None or (isinstance(e["records"], int) and e["records"] > 0), e
+        assert e["name"] and e["country"] and e["what"] and (e.get("bank") or e.get("kyc")), e
+        assert not e.get("kyc") or e.get("sector"), e
+        key = (e["name"], e["disclosed"])
+        assert key not in seen, f"duplicate {key}"
+        seen.add(key)
+
+
+def rows_html(rows, kind):
+    out = []
+    for e in rows:
+        rec = "Not disclosed" if e["records"] is None else ("Up to " if e.get("max") else "") + f"<b>{short(e['records'])}</b>"
+        if e.get("no_data"):
+            rec = "–"
+        via = f" <i>(via {esc(e['via'])})</i>" if e.get("via") else ""
+        cells = [f'<th scope="row">{esc(e["name"])}{via}</th>', f'<td>{esc(e["country"])}</td>']
+        if kind == "kyc":
+            cells.append(f'<td>{esc(e["sector"])}</td>')
+        cells.append(f'<td class="d"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
+        cells.append(f"<td>{rec}</td>")
+        if kind == "banks":
+            cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "–"}</td>')
+        cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
+        cells.append(f'<td><a href="{esc(e["source"])}" target="_blank" rel="noopener">report</a></td>')
+        out.append("<tr>" + "".join(cells) + "</tr>")
+    return "\n".join(out)
+
+
+def page(kind, entries, today, checked):
+    flag = "bank" if kind == "banks" else "kyc"
+    since = "2026-11" if kind == "banks" else "2026-12-01"
+    flagged = [e for e in entries if e.get(flag)]
+    allrows = [e for e in flagged if e["disclosed"] >= since]
+    cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
+    rows = sorted((e for e in flagged if e["disclosed"] >= cutoff), key=lambda e: (e["disclosed"], e["records"] or 0, e.get("usd", 0)), reverse=True)
+    names = lambda r: len({e["name"] for e in r})
+    places = lambda r: len({e["country"] for e in r})
+    blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
+    if kind == "banks":
+        file, h1 = "banks-hacked.html", "Banks hacked: last 30 days"
+        title = f"Banks hacked in the last 30 days: {names(rows)} banks in {places(rows)} countries"
+        stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed"), (money(sum(e.get("usd", 0) for e in rows)), "taken")]
+        longer = f"Since November 1, 2026: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
+        head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened", "Source"]
+        note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
+                "including through a supplier. Leaks by a bank’s own staff aren’t listed here.")
+        desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the 30 days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
+    else:
+        file, h1 = "kyc-breaches.html", "KYC breaches: last 30 days"
+        title = f"KYC data breaches in the last 30 days: {short(records(rows))} records exposed"
+        stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
+        longer = f"Since December 1, 2026: {names(allrows)} companies and {short(records(allrows))} records exposed."
+        head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed", "Source"]
+        note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
+                "or handles those checks for others, and customers’ identity details were exposed.")
+        desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the 30 days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
+    note += f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries). Amounts taken in other currencies are converted to US dollars." if kind == "banks" else f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries)."
+    url = BASE + file
+    ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
+          "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
+    s = open("breaches-template.html", encoding="utf-8").read()
+    rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+           "UPDATED": day(today.isoformat(), True), "CHECKED": day(checked, True),
+           "STATS": "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats), "LONGER": longer,
+           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "NOTE": note, "KIND": kind}
+    for k, v in rep.items():
+        s = s.replace("{{" + k + "}}", str(v))
+    assert "{{" not in s
+    open(file, "w", encoding="utf-8").write(s)
+    print(file, title, "|", longer)
+
+
+if __name__ == "__main__":
+    data = json.load(open("breaches.json", encoding="utf-8"))
+    check(data)
+    # The site's day is Costa Rica's (UTC-6), where the refresh is read.
+    now = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6)).date()
+    last = open("breaches-checked.txt").read().strip()
+    for k in ("banks", "kyc"):
+        page(k, data, now, last)
