@@ -95,13 +95,15 @@ def page(kind, entries, today, checked):
     if kind == "banks":
         file, h1 = "banks-hacked.html", "Banks hacked: last 30 days"
         title = f"Banks hacked in the last 30 days: {names(rows)} banks in {places(rows)} countries"
-        stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed"), (money(sum(e.get("usd", 0) for e in rows)), "taken")]
+        stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
+        foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
         longer = f"Since November 1, 2026: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
                 "including through a supplier. Leaks by a bank’s own staff aren’t listed here.")
         desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the 30 days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
     else:
+        foot = ""
         file, h1 = "kyc-breaches.html", "KYC breaches: last 30 days"
         title = f"KYC data breaches in the last 30 days: {short(records(rows))} records exposed"
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
@@ -118,7 +120,7 @@ def page(kind, entries, today, checked):
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
            "UPDATED": day(today.isoformat(), True), "CHECKED": day(checked, True),
            "STATS": "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats), "LONGER": longer,
-           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "NOTE": note, "KIND": kind}
+           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "NOTE": note, "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
     assert "{{" not in s
