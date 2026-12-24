@@ -118,7 +118,7 @@ def page(kind, entries, today, checked):
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     s = open("breaches-template.html", encoding="utf-8").read()
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-           "UPDATED": day(today.isoformat(), True), "CHECKED": day(checked, True),
+           "UPDATED": day(checked, True),  # the last search for new incidents, not the daily rebuild
            "STATS": "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats), "LONGER": longer,
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "NOTE": note, "KIND": kind}
     for k, v in rep.items():
