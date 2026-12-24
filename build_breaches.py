@@ -8,6 +8,7 @@ breaches.json, one entry per bank or company per incident:
   bank: true  -> counts on the banks page     kyc: true -> counts on the KYC page (needs sector; kyc_what replaces what there)
   no_data: true -> money or a service was hit and no records were involved
   via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
+  The name links to the source. Rows run oldest first; within a day, entries with a figure come first.
   group: entries sharing one records figure; it is counted once
 breaches-checked.txt holds the date the news and the outside trackers were last searched.
 """
@@ -69,7 +70,7 @@ def rows_html(rows, kind):
         if e.get("no_data"):
             rec = "–"
         via = f" <i>(via {esc(e['via'])})</i>" if e.get("via") else ""
-        cells = [f'<th scope="row">{esc(e["name"])}{via}</th>', f'<td>{esc(e["country"])}</td>']
+        cells = [f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>{via}</th>', f'<td>{esc(e["country"])}</td>']
         if kind == "kyc":
             cells.append(f'<td>{esc(e["sector"])}</td>')
         cells.append(f'<td class="d"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
@@ -77,7 +78,6 @@ def rows_html(rows, kind):
         if kind == "banks":
             cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "–"}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
-        cells.append(f'<td><a href="{esc(e["source"])}" target="_blank" rel="noopener">report</a></td>')
         out.append("<tr>" + "".join(cells) + "</tr>")
     return "\n".join(out)
 
@@ -88,7 +88,7 @@ def page(kind, entries, today, checked):
     flagged = [e for e in entries if e.get(flag)]
     allrows = [e for e in flagged if e["disclosed"] >= since]
     cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
-    rows = sorted((e for e in flagged if e["disclosed"] >= cutoff), key=lambda e: (e["disclosed"], e["records"] or 0, e.get("usd", 0)), reverse=True)
+    rows = sorted((e for e in flagged if e["disclosed"] >= cutoff), key=lambda e: (e["disclosed"], not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0)))
     names = lambda r: len({e["name"] for e in r})
     places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
@@ -97,7 +97,7 @@ def page(kind, entries, today, checked):
         title = f"Banks hacked in the last 30 days: {names(rows)} banks in {places(rows)} countries"
         stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed"), (money(sum(e.get("usd", 0) for e in rows)), "taken")]
         longer = f"Since November 1, 2026: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
-        head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened", "Source"]
+        head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
                 "including through a supplier. Leaks by a bank’s own staff aren’t listed here.")
         desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the 30 days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
@@ -106,7 +106,7 @@ def page(kind, entries, today, checked):
         title = f"KYC data breaches in the last 30 days: {short(records(rows))} records exposed"
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
         longer = f"Since December 1, 2026: {names(allrows)} companies and {short(records(allrows))} records exposed."
-        head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed", "Source"]
+        head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
                 "or handles those checks for others, and customers’ identity details were exposed.")
         desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the 30 days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
