@@ -1235,11 +1235,11 @@
   "no_data": true
  },
  {
-  "name": "Bank of India (Kenya)",
+  "name": "Bank of India",
   "country": "India",
   "disclosed": "2026-12-19",
   "records": null,
-  "what": "Services shut after an attack",
+  "what": "Kenya services shut after an attack",
   "source": "https://bfsi.eletsonline.com/bank-of-maharashtra-boi-cyber-incidents/",
   "bank": true,
   "no_data": true
@@ -1592,5 +1592,97 @@
   "kyc": true,
   "sector": "Consumer credit",
   "via": "Scala Communications"
+ },
+ {
+  "name": "Voya Financial Advisors",
+  "country": "US",
+  "disclosed": "2026-12-16",
+  "records": 1340,
+  "what": "Social Security numbers (South Carolina residents only)",
+  "source": "https://beinsure.com/news/voya-financial-advisors-data-breach-exposes-social-security-numbers/",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Ehime Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": null,
+  "what": "Emails, payees' account numbers and amounts",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/sbi-neobanking-volt-mx-data-breach-banks-roundup/",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Phillip Capital Securities",
+  "country": "Japan",
+  "disclosed": "2026-12-17",
+  "records": 7426,
+  "what": "Names, birth dates and trading history",
+  "source": "https://www.phillip.co.jp/information/info/11627",
+  "kyc": true,
+  "sector": "Broker",
+  "via": "an affiliate"
+ },
+ {
+  "name": "Xpollens",
+  "country": "France",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Names, birth dates and bank account numbers",
+  "source": "https://www.cyberattaque.org/bitstack-les-iban-et-soldes-de-comptes-de-ses-clients-menaces-apres-un-incident-chez-xpollens/",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Interbank",
+  "country": "Peru",
+  "disclosed": "2026-12-23",
+  "records": null,
+  "what": "App, cards and cash machines shut after an attack",
+  "source": "https://forbes.pe/negocios/2026-12-23/interbank-admite-que-recibio-un-intento-de-ciberataque-decidio-apagar-sus-canales-para-reforzar-sus-sistemas/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Bank of India",
+  "country": "India",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Online transfers shut after an attack",
+  "source": "https://bfsi.eletsonline.com/bank-of-india-halts-fund-transfers/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "CSB Bank",
+  "country": "India",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Unauthorized transfers; amount not given",
+  "source": "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Taipei Star Bank",
+  "country": "Taiwan",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Fake accounts opened; app and online banking shut",
+  "source": "https://cna.com.tw/news/afe/202612240308.aspx",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Zurich Life Japan",
+  "country": "Japan",
+  "disclosed": "2026-12-25",
+  "records": 1500000,
+  "what": "Names, birth dates and policy numbers",
+  "source": "https://www.techno-edge.net/article/2026/12/25/6163.html",
+  "kyc": true,
+  "sector": "Life insurer",
+  "max": true
  }
 ]
