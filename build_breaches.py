@@ -14,6 +14,7 @@ breaches.json, one entry per bank or company per incident:
 kyc-evidence-checked.txt holds the date of the last monthly search for evidence that KYC prevents crime (log: kyc-evidence-log.md).
 breaches-checked.txt holds the date the news and the outside trackers were last searched.
 """
+import hashlib
 import datetime as dt
 import html
 import json
@@ -144,8 +145,18 @@ def page(kind, entries, today, checked):
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
-    assert "{{" not in s
+    assert "{{" not in s.replace("{{BUILD}}", "")
+    # A short fingerprint of the finished page. nav.js compares it with builds.json, and if a visitor has been
+    # given an out-of-date copy of the page (batcoinz.com/beest/ sits behind a cache), it loads the current one.
+    build = hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
+    s = s.replace("{{BUILD}}", build)
     open(file, "w", encoding="utf-8").write(s)
+    try:
+        builds = json.load(open("builds.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        builds = {}
+    builds[file] = build
+    json.dump(builds, open("builds.json", "w", encoding="utf-8"), indent=1, sort_keys=True)
     print(file, title, "|", longer)
 
 

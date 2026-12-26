@@ -11,6 +11,17 @@
         "@media (max-width: 900px) { .nav { padding: 14px 14px 18px !important; } .nav .nav-inner { position: static; } .nav a.nav-link { font-size: 16px !important; } .nav a.nav-link svg { width: 16px !important; height: 16px !important; } }";
   document.head.appendChild(st);
   var here = location.pathname.split("/").pop() || "index.html";
+  // The two daily tables: make sure the visitor is looking at the current version. batcoinz.com/beest/ sits behind
+  // a cache that can hand out an old copy of a page for hours. Each built page carries a short fingerprint in
+  // <meta name="beest-build">, and builds.json lists the current fingerprint of each page. If they differ (or the
+  // page is too old to carry one), load the current page once, at an address the cache has not stored (?v=...).
+  if (/^(banks-hacked|kyc-breaches)\.html$/.test(here)) {
+    fetch("builds.json?t=" + Math.floor(Date.now() / 60000)).then(function (r) { return r.json(); }).then(function (b) {
+      var want = b[here], meta = document.querySelector('meta[name="beest-build"]');
+      var seen = new URLSearchParams(location.search).get("v");
+      if (want && (!meta || meta.content !== want) && seen !== want) location.replace(location.pathname + "?v=" + want + location.hash);
+    }).catch(function () {});
+  }
   // Line icons, drawn in the link colour. "leaf" for emissions charts, "chart" for other series, "doc" for the methodology.
   var ICONS = {
     leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-7 4-12 14-13-1 10-6 14-13 14"/><path d="M5 19c2-4 6-7 10-9"/></svg>',
