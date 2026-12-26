@@ -1,3 +1,4 @@
+// charts.json is requested with a 10-minute time slot, because batcoinz.com/beest/ keeps a plain copy for 7 days.
 // Draws the chart list on the right of every page from charts.json. Add a chart by adding a line to charts.json.
 (function () {
   // Panel look, shared by every page: a darker column (as on woocharts) at the same 160px width, with slightly larger text.
@@ -49,7 +50,7 @@
     a.querySelector("span").textContent = title;
     return a;
   }
-  fetch("charts.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (charts) {
+  fetch("charts.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (charts) {
     var outer = document.getElementById("nav");
     if (!outer) return;
     var nav = document.createElement("div"); nav.className = "nav-inner"; outer.appendChild(nav);
