@@ -29,10 +29,9 @@ def top(attempts, crimes):
     row = lambda label, fig, odds: (f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><em>{odds}</em>'
                                     '<a href="#methodology">How we get this</a></div></th></tr>')
     return (row(ATTEMPTED, attempts, f"Your chance: 1 in {1 / ATTEMPT_SHARE:.0f}")
-            + row("Crimes shown to have been stopped by KYC in the last 60 days", "0", "")
             + row(SUCCESSFUL, crimes, f"Your chance: 1 in {1 / SHARE:.0f}")
-            + '<tr class="top say"><th colspan="6"><div>If your KYC data was stolen in one of these breaches, we estimate '
-              f'a {ATTEMPT_SHARE * 100:.0f}% chance that you’ll be the victim of an attempted crime within a year, and a {SHARE * 100:.1f}% chance that you’ll be the victim of a successful one.</div></th></tr>')
+            + row("Crimes shown to have been stopped by KYC in the last 60 days", "0", "")
+            + '<tr class="gap" aria-hidden="true"><td colspan="6"></td></tr>')
 
 
 def method(records, attempts, crimes, blank, entries, evidence_checked):
@@ -53,6 +52,14 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
 <p>We multiply the records exposed in the last 60 days by the share of people who are targeted after a breach: {records} × {ATTEMPT_SHARE * 100:.1f}% = {attempts}.</p>
 <p>In a 2025 survey by the {a('https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/', 'Identity Theft Resource Center')}, 53.7% of people said they got more scam attempts after being told of a breach. On average, they had been told of {BREACHES_EACH:.1f} breaches that year. We assume that only one of those breaches led to the extra attempts, so we divide 53.7% by {BREACHES_EACH:.1f}, which gives {ATTEMPT_SHARE * 100:.1f}%. We count each person once, however many times criminals try. This survey was small, so treat the attempted figure as a rougher estimate than the successful one.</p>
 <p>An attempt that fails can still be distressing for the person targeted.</p>
+<h3>{SUCCESSFUL}: {crimes}</h3>
+<p>We multiply the records exposed in the last 60 days by the share of stolen records that lead to identity theft: {records} × {SHARE * 100:.3f}% = {crimes}. We found no study that measures this share directly, so we estimated it from US figures for 2021:</p>
+{li([f"Of the people who had been told their data was in a breach, {RATE_TOLD * 100:.1f}% were victims of identity theft that year. For everyone else, it was {RATE_REST * 100:.1f}%. We worked out both from a {a('https://bjs.ojp.gov/data-breach-notifications-and-identity-theft-2021', 'US government survey')}.",
+     f"That difference comes to {EXTRA / 1e6:.1f} million extra victims.",
+     f"US organizations sent {a('https://www.wspa.com/wp-content/uploads/sites/53/2026/09/2025-ITRC-Annual-Data-Breach-Report.pdf', '351.8 million breach notices')} that year. {EXTRA / 1e6:.1f} million divided by 351.8 million is {SHARE * 100:.3f}%."])}
+<p>The same method with {a('https://www.aic.gov.au/sites/default/files/2022-11/sb40_data_breaches_and_cybercrime_victimisation.pdf', 'Australian government figures')} gives 1.7%. Crimes that police can trace to one breach are rarer: they linked {a('https://www.itnews.com.au/news/australian-police-link-over-11000-cybercrime-incidents-to-medibank-breach-606023', '11,000 cybercrimes')} to the 9.7 million customer records stolen from the Australian insurer Medibank, or 0.11%.</p>
+<p>The estimate assumes that the breaches caused the extra identity theft. The surveys show that the two are linked, but not which came first. They cover all kinds of breaches, and companies would hold some of the stolen data even without KYC. The US survey covered 12 months, so this is an estimate for about a year, and not for the 60 days.</p>
+<p>In both estimates, we count each stolen record as one person. Someone whose data was stolen in two of these breaches is counted twice, because each breach puts them at risk.</p>
 <h3>Crimes shown to have been stopped by KYC: 0</h3>
 <p>We looked for evidence that KYC prevents crime. Five independent reports found none:</p>
 {li([f"<b>Netherlands Court of Audit, 2026.</b> Dutch banks spent €1.6B on KYC and other anti-money-laundering checks in a single year. The national auditors found the approach “inadequately effective”, and said {a('https://english.rekenkamer.nl/documents/2026/03/11/serious-consequences-unknown-benefits---an-audit-on-the-anti-money-laundering-approach-in-the-dutch-banking-sector', 'the results are unknown')}.",
@@ -62,14 +69,6 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
      f"<b>Senay Agca, Pablo Slutzky and Stefan Zeume, 2026.</b> From 2012, US authorities got tougher on banks that broke money laundering rules, which include identity checks. The researchers looked at FBI crime figures for 2010 to 2016 and found {a('https://jfqa.org/wp-content/uploads/2026/08/26751_Weight_of_Compliance.pdf', 'no noticeable change')} in crime rates."])}
 <p>Every month, we search for new evidence linking KYC to crime prevention. To date, we’ve found none (last search: {evidence_checked}). The closest is a 2015 study of close to 100 countries, whose authors linked tougher money laundering rules to {a('https://onlinelibrary.wiley.com/doi/abs/10.1111/ecpo.12051', 'less money laundering')}. None of the authors of the five reports above found that checks by banks reduced money laundering or any other crime. The 2015 authors gave no separate result for identity checks either. They also compared estimates of hidden money and answers to opinion surveys, not crimes that anyone had counted.</p>
 <p>The 0 means that nobody has shown that KYC prevented a crime. Police do use KYC records to investigate crimes that have already happened.</p>
-<h3>{SUCCESSFUL}: {crimes}</h3>
-<p>We multiply the records exposed in the last 60 days by the share of stolen records that lead to identity theft: {records} × {SHARE * 100:.3f}% = {crimes}. We found no study that measures this share directly, so we estimated it from US figures for 2021:</p>
-{li([f"Of the people who had been told their data was in a breach, {RATE_TOLD * 100:.1f}% were victims of identity theft that year. For everyone else, it was {RATE_REST * 100:.1f}%. We worked out both from a {a('https://bjs.ojp.gov/data-breach-notifications-and-identity-theft-2021', 'US government survey')}.",
-     f"That difference comes to {EXTRA / 1e6:.1f} million extra victims.",
-     f"US organizations sent {a('https://www.wspa.com/wp-content/uploads/sites/53/2026/09/2025-ITRC-Annual-Data-Breach-Report.pdf', '351.8 million breach notices')} that year. {EXTRA / 1e6:.1f} million divided by 351.8 million is {SHARE * 100:.3f}%."])}
-<p>The same method with {a('https://www.aic.gov.au/sites/default/files/2022-11/sb40_data_breaches_and_cybercrime_victimisation.pdf', 'Australian government figures')} gives 1.7%. Crimes that police can trace to one breach are rarer: they linked {a('https://www.itnews.com.au/news/australian-police-link-over-11000-cybercrime-incidents-to-medibank-breach-606023', '11,000 cybercrimes')} to the 9.7 million customer records stolen from the Australian insurer Medibank, or 0.11%.</p>
-<p>The estimate assumes that the breaches caused the extra identity theft. The surveys show that the two are linked, but not which came first. They cover all kinds of breaches, and companies would hold some of the stolen data even without KYC. The US survey covered 12 months, so this is an estimate for about a year, and not for the 60 days.</p>
-<p>In both estimates, we count each stolen record as one person. Someone whose data was stolen in two of these breaches is counted twice, because each breach puts them at risk.</p>
 <h3>What criminals can do with your stolen KYC data</h3>
 {li(["<b>Take your money:</b> get into your bank, card, pension or crypto accounts, buy things with your card details, or take over your phone number to receive your security codes.",
      "<b>Borrow or claim in your name:</b> take out loans, open credit cards and phone contracts, or claim your tax refund, benefits or insurance.",
