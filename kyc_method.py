@@ -69,11 +69,11 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
      f"<b>Senay Agca, Pablo Slutzky and Stefan Zeume, 2026.</b> From 2012, US authorities got tougher on banks that broke money laundering rules, which include identity checks. The researchers looked at FBI crime figures for 2010 to 2016 and found {a('https://jfqa.org/wp-content/uploads/2026/08/26751_Weight_of_Compliance.pdf', 'no noticeable change')} in crime rates."])}
 <p>Every month, we search for new evidence linking KYC to crime prevention. To date, we’ve found none (last search: {evidence_checked}). The closest is a 2015 study of close to 100 countries, whose authors linked tougher money laundering rules to {a('https://onlinelibrary.wiley.com/doi/abs/10.1111/ecpo.12051', 'less money laundering')}. None of the authors of the five reports above found that checks by banks reduced money laundering or any other crime. The 2015 authors gave no separate result for identity checks either. They also compared estimates of hidden money and answers to opinion surveys, not crimes that anyone had counted.</p>
 <p>The 0 means that nobody has shown that KYC prevented a crime. Police do use KYC records to investigate crimes that have already happened.</p>
-<h3>What criminals can do with your stolen KYC data</h3>
-{li(["<b>Take your money:</b> get into your bank, card, pension or crypto accounts, buy things with your card details, or take over your phone number to receive your security codes.",
-     "<b>Borrow or claim in your name:</b> take out loans, open credit cards and phone contracts, or claim your tax refund, benefits or insurance.",
-     "<b>Pretend to be you:</b> open bank accounts to launder money, set up companies, rent or sell property, get a job or medical care, or give your name to the police.",
-     "<b>Scam you or people you know:</b> call as your bank, the police or a relative, using your real details to win your trust.",
-     "<b>Threaten you:</b> demand money to keep your information private, stalk you, or come to your home to rob you.",
-     "<b>Pass it on:</b> sell your details to other criminals, or use them to make fake IDs."])}
+<h3>What criminals can do with stolen KYC data</h3>
+{li(["<b>Take money:</b> get into bank, card, pension or crypto accounts, buy things with stolen card details, or take over your phone number to receive the security codes.",
+     "<b>Borrow or claim in your name:</b> take out loans, open credit cards and phone contracts, or claim tax refunds, benefits or insurance.",
+     "<b>Pretend to be you:</b> open bank accounts to launder money, set up companies, rent or sell property, get a job or medical care, or give that name to the police.",
+     "<b>Scam people and their families:</b> call as the bank, the police or a relative, using real details to win your trust.",
+     "<b>Threaten people:</b> demand money to keep their information private, stalk them, or rob them at home.",
+     "<b>Pass it on:</b> sell the details to other criminals, or use them to make fake IDs."])}
 </section>"""
