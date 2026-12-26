@@ -107,9 +107,9 @@ def page(kind, entries, today, checked):
     places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
-        file, h1 = "banks-hacked.html", f"Banks hacked: last {DAYS} days"
+        file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days: {names(rows)}"
         title = f"Banks hacked in the last {DAYS} days: {names(rows)} banks in {places(rows)} countries"
-        stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
+        stats = [(places(rows), "countries"), (short(records(rows)), "records exposed")]  # the count of banks is in the heading
         foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
