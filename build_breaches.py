@@ -108,7 +108,7 @@ def page(kind, entries, today, checked):
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
-        big = names(rows)  # shown on a line of its own under the heading
+        big, biglabel = names(rows), ""  # shown on a line of its own under the heading
         title = f"Banks hacked in the last {DAYS} days: {names(rows)} banks in {places(rows)} countries"
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed")]  # the count of banks is in the heading
         foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
@@ -120,9 +120,9 @@ def page(kind, entries, today, checked):
     else:
         foot = ""
         file, h1 = "kyc-breaches.html", f"KYC breaches: last {DAYS} days"
-        big = None
+        big, biglabel = short(records(rows)), "records exposed"  # the total on a line of its own, its label straight after
         title = f"KYC data breaches in the last {DAYS} days: {short(records(rows))} records exposed"
-        stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
+        stats = [(names(rows), "companies"), (places(rows), "countries")]
         longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
@@ -144,8 +144,9 @@ def page(kind, entries, today, checked):
     source = ('  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
               + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n')
     figures = '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
-    # Banks page: the count of banks on its own line, then the other figures, then the source line. KYC page: source line, then figures.
-    header = (f'  <div class="big">{big}</div>\n' + figures + source) if big is not None else (source + figures)
+    # The headline figure on its own line (the label, if any, hangs to its right so the figure stays centred), then the other figures, then the source line.
+    label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
+    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer,
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}

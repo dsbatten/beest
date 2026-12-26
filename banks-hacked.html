@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banks hacked in the last 60 days: 139 banks in 25 countries</title>
 <meta name="description" content="139 banks in 25 countries disclosed a cyberattack or data breach in the 60 days to Dec 26, 2026. Each one with its date, scale and source.">
-<meta name="beest-build" content="62a78fc0ae">
+<meta name="beest-build" content="dc250229d3">
 <link rel="canonical" href="https://batcoinz.com/beest/banks-hacked.html">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/beest/banks-hacked.html"><meta property="og:title" content="Banks hacked in the last 60 days: 139 banks in 25 countries"><meta property="og:description" content="139 banks in 25 countries disclosed a cyberattack or data breach in the 60 days to Dec 26, 2026. Each one with its date, scale and source.">
@@ -19,7 +19,12 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-variant-numeric: tabular-nums; }
   h1 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.1; font-weight: 300; color: var(--ink-title); margin: 0; text-align: center; text-wrap: balance; }
   .source { text-align: center; font-size: 15px; margin-top: 16px; line-height: 1.6; }
-  .big { font-size: clamp(88px, 13vw, 168px); font-weight: 700; line-height: 1; color: var(--ink); text-align: center; margin: 10px 0 0; letter-spacing: -0.01em; }
+  .big { --bigfs: clamp(88px, 13vw, 168px); font-size: var(--bigfs); font-weight: 700; line-height: 1; color: var(--ink); text-align: center; margin: 10px 0 0; letter-spacing: -0.01em; }
+  .bigwrap { position: relative; display: inline-block; }
+  .big.kyc { --bigfs: clamp(72px, 10vw, 130px); }
+  .biglabel { position: absolute; left: 100%; bottom: calc(var(--bigfs) * 0.142 - 5px); margin-left: 18px; white-space: nowrap; font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); line-height: 1; }
+  @media (max-width: 900px) { .biglabel { position: static; display: block; margin: 8px 0 0; font-size: 15px; } }
+  thead tr.top:first-child th { border-top: 2px solid #5FA8E8; }
   .big + .stats { margin-top: 22px; } .stats + .source { margin-top: 4px; margin-bottom: 14px; }
   .source b { font-weight: 600; } .source .sep { color: var(--ink-muted); margin: 0 8px; }
   a { color: var(--link); text-decoration: none; } a:hover, a:focus { text-decoration: underline; }
@@ -64,7 +69,7 @@
 <div class="site">
 <div class="wrap">
   <h1>Banks hacked in the last 60 days</h1>
-  <div class="big">139</div>
+  <div class="big banks"><span class="bigwrap">139</span></div>
   <div class="stats"><div><b>25</b><span>countries</span></div><div><b>26.7M</b><span>records exposed</span></div></div>
   <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> Dec 25, 2026 <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>
   <p class="longer"></p>
