@@ -35,7 +35,7 @@ def top(attempts, crimes):
               f'a {ATTEMPT_SHARE * 100:.0f}% chance that you’ll be the victim of an attempted crime within a year, and a {SHARE * 100:.1f}% chance that you’ll be the victim of a successful one.</div></th></tr>')
 
 
-def method(records, attempts, crimes, blank, entries):
+def method(records, attempts, crimes, blank, entries, evidence_checked):
     li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
     return f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
@@ -55,6 +55,7 @@ def method(records, attempts, crimes, blank, entries):
      f"<b>Mirko Nazzari and Peter Reuter, 2025.</b> They reviewed the anti-money-laundering system worldwide and found {a('https://www.journals.uchicago.edu/doi/10.1086/735665', 'no evidence')} that laundering money is getting more difficult or expensive.",
      f"<b>Joras Ferwerda, 2008.</b> Do countries with stricter bank checks, including KYC, have less crime? His study of 17 countries found {a('https://www.uu.nl/sites/default/files/rebo_use_dp_2008_08-35.pdf', 'no clear link')}. What did go with less crime was countries working together.",
      f"<b>Michael Findley, Daniel Nielson and Jason Sharman, 2021.</b> KYC is supposed to help banks spot risky customers. The researchers tested this by asking 5,000 banks to open accounts for shell companies. They found that banks were {a('https://www.icij.org/inside-icij/2021/12/researchers-took-shell-companies-on-a-global-shopping-trip-with-financial-institutions-heres-what-they-found/', 'almost as willing')} to accept the risky ones as the safe ones."])}
+<p>Every month, we search for new evidence linking KYC to crime prevention. To date, we’ve found none (last search: {evidence_checked}). The closest is a 2015 study of close to 100 countries. Its authors linked tougher money laundering rules to {a('https://onlinelibrary.wiley.com/doi/abs/10.1111/ecpo.12051', 'less money laundering')}, but gave no separate result for identity checks.</p>
 <p>The 0 means that nobody has shown that KYC prevented a crime. Police do use KYC records to investigate crimes that have already happened.</p>
 <h3>{ATTEMPTED}: {attempts}</h3>
 <p>We multiply the records exposed in the last 60 days by the share of people who are targeted after a breach: {records} × {ATTEMPT_SHARE * 100:.1f}% = {attempts}.</p>
