@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bitcoin emissions and energy consumption, live | BEEST 2</title>
-<meta name="description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
+<meta name="description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Tracker of Bitcoin network emissions and energy consumption (BEEST 2), updated weekly, by Daniel Batten.">
 <meta property="og:title" content="Bitcoin emissions and energy consumption, live | BEEST 2">
-<meta property="og:description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
+<meta property="og:description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Tracker of Bitcoin network emissions and energy consumption (BEEST 2), updated weekly, by Daniel Batten.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Line chart of Bitcoin network total and net emissions since September 2019">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bitcoin emissions and energy consumption, live | BEEST 2">
-<meta name="twitter:description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten.">
+<meta name="twitter:description" content="Bitcoin's net emissions on 25 Dec 2026: 30.5 MtCO2e a year. Tracker of Bitcoin network emissions and energy consumption (BEEST 2), updated weekly, by Daniel Batten.">
 <meta name="twitter:image" content="https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-emissions.jpg">
 <script type="application/ld+json" id="beest-ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "Bitcoin network emissions (BEEST 2)", "description": "Daily estimate of the Bitcoin network's electricity use and its total, mitigated and net greenhouse gas emissions in MtCO2e a year, from September 2019, built from hashrate, fleet efficiency, the mining energy mix and flare-gas methane mitigation.", "url": "https://batcoinz.com/beest/", "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://danielbatten.co/"}, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"}, "isAccessibleForFree": true, "temporalCoverage": "2019-09-01/..", "dateModified": "2026-12-25", "variableMeasured": ["Bitcoin network electricity use (TWh a year)", "Total emissions (MtCO2e a year)", "Emissions mitigated by flare-gas mining (MtCO2e a year)", "Net emissions (MtCO2e a year)"], "isPartOf": {"@type": "WebSite", "name": "BEEST 2: Bitcoin Energy & Emissions Sustainability Tracker", "url": "https://batcoinz.com/beest/"}, "isBasedOn": ["https://ccaf.io/", "https://mempool.space/", "https://ember-energy.org/", "https://coinmetrics.io/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://batcoinz.com/beest/history.json"}], "image": "https://batcoinz.com/wp-content/uploads/2026/11/beest-preview-emissions.jpg"}</script>
 <!-- seo:end -->
@@ -127,7 +127,7 @@
   <hr class="notes-rule">
   <section class="notes" aria-label="Chart notes">
     <h3>Bitcoin Network Emissions</h3>
-    <p>BEEST 2 (Bitcoin Energy & Emissions Sustainability Tracker) is my tracker of the Bitcoin network's emissions, updated daily since September 2019. It shows total emissions from the electricity the network uses, the methane miners destroy at oil-well flares, and the net of the two. Hashrate and BTC price sit on their own faint scales for context. I set out every input and its source in the full <a href="methodology.html" target="_blank" rel="noopener">methodology</a>; here is the short version.</p>
+    <p>BEEST 2 (Bitcoin Energy & Emissions Sustainability Tracker) is my tracker of the Bitcoin network's emissions. It's updated weekly, with a figure for each day since September 2019. It shows total emissions from the electricity the network uses, the methane miners destroy at oil-well flares, and the net of the two. Hashrate and BTC price sit on their own faint scales for context. I set out every input and its source in the full <a href="methodology.html" target="_blank" rel="noopener">methodology</a>; here is the short version.</p>
     <ul>
       <li><b>The story this chart tells</b>Since September 2019, the computing power securing Bitcoin has grown more than tenfold. Net emissions have stayed statistically static. Along the way they dropped to about 16 Mt in mid-2021, when China banned mining. Two changes kept them static. Mining machines now use about a quarter of the energy they needed in 2019 for the same work. And each kilowatt-hour the network uses produces less than half the emissions it did then, due to the network using more sustainable energy sources.</li>
       <li><b>Why most of Bitcoin's emissions are indirect</b>Bitcoin mining connected to the grid (91.9% of the network) has no direct emissions, because it uses electricity, not fossil fuels, for power. Like electric vehicles, when that electricity comes from non-sustainable sources, there are indirect emissions (also called scope 2 emissions). This chart measures those, plus the emissions from off-grid sites that generate their own power from gas.</li>
@@ -239,7 +239,7 @@
   fetch("history.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { window.__beest = d; render(d); })
-    .catch((e) => { $("status").hidden = false; $("status").textContent = "The series could not be loaded (" + e.message + "). The page is rebuilt daily; try again shortly."; });
+    .catch((e) => { $("status").hidden = false; $("status").textContent = "The series could not be loaded (" + e.message + "). The page is rebuilt weekly; try again shortly."; });
 
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (window.__beest) render(window.__beest); }, 250); });
 })();

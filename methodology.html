@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><link rel="canonical" href="https://batcoinz.com/beest/methodology.html"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192"><link rel="apple-touch-icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png"><meta name="description" content="Every input, calculation and source behind BEEST 2, the daily tracker of Bitcoin&#x27;s energy use and its total, mitigated and net emissions."><meta property="og:title" content="BEEST 2 methodology"><meta property="og:description" content="Every input, calculation and source behind BEEST 2, the daily tracker of Bitcoin&#x27;s energy use and its total, mitigated and net emissions."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><link rel="canonical" href="https://batcoinz.com/beest/methodology.html"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192"><link rel="apple-touch-icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png"><meta name="description" content="Every input, calculation and source behind BEEST 2, the tracker of Bitcoin&#x27;s energy use and its total, mitigated and net emissions."><meta property="og:title" content="BEEST 2 methodology"><meta property="og:description" content="Every input, calculation and source behind BEEST 2, the tracker of Bitcoin&#x27;s energy use and its total, mitigated and net emissions."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BEEST 2 methodology</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
 <style>
@@ -21,7 +21,7 @@ ul { padding-left:22px; } li { margin:0 0 8px; }
 </style></head><body><main>
 <a class="back" href="index.html">&larr; Back to the chart</a>
 <h1 id="beest-2-methodology">BEEST 2 methodology</h1>
-<p>BEEST 2 (Bitcoin Energy &amp; Emissions Sustainability Tracker) turns live network hashrate into Bitcoin's total, mitigated and net emissions, every day. This page sets out every input, every calculation and every assumption behind it, with the source for each. The live chart starts on 1 December 2025, the date of the Cambridge energy-mix survey behind its carbon intensity. The long chart runs the same chain back to September 2019. Last updated 18 November 2026.</p>
+<p>BEEST 2 (Bitcoin Energy &amp; Emissions Sustainability Tracker) turns live network hashrate into Bitcoin's total, mitigated and net emissions, with a figure for every day. The charts are updated weekly. This page sets out every input, every calculation and every assumption behind it, with the source for each. The live chart starts on 1 December 2025, the date of the Cambridge energy-mix survey behind its carbon intensity. The long chart runs the same chain back to September 2019. Last updated 26 December 2026.</p>
 <h2 id="the-chain">The chain</h2>
 <p>Three steps, run once a day:</p>
 <p>Electricity (TWh a year) = network hashrate (TH/s) × network efficiency (J/TH) × 8,760 hours. The efficiency figure already includes the facility overhead.</p>
@@ -44,7 +44,7 @@ ul { padding-left:22px; } li { margin:0 0 8px; }
 <td>Live, 7-day moving average of the daily difficulty-implied figure</td>
 <td>Live</td>
 <td><a href="https://mempool.space/api/v1/mining/hashrate/3m" target="_blank" rel="noopener">mempool.space mining API</a>, no key needed, with blockchain.com and the Coin Metrics community API as fallbacks; <code>hashrate_feed.py</code></td>
-<td>Daily</td>
+<td>Weekly</td>
 </tr>
 <tr>
 <td>Network efficiency at the facility</td>
@@ -72,7 +72,7 @@ ul { padding-left:22px; } li { margin:0 0 8px; }
 <td>Live, daily close in USD</td>
 <td>Live</td>
 <td>Coin Metrics community API, PriceUSD; blockchain.com as fallback. Nothing in the emissions chain depends on it</td>
-<td>Daily</td>
+<td>Weekly</td>
 </tr>
 </tbody>
 </table></div>

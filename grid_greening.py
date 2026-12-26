@@ -12,7 +12,7 @@ This module applies that change, and only to the on-grid share; off-grid mining 
     intensity(d) = 252 x [ (1 - ON_GRID) + ON_GRID x ratio_intensity(d) ]
 
 Data: Ember monthly electricity data, world totals (CC BY 4.0). A copy of the derived monthly series is kept
-in grid_greening.json so the daily build still runs if Ember cannot be reached.
+in grid_greening.json so the weekly build still runs if Ember cannot be reached.
 """
 import csv
 import io

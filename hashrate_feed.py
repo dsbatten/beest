@@ -62,7 +62,7 @@ CACHE_TTL = 3600  # seconds; one refresh run fetches each URL once and every bui
 def _get(url):
     """GET a JSON URL, caching the response on disk for CACHE_TTL seconds.
 
-    build_series.py and build_history.py run back to back in the daily refresh and both
+    build_series.py and build_history.py run back to back in the weekly refresh and both
     need the same hashrate series; without the cache each makes its own request, and
     the upstream's backends do not always agree with each other to the last EH/s. The
     cache makes the two files consistent by construction, which is what the refresh

@@ -1,9 +1,11 @@
-name: Daily data refresh
+# The bank and KYC tables are rebuilt every day. The BEEST charts are rebuilt on Saturdays only.
+name: Data refresh
 
 on:
   schedule:
-    - cron: "38 9 * * *"   # 03:38 America/Tegucigalpa (UTC-6), every day
-  workflow_dispatch:        # also lets the refresh be run by hand from the Actions tab
+    - cron: "38 9 * * 0-5"   # 03:38 America/Tegucigalpa (UTC-6), Sunday to Friday: tables only
+    - cron: "38 9 * * 6"     # the same time on Saturdays: tables and BEEST charts
+  workflow_dispatch:        # run by hand from the Actions tab: tables and BEEST charts
 
 permissions:
   contents: write
@@ -16,15 +18,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild the two data files and the methodology page
+      - name: Rebuild the bank and KYC tables
+        run: python3 build_breaches.py
+      - name: Rebuild the BEEST charts and the methodology page (Saturdays)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '38 9 * * 6'
         run: |
           pip install markdown
           python3 build_series.py --print
           python3 build_history.py --print
           python3 render_methodology.py
           python3 build_labels.py
-          python3 build_breaches.py
-      - name: Check the new files before committing
+      - name: Check the new BEEST files before committing (Saturdays)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '38 9 * * 6'
         run: |
           python3 - <<'PY'
           import json, datetime as dt

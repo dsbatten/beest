@@ -1,9 +1,9 @@
 """Write each chart page's latest figure into its HTML as plain text.
 
 The charts are drawn in the browser, so search engines cannot read the figures inside them.
-This script, run by the daily refresh after the data files are rebuilt, writes the update date and
+This script, run by the weekly refresh after the data files are rebuilt, writes the update date and
 the day's headline figure into the line under each chart's title, so the text a search engine reads
-changes every day along with the data. The same figures are drawn on the charts by label.js.
+changes every week along with the data. The same figures are drawn on the charts by label.js.
 """
 import json
 import re
@@ -72,21 +72,21 @@ def descriptions(data):
     day = fmt_date(data["generated"])
     then = same_day_years_ago(rows, 7)
     d = {"emissions.html": f"Bitcoin's net emissions on {day}: {now['net_mt']:.1f} MtCO2e a year. "
-                       "Live daily tracker of Bitcoin network emissions and energy consumption (BEEST 2), by Daniel Batten."}
+                       "Tracker of Bitcoin network emissions and energy consumption (BEEST 2), updated weekly, by Daniel Batten."}
     share = 100 * now["mitigation_gas_mt_30d"] / now["gross_mt_30d"]
     d["mitigated.html"] = (f"On {day}, Bitcoin mining on flare gas canceled out {share:.1f}% of the network's emissions "
-                           f"({now['mitigation_gas_mt_30d']:.2f} MtCO2e a year). Live daily chart from BEEST 2, by Daniel Batten.")
+                           f"({now['mitigation_gas_mt_30d']:.2f} MtCO2e a year). Chart from BEEST 2, updated weekly, by Daniel Batten.")
     if then:
         pct = round((1 - net_intensity(now) / net_intensity(then)) * 100)
         d["intensity.html"] = (f"Bitcoin's net carbon intensity on {day}: {net_intensity(now):.0f} gCO2e/kWh, "
-                               f"{'down' if pct >= 0 else 'up'} {abs(pct)}% in seven years. Live daily chart from BEEST 2, by Daniel Batten.")
+                               f"{'down' if pct >= 0 else 'up'} {abs(pct)}% in seven years. Chart from BEEST 2, updated weekly, by Daniel Batten.")
     d["index.html"] = (f"On {day}, {100 * now['clean_share']:.1f}% of Bitcoin mining power came from sustainable sources "
                        f"(renewables plus nuclear), against {100 * now['grid_clean_share']:.1f}% for the banking sector. "
-                       "Updated daily in BEEST 2, by Daniel Batten.")
+                       "Updated weekly in BEEST 2, by Daniel Batten.")
     if now.get("price_usd") and first.get("price_usd"):
         d["since-2019.html"] = (f"Since 1 Sep 2019, Bitcoin's hashrate has grown {now['hashrate_ehs_7d'] / first['hashrate_ehs_7d']:.1f}x "
                                 f"and its price {now['price_usd'] / first['price_usd']:.1f}x, while net emissions have stayed "
-                                "statistically static. Live daily chart from BEEST 2.")
+                                "statistically static. Chart from BEEST 2, updated weekly.")
     return d
 
 

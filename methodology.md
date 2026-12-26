@@ -1,6 +1,6 @@
 # BEEST 2 methodology
 
-BEEST 2 (Bitcoin Energy & Emissions Sustainability Tracker) turns live network hashrate into Bitcoin's total, mitigated and net emissions, every day. This page sets out every input, every calculation and every assumption behind it, with the source for each. The live chart starts on 1 December 2025, the date of the Cambridge energy-mix survey behind its carbon intensity. The long chart runs the same chain back to September 2019. Last updated 18 November 2026.
+BEEST 2 (Bitcoin Energy & Emissions Sustainability Tracker) turns live network hashrate into Bitcoin's total, mitigated and net emissions, with a figure for every day. The charts are updated weekly. This page sets out every input, every calculation and every assumption behind it, with the source for each. The live chart starts on 1 December 2025, the date of the Cambridge energy-mix survey behind its carbon intensity. The long chart runs the same chain back to September 2019. Last updated 26 December 2026.
 
 ## The chain
 
@@ -16,11 +16,11 @@ Net emissions = total emissions less emission mitigation (flare), counted at 91.
 
 | Input | Value | Kind | Source and date | Refreshed |
 | --- | --- | --- | --- | --- |
-| Network hashrate | Live, 7-day moving average of the daily difficulty-implied figure | Live | [mempool.space mining API](https://mempool.space/api/v1/mining/hashrate/3m), no key needed, with blockchain.com and the Coin Metrics community API as fallbacks; `hashrate_feed.py` | Daily |
+| Network hashrate | Live, 7-day moving average of the daily difficulty-implied figure | Live | [mempool.space mining API](https://mempool.space/api/v1/mining/hashrate/3m), no key needed, with blockchain.com and the Coin Metrics community API as fallbacks; `hashrate_feed.py` | Weekly |
 | Network efficiency at the facility | 19.3 J/TH at November 2026 (range 17.3-22.2); 22.3 J/TH at 1 December 2025; a straight line between | Static, derived | Network efficiency section below; the December 2025 point uses the same formula with the active grid fleet at 20.5 J/TH, the mean of Luxor's 20.2 and Cambridge's 20.8 before the 2026 idling | Luxor's monthly fleet figure, Cambridge survey rounds |
 | Carbon intensity of mining electricity | 252 gCO2e/kWh at December 2025, on-grid part moved monthly with the world grid | Sourced, adjusted monthly ([Grid greening](#grid-greening-since-december-2025)) | Cambridge Digital Mining Industry Report, 2nd edition, preliminary slides, data as of 12 August 2026; implied from the energy mix survey participants reported for December 2025; public record in [TheEnergyMag, 25 July 2026](https://www.theenergymag.com/news/market-news/bitcoin-energy-consumption-mix-cambridge-eif) (48 Mt on 190 TWh) | Each Cambridge survey round, roughly annual |
 | Emission mitigation (flare) | 4.69 MtCO2e a year on the surveyed sample (n = 44) | Static, sourced | Same slides; 91.1% flare efficiency, GWP20 at the IPCC AR6 value | Each Cambridge survey round |
-| Bitcoin price (context only) | Live, daily close in USD | Live | Coin Metrics community API, PriceUSD; blockchain.com as fallback. Nothing in the emissions chain depends on it | Daily |
+| Bitcoin price (context only) | Live, daily close in USD | Live | Coin Metrics community API, PriceUSD; blockchain.com as fallback. Nothing in the emissions chain depends on it | Weekly |
 
 ## Hashrate
 
