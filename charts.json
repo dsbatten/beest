@@ -40,13 +40,13 @@
   "file": "banks-hacked.html",
   "icon": "institute",
   "section": "Bank and KYC security",
-  "description": "Banks that disclosed a cyberattack or data breach in the last 30 days"
+  "description": "Banks that disclosed a cyberattack or data breach in the last 60 days"
  },
  {
   "title": "KYC breaches",
   "file": "kyc-breaches.html",
   "icon": "person",
   "section": "Bank and KYC security",
-  "description": "Companies that check customers' IDs and disclosed a data breach in the last 30 days"
+  "description": "Companies that check customers' IDs and disclosed a data breach in the last 60 days"
  }
 ]

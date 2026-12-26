@@ -1,10 +1,10 @@
-"""Build the two rolling 30-day security tables, banks-hacked.html and kyc-breaches.html, from breaches.json.
+"""Build the two rolling 60-day security tables, banks-hacked.html and kyc-breaches.html, from breaches.json.
 
-Run by the daily GitHub job, so entries drop off after 30 days even when nothing new has been added. Every row is
+Run by the daily GitHub job, so entries drop off after 60 days even when nothing new has been added. Every row is
 written into the page as plain HTML so search engines can read it. New incidents are added to breaches.json only.
 
 breaches.json, one entry per bank or company per incident:
-  name, country, disclosed (YYYY-MM-DD), records (whole number, or null when no figure was given), what, source (link)
+  name, country, disclosed (YYYY-MM-DD, or YYYY-MM when the day is not known: it is then treated as the 1st), records (whole number, or null when no figure was given), what, source (link)
   bank: true  -> counts on the banks page     kyc: true -> counts on the KYC page (needs sector; kyc_what replaces what there)
   no_data: true -> money or a service was hit and no records were involved
   via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
@@ -17,15 +17,23 @@ import html
 import json
 import re
 
-DAYS = 30
+DAYS = 60
+SINCE = "2026-10-28"  # the first day the lists cover
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 BASE = "https://batcoinz.com/beest/"
 esc = lambda s: html.escape(str(s), quote=True)
 
 
 def day(iso, year=False):
+    if len(iso) == 7:
+        return MONTHS[int(iso[5:]) - 1]
     y, m, d = map(int, iso.split("-"))
     return f"{MONTHS[m - 1]} {d}" + (f", {y}" if year else "")
+
+
+def start(e):
+    """The date used for the window. A month with no day counts from the 1st, so the entry never stays too long."""
+    return e["disclosed"] if len(e["disclosed"]) == 10 else e["disclosed"] + "-01"
 
 
 def short(n):
@@ -84,34 +92,35 @@ def rows_html(rows, kind):
 
 def page(kind, entries, today, checked):
     flag = "bank" if kind == "banks" else "kyc"
-    since = "2026-11" if kind == "banks" else "2026-12-01"
     flagged = [e for e in entries if e.get(flag)]
-    allrows = [e for e in flagged if e["disclosed"] >= since]
+    allrows = [e for e in flagged if start(e) >= SINCE]
     cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
-    rows = sorted((e for e in flagged if e["disclosed"] >= cutoff), key=lambda e: (e["disclosed"], not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0)))
+    rows = sorted((e for e in flagged if start(e) >= cutoff), key=lambda e: (start(e), not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0)))
     names = lambda r: len({e["name"] for e in r})
     places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
-        file, h1 = "banks-hacked.html", "Banks hacked: last 30 days"
-        title = f"Banks hacked in the last 30 days: {names(rows)} banks in {places(rows)} countries"
+        file, h1 = "banks-hacked.html", f"Banks hacked: last {DAYS} days"
+        title = f"Banks hacked in the last {DAYS} days: {names(rows)} banks in {places(rows)} countries"
         stats = [(names(rows), "banks"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
         foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
-        longer = f"Since November 1, 2026: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
+        longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
                 "including through a supplier. Leaks by a bank’s own staff aren’t listed here.")
-        desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the 30 days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
+        desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the {DAYS} days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
     else:
         foot = ""
-        file, h1 = "kyc-breaches.html", "KYC breaches: last 30 days"
-        title = f"KYC data breaches in the last 30 days: {short(records(rows))} records exposed"
+        file, h1 = "kyc-breaches.html", f"KYC breaches: last {DAYS} days"
+        title = f"KYC data breaches in the last {DAYS} days: {short(records(rows))} records exposed"
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
-        longer = f"Since December 1, 2026: {names(allrows)} companies and {short(records(allrows))} records exposed."
+        longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
                 "or handles those checks for others, and customers’ identity details were exposed.")
-        desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the 30 days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
+        desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
+    if cutoff <= SINCE:
+        longer = ""  # the window already reaches back to the first day covered
     note += f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries). Amounts taken in other currencies are converted to US dollars." if kind == "banks" else f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries)."
     url = BASE + file
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
