@@ -1,0 +1,55 @@
+"""The two lines at the top of the KYC table and the methodology under it. Used by build_breaches.py.
+
+Share of stolen records that lead to identity theft, from figures for 2021:
+  23.9M identity theft victims among 263M people aged 16 or over; 24.0% of victims and 11.1% of everyone else had been
+  told of a breach (Bureau of Justice Statistics); 351,833,545 breach notices (Identity Theft Resource Center).
+"""
+VICTIMS, PEOPLE, TOLD_V, TOLD_N, NOTICES = 23.9e6, 263e6, 0.240, 0.111, 351_833_545
+told = TOLD_V * VICTIMS + TOLD_N * (PEOPLE - VICTIMS)
+RATE_TOLD = TOLD_V * VICTIMS / told
+RATE_REST = (1 - TOLD_V) * VICTIMS / (PEOPLE - told)
+EXTRA = (RATE_TOLD - RATE_REST) * told
+SHARE = EXTRA / NOTICES
+
+
+def a(url, text):
+    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+def top(crimes):
+    row = lambda label, fig: f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><a href="#methodology">How we get this</a></div></th></tr>'
+    return row("Crimes shown to have been stopped by KYC in the last 60 days", "0") + row("Estimated new crimes these KYC breaches will cause", crimes)
+
+
+def method(records, crimes, blank, entries):
+    li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+    return f"""<section class="method" id="methodology">
+<h2>Methodology</h2>
+<h3>How the table is built</h3>
+<p>Every day, we search news reports in several languages, notices from companies and regulators, stock exchange filings, and the breach lists that US states publish. We add a company when all three of these are true:</p>
+{li(["It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.",
+     "The breach exposed customers’ names together with an ID number, a birth date or an ID document.",
+     "The company, a regulator or another official body has confirmed the breach. If only the hackers say it happened, it isn’t listed."])}
+<p>The records figure is the one given by the company, a regulator or a named investigator. “Not disclosed” means no figure has been given ({blank} of the {entries} entries), and we count those as zero. We’ll also have missed some breaches, so the real total is higher. General insurers and US insurers aren’t included. Each breach leaves the table after 60 days.</p>
+<h3>Crimes shown to have been stopped by KYC: 0</h3>
+<p>We looked for evidence that KYC prevents crime. Four independent reports found none:</p>
+{li([f"<b>Netherlands Court of Audit, 2026.</b> Dutch banks spent €1.6B on KYC and other anti-money-laundering checks in a single year. The national auditors found the approach “inadequately effective”, and said {a('https://english.rekenkamer.nl/documents/2026/03/11/serious-consequences-unknown-benefits---an-audit-on-the-anti-money-laundering-approach-in-the-dutch-banking-sector', 'the results are unknown')}.",
+     f"<b>Mirko Nazzari and Peter Reuter, 2025.</b> They reviewed the anti-money-laundering system worldwide and found {a('https://www.journals.uchicago.edu/doi/10.1086/735665', 'no evidence')} that laundering money is getting more difficult or expensive.",
+     f"<b>Joras Ferwerda, 2008.</b> Do countries with stricter bank checks, including KYC, have less crime? His study of 17 countries found {a('https://www.uu.nl/sites/default/files/rebo_use_dp_2008_08-35.pdf', 'no clear link')}. What did go with less crime was countries working together.",
+     f"<b>Michael Findley, Daniel Nielson and Jason Sharman, 2021.</b> KYC is supposed to help banks spot risky customers. The researchers tested this by asking 5,000 banks to open accounts for shell companies. They found that banks were {a('https://www.icij.org/inside-icij/2021/12/researchers-took-shell-companies-on-a-global-shopping-trip-with-financial-institutions-heres-what-they-found/', 'almost as willing')} to accept the risky ones as the safe ones."])}
+<p>The 0 means that nobody has shown that KYC prevented a crime. Police do use KYC records to investigate crimes that have already happened.</p>
+<h3>Estimated new crimes these KYC breaches will cause: {crimes}</h3>
+<p>We multiply the records exposed in the last 60 days by the share of stolen records that lead to identity theft: {records} × {SHARE * 100:.3f}% = {crimes}. We found no study that measures this share directly, so we estimated it from US figures for 2021:</p>
+{li([f"Of the people who had been told their data was in a breach, {RATE_TOLD * 100:.1f}% were victims of identity theft that year. For everyone else, it was {RATE_REST * 100:.1f}%. We worked out both from a {a('https://bjs.ojp.gov/data-breach-notifications-and-identity-theft-2021', 'US government survey')}.",
+     f"That difference comes to {EXTRA / 1e6:.1f} million extra victims.",
+     f"US organizations sent {a('https://www.wspa.com/wp-content/uploads/sites/53/2026/09/2025-ITRC-Annual-Data-Breach-Report.pdf', '351.8 million breach notices')} that year. {EXTRA / 1e6:.1f} million divided by 351.8 million is {SHARE * 100:.3f}%."])}
+<p>The same method with {a('https://www.aic.gov.au/sites/default/files/2022-11/sb40_data_breaches_and_cybercrime_victimisation.pdf', 'Australian government figures')} gives 1.7%. Crimes that police can trace to one breach are rarer: they linked {a('https://www.itnews.com.au/news/australian-police-link-over-11000-cybercrime-incidents-to-medibank-breach-606023', '11,000 cybercrimes')} to the 9.7 million customer records stolen from the Australian insurer Medibank, or 0.11%.</p>
+<p>The estimate assumes that the breaches caused the extra identity theft. The surveys show that the two are linked, but not which came first. They cover all kinds of breaches, and companies would hold some of this information even without KYC. The US survey covered 12 months, so this is an estimate for about a year, and not for the 60 days. It leaves out scams that were attempted and failed, which are far more common.</p>
+<h3>What criminals can do with this information</h3>
+{li(["<b>Take your money:</b> get into your bank, card, pension or crypto accounts, buy things with your card details, or take over your phone number to receive your security codes.",
+     "<b>Borrow or claim in your name:</b> take out loans, open credit cards and phone contracts, or claim your tax refund, benefits or insurance.",
+     "<b>Pretend to be you:</b> open bank accounts to launder money, set up companies, rent or sell property, get a job or medical care, or give your name to the police.",
+     "<b>Scam you or people you know:</b> call as your bank, the police or a relative, using your real details to win your trust.",
+     "<b>Threaten you:</b> demand money to keep your information private, stalk you, or come to your home to rob you.",
+     "<b>Pass it on:</b> sell your details to other criminals, or use them to make fake IDs."])}
+</section>"""

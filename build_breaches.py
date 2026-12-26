@@ -17,6 +17,8 @@ import html
 import json
 import re
 
+import kyc_method
+
 DAYS = 60
 SINCE = "2026-10-28"  # the first day the lists cover
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -122,6 +124,11 @@ def page(kind, entries, today, checked):
     if cutoff <= SINCE:
         longer = ""  # the window already reaches back to the first day covered
     note += f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries). Amounts taken in other currencies are converted to US dollars." if kind == "banks" else f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries)."
+    top = method = ""
+    if kind == "kyc":
+        crimes = short(round(records(rows) * kyc_method.SHARE))
+        top, method = kyc_method.top(crimes), kyc_method.method(short(records(rows)), crimes, blank, len(rows))
+        note = ""  # the methodology says it
     url = BASE + file
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
@@ -129,7 +136,7 @@ def page(kind, entries, today, checked):
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
            "UPDATED": day(checked, True),  # the last search for new incidents, not the daily rebuild
            "STATS": "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats), "LONGER": longer,
-           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "NOTE": note, "KIND": kind}
+           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
     assert "{{" not in s
