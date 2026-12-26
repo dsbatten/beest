@@ -29,6 +29,16 @@ _BY_TYPE = [("Existing credit card misused", 7_289_970, 0.254),
             ("New account opened in the victim’s name", 759_330, 0.276)]
 _extra = [(n, (p * v / told - (1 - p) * v / (PEOPLE - told)) * told) for n, v, p in _BY_TYPE]
 TYPES = sorted(((n, e / sum(x for _, x in _extra)) for n, e in _extra), key=lambda t: -t[1])
+# New accounts of any kind: the "new account only" row, plus the people in "more than one type" who also had a new account
+# opened. The survey counts 1,605,650 people with a new account opened, of whom 759,330 had nothing else done to them.
+NEW_ANY, NEW_ONLY, MULTI = 1_605_650, 759_330, 3_354_470
+_share = dict(TYPES)
+NEW_ONLY_SHARE = _share["New account opened in the victim’s name"]
+NEW_IN_MULTI = (NEW_ANY - NEW_ONLY) / MULTI
+NEW_SHARE = NEW_ONLY_SHARE + NEW_IN_MULTI * _share["More than one type"]
+# Bank accounts among new accounts, from reports to the US Federal Trade Commission in 2024 (Consumer Sentinel Network Data Book).
+FTC_BANK, FTC_CARD, FTC_LOAN = 62_982, 406_110, 176_400
+BANK_SHARE = FTC_BANK / (FTC_BANK + FTC_CARD + FTC_LOAN)
 
 
 def by_type(crimes_n, days):
@@ -40,6 +50,21 @@ def by_type(crimes_n, days):
     return (f'<div class="eg"><table><thead><tr><th>Type of identity theft</th><th {num}>Share</th><th {num}>Per {days} days</th>'
             f'<th {num}>Per day</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">Total</th><td {num}><b>100%</b></td>'
             f'<td {num}><b>{round(crimes_n, -2):,.0f}</b></td><td {num}><b>{round(crimes_n / days, -1):,.0f}</b></td></tr></tfoot></table></div>')
+
+
+def laundering(crimes, crimes_n, days):
+    """The last part of the methodology: new bank accounts opened in victims' names, which criminals can use to launder money."""
+    base = round(crimes_n, -3)
+    only, multi = round(NEW_ONLY_SHARE * base, -2), round(NEW_IN_MULTI * _share["More than one type"] * base, -2)
+    new = only + multi
+    bank = round(BANK_SHARE * new, -2)
+    li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+    return f"""<h3 id="laundering">New bank accounts opened in victims’ names: {round(bank / days, -1):,.0f} a day</h3>
+<p>A bank account opened in a victim’s name gives criminals a place to receive stolen money and move it on. The US Treasury’s financial crimes unit reports that accounts opened with false identities are used to {a('https://www.fincen.gov/sites/default/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf', 'receive and launder')} the proceeds of fraud. We estimate how many such accounts the breaches of the last {days} days make possible:</p>
+{li([f"<b>New accounts of any kind: {new:,.0f}.</b> The last row of the table counts {only:,.0f} people who had a new account opened and nothing else. A further {multi:,.0f} are in the “More than one type” row: in the survey, {NEW_IN_MULTI * 100:.0f}% of the people in that row had a new account opened ({NEW_ANY - NEW_ONLY:,} of {MULTI:,}).",
+     f"<b>Bank accounts among them: {bank:,.0f}.</b> In {a('https://www.ftc.gov/system/files/ftc_gov/pdf/csn-annual-data-book-2024.pdf', 'reports to the US Federal Trade Commission')} in 2024, there were {FTC_BANK:,} new bank accounts, {FTC_CARD:,} new credit card accounts and {FTC_LOAN:,} loans or leases. Bank accounts were {BANK_SHARE * 100:.1f}% of those, and {BANK_SHARE * 100:.1f}% of {new:,.0f} is {bank:,.0f}.",
+     f"<b>For each day: {round(bank / days, -1):,.0f}.</b> {bank:,.0f} divided by {days} days."])}
+<p>The survey counts accounts that were opened, so attempts that a bank’s checks stopped aren’t included. No study counts how many of these accounts are used to launder money, so this is the number of accounts that could be. Existing bank accounts that criminals take over are left out. The Federal Trade Commission’s figures are reports from the public, and one report can name more than one type of identity theft.</p>"""
 
 
 def a(url, text):
@@ -106,4 +131,5 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources,
 <p>The breaches of the last {days} days are expected to create {crimes} new victims of identity theft, or {round(round(crimes_n, -3) / days, -1):,.0f} for each day. The same US government survey records {a('https://bjs.ojp.gov/library/publications/victims-identity-theft-2021', 'the type of identity theft')} each victim suffered. For each type, we counted the extra victims among people who had been told of a breach, as we did for the total.</p>
 {by_type(crimes_n, days)}
 <p>The survey covers all kinds of breaches. We found no study that gives this split for KYC breaches alone.</p>
+{laundering(crimes, crimes_n, days)}
 </section>"""
