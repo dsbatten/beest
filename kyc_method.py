@@ -21,8 +21,8 @@ def a(url, text):
     return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
 
 
-ATTEMPTED = "Estimated people who will be victims of an attempted crime because their KYC data was stolen"
-SUCCESSFUL = "Estimated people who will be victims of a successful crime because their KYC data was stolen"
+ATTEMPTED = "Expected victims of attempted crime using their stolen KYC data"
+SUCCESSFUL = "Expected victims of successful crime using their stolen KYC data"
 
 
 def top(attempts, crimes):
