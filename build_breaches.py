@@ -154,13 +154,14 @@ def page(kind, entries, today, checked):
 <h2>Methodology</h2>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from banks and regulators, stock exchange filings, and the breach lists that US states publish. We add a bank when both of these are true:</p>
-{li(["A cyberattack or data leak exposed its customers’ records, took money, or shut one of its services. This includes an attack on a supplier that held the bank’s data.",
+{li(["A cyberattack or data leak exposed its customers’ records, took money, or took one of its services offline, such as online banking or cash machines. This includes an attack on a supplier that held the bank’s data.",
      "The bank, a regulator, a court, a government body or a stock exchange filing has disclosed it. A claim made only by the hackers isn’t enough."])}
-<p>Three things aren’t listed: leaks by a bank’s own staff, outages whose cause hasn’t been disclosed, and attacks that took nothing and shut nothing. We’ll also have missed some incidents, so the real totals are higher. Each incident leaves the table after {DAYS} days.</p>
+<p>Three things aren’t listed: leaks by a bank’s own staff, outages whose cause hasn’t been disclosed, and attacks that failed, where no records were exposed, no money was taken and no service went offline.</p>
+<p>We may have missed some incidents, because some are reported only in local news or official filings that our daily searches don’t reach. So the real totals are likely higher. Each incident leaves the table after {DAYS} days.</p>
 {sources}
 <h3>What the figures mean</h3>
 {li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
-     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries), and we count those as zero. A dash means no records were involved, because money was taken or a service was shut ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
+     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries), and we count those as zero. A dash means no records were involved, because money was taken or a service was taken offline ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
      "<b>Money taken:</b> the amount confirmed stolen from the bank or its customers. Amounts in other currencies are converted to US dollars at the exchange rate on that date. Preliminary or disputed totals aren’t used.",
      "<b>Disclosed:</b> the date the incident was made public. When only the month is known, we show the month and count it from the 1st."])}
 </section>"""
