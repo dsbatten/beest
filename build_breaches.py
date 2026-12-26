@@ -6,6 +6,7 @@ written into the page as plain HTML so search engines can read it. New incidents
 breaches.json, one entry per bank or company per incident:
   name, country, disclosed (YYYY-MM-DD, or YYYY-MM when the day is not known: it is then treated as the 1st), records (whole number, or null when no figure was given), what, source (link)
   bank: true  -> counts on the banks page     kyc: true -> counts on the KYC page (needs sector; kyc_what replaces what there)
+  kyc_records: the figure for the KYC page when only some of the records held ID numbers, birth dates or ID documents
   no_data: true -> money or a service was hit and no records were involved
   via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
   The name links to the source. Rows run oldest first; within a day, entries with a figure come first.
@@ -95,6 +96,8 @@ def rows_html(rows, kind):
 def page(kind, entries, today, checked):
     flag = "bank" if kind == "banks" else "kyc"
     flagged = [e for e in entries if e.get(flag)]
+    if kind == "kyc":
+        flagged = [dict(e, records=e.get("kyc_records", e["records"])) for e in flagged]
     allrows = [e for e in flagged if start(e) >= SINCE]
     cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
     rows = sorted((e for e in flagged if start(e) >= cutoff), key=lambda e: (start(e), not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0)))

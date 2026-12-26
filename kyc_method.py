@@ -30,6 +30,7 @@ def method(records, crimes, blank, entries):
 {li(["It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.",
      "The breach exposed customers’ names together with an ID number, a birth date or an ID document.",
      "The company, a regulator or another official body has confirmed the breach. If only the hackers say it happened, it isn’t listed."])}
+<p>We apply those tests to every breach, so most of them are left out, including much bigger ones. DoorDash is an example: hackers took a file with {a('https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992', '273.9 million email addresses')}. It isn’t in the table or in our crime estimate, because KYC rules don’t apply to customers ordering food, and DoorDash said that most of what was exposed was contact details. When a company on the list says that some of its customers only had their contact or account details exposed, we leave those customers out too.</p>
 <p>The records figure is the one given by the company, a regulator or a named investigator. “Not disclosed” means no figure has been given ({blank} of the {entries} entries), and we count those as zero. We’ll also have missed some breaches, so the real total is higher. General insurers and US insurers aren’t included. Each breach leaves the table after 60 days.</p>
 <h3>Crimes shown to have been stopped by KYC: 0</h3>
 <p>We looked for evidence that KYC prevents crime. Four independent reports found none:</p>

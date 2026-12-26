@@ -762,9 +762,9 @@
   "name": "UOB Kay Hian",
   "country": "Singapore",
   "disclosed": "2026-12-03",
-  "records": 95000,
+  "records": 12400,
   "what": "ID and passport numbers, birth dates",
-  "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+  "source": "https://insight.tmcnet.com/insight/data-breach-at-uob-kay-hian-may-affect-95000-people-e11abb",
   "kyc": true,
   "sector": "Broker"
  },
@@ -1003,7 +1003,9 @@
   "source": "https://aors.dk/lunar-hackerangreb-kunders-oplysninger-laekket/",
   "bank": true,
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "kyc_records": 1126,
+  "kyc_what": "Copies of driver's licenses and health cards"
  },
  {
   "name": "Santander",
