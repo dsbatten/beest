@@ -34,7 +34,7 @@ def top(attempts, crimes):
             + '<tr class="gap" aria-hidden="true"><td colspan="6"></td></tr>')
 
 
-def method(records, attempts, crimes, blank, entries, evidence_checked):
+def method(records, attempts, crimes, blank, entries, evidence_checked, sources):
     li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
     return f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
@@ -48,6 +48,7 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
 <tr><th scope="row">UOB Kay Hian</th><td>95,000</td><td><b>12,400</b></td><td>82,600 whose account details were exposed, not their ID</td></tr>
 <tr><th scope="row">Lunar Bank</th><td>2,467</td><td><b>1,126</b></td><td>1,341 with only contact details exposed</td></tr></tbody></table></div>
 <p>The records figure is the one given by the company, a regulator or a named investigator. “Not disclosed” means no figure has been given ({blank} of the {entries} entries), and we count those as zero. We’ll also have missed some breaches, so the real total is higher. General insurers and US insurers aren’t included. Each breach leaves the table after 60 days.</p>
+{sources}
 <h3 id="attempted-crime">{ATTEMPTED}: {attempts}</h3>
 <p>We multiply the records exposed in the last 60 days by the share of people who are targeted after a breach: {records} × {ATTEMPT_SHARE * 100:.1f}% = {attempts}.</p>
 <p>In a 2025 survey by the {a('https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/', 'Identity Theft Resource Center')}, 53.7% of people said they got more scam attempts after being told of a breach. On average, they had been told of {BREACHES_EACH:.1f} breaches that year. We assume that only one of those breaches led to the extra attempts, so we divide 53.7% by {BREACHES_EACH:.1f}, which gives {ATTEMPT_SHARE * 100:.1f}%. We count each person once, however many times criminals try. This survey was small, so treat the attempted figure as a rougher estimate than the successful one.</p>
