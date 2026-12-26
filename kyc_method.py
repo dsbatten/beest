@@ -26,11 +26,11 @@ SUCCESSFUL = "Expected new victims of successful crime using their stolen KYC da
 
 
 def top(attempts, crimes):
-    row = lambda label, fig, odds: (f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><em>{odds}</em>'
-                                    '<a href="#methodology">How we get this</a></div></th></tr>')
-    return (row(ATTEMPTED, attempts, f"Your chance: 1 in {1 / ATTEMPT_SHARE:.0f}")
-            + row(SUCCESSFUL, crimes, f"Your chance: 1 in {1 / SHARE:.0f}")
-            + row("Crimes shown to have been stopped by KYC in the last 60 days", "0", "")
+    row = lambda label, fig, odds, to: (f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><em>{odds}</em>'
+                                        f'<a href="#{to}">How we get this</a></div></th></tr>')
+    return (row(ATTEMPTED, attempts, f"Your chance: 1 in {1 / ATTEMPT_SHARE:.0f}", "attempted-crime")
+            + row(SUCCESSFUL, crimes, f"Your chance: 1 in {1 / SHARE:.0f}", "successful-crime")
+            + row("Crimes shown to have been stopped by KYC in the last 60 days", "0", "", "crimes-stopped")
             + '<tr class="gap" aria-hidden="true"><td colspan="6"></td></tr>')
 
 
@@ -48,11 +48,11 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
 <tr><th scope="row">UOB Kay Hian</th><td>95,000</td><td><b>12,400</b></td><td>82,600 whose account details were exposed, not their ID</td></tr>
 <tr><th scope="row">Lunar Bank</th><td>2,467</td><td><b>1,126</b></td><td>1,341 with only contact details exposed</td></tr></tbody></table></div>
 <p>The records figure is the one given by the company, a regulator or a named investigator. “Not disclosed” means no figure has been given ({blank} of the {entries} entries), and we count those as zero. We’ll also have missed some breaches, so the real total is higher. General insurers and US insurers aren’t included. Each breach leaves the table after 60 days.</p>
-<h3>{ATTEMPTED}: {attempts}</h3>
+<h3 id="attempted-crime">{ATTEMPTED}: {attempts}</h3>
 <p>We multiply the records exposed in the last 60 days by the share of people who are targeted after a breach: {records} × {ATTEMPT_SHARE * 100:.1f}% = {attempts}.</p>
 <p>In a 2025 survey by the {a('https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/', 'Identity Theft Resource Center')}, 53.7% of people said they got more scam attempts after being told of a breach. On average, they had been told of {BREACHES_EACH:.1f} breaches that year. We assume that only one of those breaches led to the extra attempts, so we divide 53.7% by {BREACHES_EACH:.1f}, which gives {ATTEMPT_SHARE * 100:.1f}%. We count each person once, however many times criminals try. This survey was small, so treat the attempted figure as a rougher estimate than the successful one.</p>
 <p>An attempt that fails can still be distressing for the person targeted.</p>
-<h3>{SUCCESSFUL}: {crimes}</h3>
+<h3 id="successful-crime">{SUCCESSFUL}: {crimes}</h3>
 <p>We multiply the records exposed in the last 60 days by the share of stolen records that lead to identity theft: {records} × {SHARE * 100:.3f}% = {crimes}. We found no study that measures this share directly, so we estimated it from US figures for 2021:</p>
 {li([f"Of the people who had been told their data was in a breach, {RATE_TOLD * 100:.1f}% were victims of identity theft that year. For everyone else, it was {RATE_REST * 100:.1f}%. We worked out both from a {a('https://bjs.ojp.gov/data-breach-notifications-and-identity-theft-2021', 'US government survey')}.",
      f"That difference comes to {EXTRA / 1e6:.1f} million extra victims.",
@@ -60,7 +60,7 @@ def method(records, attempts, crimes, blank, entries, evidence_checked):
 <p>The same method with {a('https://www.aic.gov.au/sites/default/files/2022-11/sb40_data_breaches_and_cybercrime_victimisation.pdf', 'Australian government figures')} gives 1.7%. Crimes that police can trace to one breach are rarer: they linked {a('https://www.itnews.com.au/news/australian-police-link-over-11000-cybercrime-incidents-to-medibank-breach-606023', '11,000 cybercrimes')} to the 9.7 million customer records stolen from the Australian insurer Medibank, or 0.11%.</p>
 <p>The estimate assumes that the breaches caused the extra identity theft. The surveys show that the two are linked, but not which came first. They cover all kinds of breaches, and companies would hold some of the stolen data even without KYC. The US survey covered 12 months, so this is an estimate for about a year, and not for the 60 days.</p>
 <p>In both estimates, we count each stolen record as one person. Someone whose data was stolen in two of these breaches is counted twice, because each breach puts them at risk.</p>
-<h3>Crimes shown to have been stopped by KYC: 0</h3>
+<h3 id="crimes-stopped">Crimes shown to have been stopped by KYC: 0</h3>
 <p>We looked for evidence that KYC prevents crime. Five independent reports found none:</p>
 {li([f"<b>Netherlands Court of Audit, 2026.</b> Dutch banks spent €1.6B on KYC and other anti-money-laundering checks in a single year. The national auditors found the approach “inadequately effective”, and said {a('https://english.rekenkamer.nl/documents/2026/03/11/serious-consequences-unknown-benefits---an-audit-on-the-anti-money-laundering-approach-in-the-dutch-banking-sector', 'the results are unknown')}.",
      f"<b>Mirko Nazzari and Peter Reuter, 2025.</b> They reviewed the anti-money-laundering system worldwide and found {a('https://www.journals.uchicago.edu/doi/10.1086/735665', 'no evidence')} that laundering money is getting more difficult or expensive.",
