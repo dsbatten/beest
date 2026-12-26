@@ -169,7 +169,7 @@ def page(kind, entries, today, checked):
     if kind == "kyc":
         crimes = short(round(records(rows) * kyc_method.SHARE))
         attempts = short(round(records(rows) * kyc_method.ATTEMPT_SHARE))
-        top, method = kyc_method.top(attempts, crimes), kyc_method.method(short(records(rows)), attempts, crimes, blank, len(rows), day(open("kyc-evidence-checked.txt").read().strip(), True), sources)
+        top, method = kyc_method.top(attempts, crimes), kyc_method.method(short(records(rows)), attempts, crimes, blank, len(rows), day(open("kyc-evidence-checked.txt").read().strip(), True), sources, round(records(rows) * kyc_method.SHARE), DAYS)
         note = ""  # the methodology says it
     url = BASE + file
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},

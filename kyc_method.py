@@ -17,6 +17,31 @@ BREACHES_EACH = sum(k * v for k, v in TOLD_OF.items()) / sum(TOLD_OF.values())
 ATTEMPT_SHARE = 0.537 / BREACHES_EACH
 
 
+# The same survey gives victims by type of identity theft (Victims of Identity Theft, 2021, table 1) and, for each type, the share
+# who had been told of a breach (Data Breach Notifications and Identity Theft, 2021, appendix table 1). The extra victims of each
+# type among people told of a breach are worked out exactly as EXTRA is above; TYPES holds each type's share of that extra.
+_BY_TYPE = [("Existing credit card misused", 7_289_970, 0.254),
+            ("More than one type", 3_354_470, 0.316),
+            ("Existing email or social media account misused", 3_856_390, 0.231),
+            ("Other misuse (tax returns, benefits, jobs, medical care, giving the victim’s name to police)", 1_639_600, 0.267),
+            ("Existing bank account misused", 5_662_590, 0.164),
+            ("Other existing account misused", 1_366_250, 0.270),
+            ("New account opened in the victim’s name", 759_330, 0.276)]
+_extra = [(n, (p * v / told - (1 - p) * v / (PEOPLE - told)) * told) for n, v, p in _BY_TYPE]
+TYPES = sorted(((n, e / sum(x for _, x in _extra)) for n, e in _extra), key=lambda t: -t[1])
+
+
+def by_type(crimes_n, days):
+    """Rows of the table that splits the expected victims by type of identity theft."""
+    num = 'style="text-align:right;white-space:nowrap"'
+    crimes_n = round(crimes_n, -3)   # the same rounded figure the page shows, so the rows add up to it
+    rows = "".join(f'<tr><th scope="row">{n}</th><td {num}>{s * 100:.1f}%</td><td {num}>{round(s * crimes_n, -2):,.0f}</td>'
+                   f'<td {num}>{round(s * crimes_n / days, -1):,.0f}</td></tr>' for n, s in TYPES)
+    return (f'<div class="eg"><table><thead><tr><th>Type of identity theft</th><th {num}>Share</th><th {num}>Per {days} days</th>'
+            f'<th {num}>Per day</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">Total</th><td {num}><b>100%</b></td>'
+            f'<td {num}><b>{round(crimes_n, -2):,.0f}</b></td><td {num}><b>{round(crimes_n / days, -1):,.0f}</b></td></tr></tfoot></table></div>')
+
+
 def a(url, text):
     return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
 
@@ -34,7 +59,7 @@ def top(attempts, crimes):
             + '<tr class="gap" aria-hidden="true"><td colspan="6"></td></tr>')
 
 
-def method(records, attempts, crimes, blank, entries, evidence_checked, sources):
+def method(records, attempts, crimes, blank, entries, evidence_checked, sources, crimes_n, days):
     li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
     return f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
@@ -77,4 +102,8 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources)
      "<b>Scam people and their families:</b> call as the bank, the police or a relative, using real details to win your trust.",
      "<b>Threaten people:</b> demand money to keep their information private, stalk them, or rob them at home.",
      "<b>Pass it on:</b> sell the details to other criminals, or use them to make fake IDs."])}
+<h3 id="by-type">The {crimes} expected victims, by type of identity theft</h3>
+<p>The breaches of the last {days} days are expected to create {crimes} new victims of identity theft, or {round(round(crimes_n, -3) / days, -1):,.0f} for each day. The same US government survey records {a('https://bjs.ojp.gov/library/publications/victims-identity-theft-2021', 'the type of identity theft')} each victim suffered. For each type, we counted the extra victims among people who had been told of a breach, as we did for the total.</p>
+{by_type(crimes_n, days)}
+<p>The survey covers all kinds of breaches. We found no study that gives this split for KYC breaches alone.</p>
 </section>"""
