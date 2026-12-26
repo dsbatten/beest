@@ -189,6 +189,9 @@ def page(kind, entries, today, checked):
     assert "{{" not in s.replace("{{BUILD}}", "")
     # A short fingerprint of the finished page. nav.js compares it with builds.json, and if a visitor has been
     # given an out-of-date copy of the page (batcoinz.com/beest/ sits behind a cache), it loads the current one.
+    # nav.js is requested with its own fingerprint, because batcoinz.com/beest/ keeps a plain nav.js for 7 days.
+    navv = hashlib.sha1(open("nav.js", "rb").read()).hexdigest()[:10]
+    s = s.replace('<script src="nav.js"></script>', f'<script src="nav.js?v={navv}"></script>')
     build = hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
     s = s.replace("{{BUILD}}", build)
     open(file, "w", encoding="utf-8").write(s)
