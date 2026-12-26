@@ -73,7 +73,7 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources)
 <h3>What criminals can do with stolen KYC data</h3>
 {li(["<b>Take money:</b> get into bank, card, pension or crypto accounts, buy things with stolen card details, or take over your phone number to receive the security codes.",
      "<b>Borrow or claim in your name:</b> take out loans, open credit cards and phone contracts, or claim tax refunds, benefits or insurance.",
-     "<b>Pretend to be you:</b> open bank accounts to launder money, set up companies, rent or sell property, get a job or medical care, or give that name to the police.",
+     "<b>Pretend to be you:</b> open bank accounts using online services to launder money, set up companies, rent or sell property, get a job or medical care, or give that name to the police.",
      "<b>Scam people and their families:</b> call as the bank, the police or a relative, using real details to win your trust.",
      "<b>Threaten people:</b> demand money to keep their information private, stalk them, or rob them at home.",
      "<b>Pass it on:</b> sell the details to other criminals, or use them to make fake IDs."])}
