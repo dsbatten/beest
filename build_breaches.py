@@ -107,7 +107,8 @@ def page(kind, entries, today, checked):
     places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
-        file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days: {names(rows)}"
+        file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
+        big = names(rows)  # shown on a line of its own under the heading
         title = f"Banks hacked in the last {DAYS} days: {names(rows)} banks in {places(rows)} countries"
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed")]  # the count of banks is in the heading
         foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
@@ -119,6 +120,7 @@ def page(kind, entries, today, checked):
     else:
         foot = ""
         file, h1 = "kyc-breaches.html", f"KYC breaches: last {DAYS} days"
+        big = None
         title = f"KYC data breaches in the last {DAYS} days: {short(records(rows))} records exposed"
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(records(rows)), "records exposed")]
         longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
@@ -139,9 +141,13 @@ def page(kind, entries, today, checked):
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     s = open("breaches-template.html", encoding="utf-8").read()
+    source = ('  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
+              + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n')
+    figures = '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
+    # Banks page: the count of banks on its own line, then the other figures, then the source line. KYC page: source line, then figures.
+    header = (f'  <div class="big">{big}</div>\n' + figures + source) if big is not None else (source + figures)
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-           "UPDATED": day(checked, True),  # the last search for new incidents, not the daily rebuild
-           "STATS": "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats), "LONGER": longer,
+                      "HEADER": header, "LONGER": longer,
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))

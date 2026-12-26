@@ -19,6 +19,8 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-variant-numeric: tabular-nums; }
   h1 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.1; font-weight: 300; color: var(--ink-title); margin: 0; text-align: center; text-wrap: balance; }
   .source { text-align: center; font-size: 15px; margin-top: 16px; line-height: 1.6; }
+  .big { font-size: clamp(88px, 13vw, 168px); font-weight: 700; line-height: 1; color: var(--ink); text-align: center; margin: 10px 0 0; letter-spacing: -0.01em; }
+  .big + .stats { margin-top: 22px; } .stats + .source { margin-top: 4px; margin-bottom: 14px; }
   .source b { font-weight: 600; } .source .sep { color: var(--ink-muted); margin: 0 8px; }
   a { color: var(--link); text-decoration: none; } a:hover, a:focus { text-decoration: underline; }
   .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 52px; margin: 30px 0 14px; text-align: center; }
@@ -62,9 +64,7 @@
 <div class="site">
 <div class="wrap">
   <h1>{{H1}}</h1>
-  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> {{UPDATED}} <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>
-  <div class="stats">{{STATS}}</div>
-  <p class="longer">{{LONGER}}</p>
+{{HEADER}}  <p class="longer">{{LONGER}}</p>
   <div class="scroll"><table id="{{KIND}}"><thead>{{TOP}}<tr>{{HEAD}}</tr></thead>
 <tbody>
 {{ROWS}}
