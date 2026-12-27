@@ -77,7 +77,7 @@ SUCCESSFUL = "Expected new victims of successful crime using their stolen KYC da
 
 def top(attempts, crimes, new_attempts="", new_crimes=""):
     """new_attempts and new_crimes are the expected victims from the records added to the list today."""
-    today = lambda n: f'<a href="#added-today" title="See the breaches added today">+{n} today</a>' if n not in ("", "0") else ("+0 today" if n == "0" else "")
+    today = lambda n: f'<a href="#added-today" title="From the breaches we added to the table today. Some were disclosed on earlier days and found today.">+{n} today</a>' if n not in ("", "0") else ("+0 today" if n == "0" else "")
     row = lambda label, fig, new, odds, to: (f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><i>{today(new)}</i><em>{odds}</em>'
                                              f'<a href="#{to}">How we get this</a></div></th></tr>')
     return (row(ATTEMPTED, attempts, new_attempts, f"Your chance: 1 in {1 / ATTEMPT_SHARE:.0f}", "attempted-crime")
