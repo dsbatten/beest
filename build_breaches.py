@@ -77,9 +77,12 @@ def check(entries):
         seen.add(key)
 
 
+SHORT = 20  # rows a phone shows before the "Show all" button
+
+
 def rows_html(rows, kind):
     out = []
-    for e in rows:
+    for n, e in enumerate(rows):
         rec = "Not disclosed" if e["records"] is None else ("Up to " if e.get("max") else "") + f"<b>{short(e['records'])}</b>"
         if e.get("no_data"):
             rec = "–"
@@ -92,7 +95,7 @@ def rows_html(rows, kind):
         if kind == "banks":
             cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "–"}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
-        out.append("<tr>" + "".join(cells) + "</tr>")
+        out.append(('<tr class="more">' if n >= SHORT else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
 
 
@@ -133,12 +136,13 @@ def page(kind, entries, today, checked, whole=False):
         flagged = [dict(e, records=e.get("kyc_records", e["records"])) for e in flagged]
     allrows = [e for e in flagged if start(e) >= SINCE]
     cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
-    order = lambda e: (start(e), not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0))
-    window = sorted((e for e in flagged if start(e) >= cutoff), key=order)
+    # Newest first; within a day, the largest first, and entries with no figure last.
+    order = lambda r: sorted(sorted(r, key=lambda e: (not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0))), key=start, reverse=True)
+    window = order([e for e in flagged if start(e) >= cutoff])
     archive = len(allrows) - len(window) >= ARCHIVE_GAP   # is there an "all incidents" page yet?
     if whole and not archive:
         return
-    rows = sorted(allrows, key=order) if whole else window
+    rows = order(allrows) if whole else window
     year = (today - dt.timedelta(days=DAYS // 2)).year   # the year most of the 60 days fall in
     names = lambda r: len({e["name"] for e in r})
     places = lambda r: len({e["country"] for e in r})
@@ -246,6 +250,7 @@ def page(kind, entries, today, checked, whole=False):
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
+           "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
