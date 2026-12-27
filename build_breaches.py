@@ -96,21 +96,51 @@ def rows_html(rows, kind):
     return "\n".join(out)
 
 
-def page(kind, entries, today, checked):
+ARCHIVE_GAP = 10  # the "all incidents" page appears once it holds this many more rows than the 60-day table
+ARTICLES = {  # the article offered under each table: (address, title, live from, in UTC)
+    "cbdc": ("https://batcoinz.com/cbdc-digital-id-biometrics-risks/", "How CBDCs, Biometric Data and Digital IDs Together Expose You to Unprecedented Risk in the AI Age", "2026-12-26T14:00", ""),
+    "bankhacks": ("https://batcoinz.com/bank-hacks-2026/", "The Bank Hacks Are Just Step One", "2026-12-28T14:00", ": the scams that follow once customers’ details have leaked."),
+}
+
+
+def read_next(kind):
+    """Three links and a newsletter line, shown straight after the table so a reader on a phone meets them before the methodology."""
+    utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    art = ARTICLES["bankhacks"] if kind == "banks" and utc >= ARTICLES["bankhacks"][2] else ARTICLES["cbdc"]
+    other = ('<a href="kyc-breaches.html">KYC data breaches in the last 60 days</a>: companies that check customers’ IDs and had those details exposed.' if kind == "banks"
+             else '<a href="banks-hacked.html">Banks hacked in the last 60 days</a>: every bank that has disclosed an attack, updated daily.')
+    return f"""<section class="method next" id="read-next">
+<h2>Read next</h2>
+<ul>
+<li>{other}</li>
+<li><a href="{art[0]}">{art[1]}</a>{art[3]}</li>
+<li><a href="https://batcoinz.com/start-here/">Start here</a>: Bitcoin and energy in five articles, for readers new to both.</li>
+</ul>
+<p>Get new research by email: <a href="https://newsletter.batcoinz.com/">The Bitcoin Adoption Letter</a>.</p>
+</section>"""
+
+
+def page(kind, entries, today, checked, whole=False):
     flag = "bank" if kind == "banks" else "kyc"
     flagged = [e for e in entries if e.get(flag)]
     if kind == "kyc":
         flagged = [dict(e, records=e.get("kyc_records", e["records"])) for e in flagged]
     allrows = [e for e in flagged if start(e) >= SINCE]
     cutoff = (today - dt.timedelta(days=DAYS - 1)).isoformat()
-    rows = sorted((e for e in flagged if start(e) >= cutoff), key=lambda e: (start(e), not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0)))
+    order = lambda e: (start(e), not (e["records"] or e.get("usd")), -(e["records"] or 0), -e.get("usd", 0))
+    window = sorted((e for e in flagged if start(e) >= cutoff), key=order)
+    archive = len(allrows) - len(window) >= ARCHIVE_GAP   # is there an "all incidents" page yet?
+    if whole and not archive:
+        return
+    rows = sorted(allrows, key=order) if whole else window
+    year = (today - dt.timedelta(days=DAYS // 2)).year   # the year most of the 60 days fall in
     names = lambda r: len({e["name"] for e in r})
     places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
         big, biglabel = names(rows), ""  # shown on a line of its own under the heading
-        title = f"Banks hacked in the last {DAYS} days: {names(rows)} banks in {places(rows)} countries"
+        title = f"Banks hacked in {year}: {names(rows)} banks in {places(rows)} countries in the last {DAYS} days"
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed")]  # the count of banks is in the heading
         foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
@@ -120,9 +150,9 @@ def page(kind, entries, today, checked):
         desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the {DAYS} days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
     else:
         foot = ""
-        file, h1 = "kyc-breaches.html", f"KYC breaches: last {DAYS} days"
+        file, h1 = "kyc-breaches.html", f"KYC data breaches in the last {DAYS} days"
         big, biglabel = short(records(rows)), "records exposed"  # the total on a line of its own, its label straight after
-        title = f"KYC data breaches in the last {DAYS} days: {short(records(rows))} records exposed"
+        title = f"KYC data breaches in {year}: {short(records(rows))} records exposed in the last {DAYS} days"
         stats = [(names(rows), "companies"), (places(rows), "countries")]
         longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
@@ -131,6 +161,17 @@ def page(kind, entries, today, checked):
         desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
     if cutoff <= SINCE:
         longer = ""  # the window already reaches back to the first day covered
+    elif archive and not whole:
+        longer = f'<a href="{file.replace(".html", "-all.html")}">{longer.rstrip(".")}</a>.'
+    if whole:
+        what = "banks hacked" if kind == "banks" else "KYC data breaches"
+        back = f'<a href="{file}">{h1}</a>'
+        file, h1 = file.replace(".html", "-all.html"), f"All {what} since {day(SINCE, True)}"
+        title = (f"All banks hacked since {day(SINCE, True)}: {names(rows)} banks in {places(rows)} countries" if kind == "banks"
+                 else f"All KYC data breaches since {day(SINCE, True)}: {names(rows)} companies, {short(records(rows))} records exposed")
+        desc = (f"Every bank that has disclosed a cyberattack or data breach since {day(SINCE, True)}: {names(rows)} banks in {places(rows)} countries, each with its date, scale and source." if kind == "banks"
+                else f"Every company that checks customers' IDs and has disclosed a data breach since {day(SINCE, True)}: {names(rows)} companies and {short(records(rows))} records, each with its source.")
+        longer = f"The last {DAYS} days, with the method: {back}."
     note += f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries). Amounts taken in other currencies are converted to US dollars." if kind == "banks" else f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries)."
     top = method = ""
     # Where the data comes from: the same block on both pages, with the count of sites worked out from the rows shown.
@@ -171,6 +212,9 @@ def page(kind, entries, today, checked):
         attempts = short(round(records(rows) * kyc_method.ATTEMPT_SHARE))
         top, method = kyc_method.top(attempts, crimes), kyc_method.method(short(records(rows)), attempts, crimes, blank, len(rows), day(open("kyc-evidence-checked.txt").read().strip(), True), sources, round(records(rows) * kyc_method.SHARE), DAYS)
         note = ""  # the methodology says it
+    if whole:
+        top = method = note = ""   # the estimates and the methodology live on the 60-day page
+    nxt = read_next(kind)
     url = BASE + file
     # The image shown when the page is shared. It is redrawn with today's figures, and its address carries the date,
     # because social sites keep a copy of an image for as long as its address stays the same.
@@ -178,7 +222,8 @@ def page(kind, entries, today, checked):
     extra = stats + ([(money(sum(e.get("usd", 0) for e in rows)), "taken")] if kind == "banks" else [])
     try:
         import preview
-        preview.draw(img, h1 if kind == "banks" else f"KYC breaches in the last {DAYS} days", big, biglabel, extra)
+        if not whole:
+            preview.draw(img, h1, big, biglabel, extra)
     except ImportError:
         pass
     image = f"https://beest.batcoinz.com/{img}?d={today.isoformat()}"
@@ -192,7 +237,7 @@ def page(kind, entries, today, checked):
     label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title),
+                      "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
@@ -222,3 +267,4 @@ if __name__ == "__main__":
     last = open("breaches-checked.txt").read().strip()
     for k in ("banks", "kyc"):
         page(k, data, now, last)
+        page(k, data, now, last, whole=True)   # written only once it differs enough from the 60-day table
