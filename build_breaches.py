@@ -99,24 +99,30 @@ def rows_html(rows, kind):
 ARCHIVE_GAP = 10  # the "all incidents" page appears once it holds this many more rows than the 60-day table
 ARTICLES = {  # the article offered under each table: (address, title, live from, in UTC)
     "cbdc": ("https://batcoinz.com/cbdc-digital-id-biometrics-risks/", "How CBDCs, Biometric Data and Digital IDs Together Expose You to Unprecedented Risk in the AI Age", "2026-12-26T14:00", ""),
-    "bankhacks": ("https://batcoinz.com/bank-hacks-2026/", "The Bank Hacks Are Just Step One", "2026-12-28T14:00", ": the scams that follow once customers’ details have leaked."),
+    "bankhacks": ("https://batcoinz.com/bank-hacks-2026/", "The Bank Hacks Are Just Step One", "2026-12-28T14:00", "The scams that follow once customers’ details have leaked."),
 }
 
 
-def read_next(kind):
-    """Three links and a newsletter line, shown straight after the table so a reader on a phone meets them before the methodology."""
+def article(kind):
+    """The article offered on a table page. The banks page switches to the bank hacks article once it is live."""
     utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
-    art = ARTICLES["bankhacks"] if kind == "banks" and utc >= ARTICLES["bankhacks"][2] else ARTICLES["cbdc"]
-    other = ('<a href="kyc-breaches.html">KYC data breaches in the last 60 days</a>: companies that check customers’ IDs and had those details exposed.' if kind == "banks"
-             else '<a href="banks-hacked.html">Banks hacked in the last 60 days</a>: every bank that has disclosed an attack, updated daily.')
+    return ARTICLES["bankhacks"] if kind == "banks" and utc >= ARTICLES["bankhacks"][2] else ARTICLES["cbdc"]
+
+
+def read_next(kind):
+    """Three links and a newsletter button, shown straight after the table so a reader on a phone meets them before the methodology.
+    Each link is a whole block, so it is easy to tap."""
+    art = article(kind)
+    other = (("kyc-breaches.html", "KYC data breaches in the last 60 days", "Companies that check customers’ IDs and had those details exposed.") if kind == "banks"
+             else ("banks-hacked.html", "Banks hacked in the last 60 days", "Every bank that has disclosed an attack, updated daily."))
+    cards = [other, (art[0], art[1], art[3]), ("https://batcoinz.com/start-here/", "Start here", "Bitcoin and energy in five articles, for readers new to both.")]
+    card = lambda u, t, d: f'<li><a href="{u}"><b>{t}</b>{"<span>" + d + "</span>" if d else ""}</a></li>'
     return f"""<section class="method next" id="read-next">
 <h2>Read next</h2>
 <ul>
-<li>{other}</li>
-<li><a href="{art[0]}">{art[1]}</a>{art[3]}</li>
-<li><a href="https://batcoinz.com/start-here/">Start here</a>: Bitcoin and energy in five articles, for readers new to both.</li>
+{"".join(card(*c) for c in cards)}
 </ul>
-<p>Get new research by email: <a href="https://newsletter.batcoinz.com/">The Bitcoin Adoption Letter</a>.</p>
+<p class="sub"><a class="btn" href="https://newsletter.batcoinz.com/">Subscribe to the newsletter</a> <span>New research by email, in The Bitcoin Adoption Letter.</span></p>
 </section>"""
 
 
@@ -235,7 +241,9 @@ def page(kind, entries, today, checked, whole=False):
     figures = '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
     # The headline figure on its own line (the label, if any, hangs to its right so the figure stays centred), then the other figures, then the source line.
     label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
-    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source
+    art = article(kind)
+    related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
+    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
