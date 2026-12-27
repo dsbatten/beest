@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "beest-refresh"
           git config user.email "beest-refresh@users.noreply.github.com"
-          git add series.json history.json grid_greening.json methodology.html index.html emissions.html intensity.html mitigated.html sustainable.html since-2019.html banks-hacked.html kyc-breaches.html builds.json og/banks-hacked.jpg og/kyc-breaches.jpg
+          git add series.json history.json grid_greening.json methodology.html index.html emissions.html intensity.html mitigated.html sustainable.html since-2019.html banks-hacked.html kyc-breaches.html builds.json kyc-history.json og/banks-hacked.jpg og/kyc-breaches.jpg
           git add -- '*-all.html' 2>/dev/null || true   # the all-incidents pages, once they exist
           git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
           git push
