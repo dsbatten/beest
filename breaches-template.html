@@ -44,8 +44,11 @@
   tfoot th, tfoot td { text-align: left; font-weight: 600; background: #0F2E57; padding: 10px 9px; border-bottom: 0; }
   .note { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin: 24px auto 0; max-width: 900px; }
   thead .top th { background: #0B2850; padding: 14px 10px; border-bottom: 1px solid var(--rule); white-space: normal; }
-  .top div { display: flex; align-items: center; gap: 14px; font-size: 17px; line-height: 1.4; } .top span { flex: 0 1 600px; min-width: 0; } .top a { flex: 0 0 auto; } .top em { font-style: normal; font-weight: 400; flex: 0 0 174px; white-space: nowrap; } .top i { font-style: normal; font-weight: 400; flex: 0 0 112px; white-space: nowrap; color: #8FDCA6; } .top i a { color: #8FDCA6; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  tbody th .new { font-weight: 400; font-size: 12px; color: #8FDCA6; border: 1px solid #8FDCA6; border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; } #added-today { scroll-margin-top: 120px; }
+  .top div { display: flex; align-items: center; gap: 14px; font-size: 17px; line-height: 1.4; } .top span { flex: 0 1 600px; min-width: 0; } .top a { flex: 0 0 auto; } .top em { font-style: normal; font-weight: 400; flex: 0 0 174px; white-space: nowrap; } .top i { font-style: normal; font-weight: 400; flex: 0 0 112px; white-space: nowrap; color: #FF8A8A; } .top i a { color: #FF8A8A; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  tbody tr.new th, tbody tr.new td { background: rgba(255, 107, 107, .16); } tbody tr.new th { box-shadow: inset 4px 0 0 #FF6B6B; }
+  thead tr.key td { background: none; padding: 0 0 10px; font-size: 14px; font-weight: 400; white-space: normal; color: var(--ink-muted); } thead tr.key b { color: #FF8A8A; font-weight: 600; }
+  .key .sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; background: rgba(255, 107, 107, .3); box-shadow: inset 4px 0 0 #FF6B6B; }
+  thead th.sort { cursor: pointer; user-select: none; } thead th.sort::after { content: " ↕"; font-weight: 400; opacity: .55; } thead th.sort[aria-sort="ascending"]::after { content: " ↑"; opacity: 1; } thead th.sort[aria-sort="descending"]::after { content: " ↓"; opacity: 1; }
   @media (min-width: 641px) and (max-width: 1199px) { .top div { font-size: 16px; gap: 12px; } .top em { flex-basis: 162px; } .top i { flex-basis: 100px; } .top b { font-size: 24px; min-width: 68px; } }
   thead .gap td { height: 36px; padding: 0; background: none; border-top: 2px solid #5FA8E8; border-bottom: 0; }
   .eg { overflow-x: auto; margin: 0 0 18px; } .eg table { min-width: 0; font-size: 14px; } .eg th, .eg td { white-space: normal; } .top b { font-size: 26px; min-width: 76px; } .top a { font-size: 14px; font-weight: 400; }
@@ -105,6 +108,24 @@
     function show() { t.classList.remove("short"); if (p.parentNode) p.remove(); var a = document.getElementById("added-today"); if (a) a.closest("tr").scrollIntoView({ block: "center" }); }
     document.querySelectorAll('a[href="#added-today"]').forEach(function (l) { l.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
     if (location.hash === "#added-today") window.addEventListener("load", show);
+  })();
+  // Sorting: a click on a column heading reorders the rows. Figures and dates start from the biggest or newest, names from A.
+  (function () {
+    var t = document.getElementById("{{KIND}}"); if (!t) return;
+    var body = t.tBodies[0], heads = [].slice.call(t.querySelectorAll("thead th.sort"));
+    function val(tr, i) { var c = tr.cells[i]; return c.hasAttribute("data-s") ? c.getAttribute("data-s") : c.textContent.trim().toLowerCase(); }
+    heads.forEach(function (h) {
+      function go() {
+        var i = h.cellIndex, kind = h.getAttribute("data-num"), cur = h.getAttribute("aria-sort");
+        var dir = cur ? (cur === "ascending" ? "descending" : "ascending") : (kind ? "descending" : "ascending");
+        heads.forEach(function (x) { x.removeAttribute("aria-sort"); }); h.setAttribute("aria-sort", dir);
+        var rows = [].slice.call(body.rows);
+        rows.sort(function (a, b) { var x = val(a, i), y = val(b, i), r = kind === "n" ? x - y : (x < y ? -1 : x > y ? 1 : 0); return dir === "ascending" ? r : -r; });
+        rows.forEach(function (r, n) { r.classList.toggle("more", n >= {{SHORT}}); body.appendChild(r); });   // a phone still opens on the first rows
+      }
+      h.addEventListener("click", go);
+      h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
   })();
   </script>
   {{NEXT}}

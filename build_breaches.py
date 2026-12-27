@@ -95,6 +95,7 @@ def missing(rows):
     return (sum(1 for e in rows if e["records"] is None and not e.get("no_data")), sum(1 for e in rows if e.get("usd_unknown") and not e.get("usd")))
 
 
+SORTS = {"Disclosed": ' data-num="d"', "Records": ' data-num="n"', "Money taken": ' data-num="n"'}   # columns that sort as dates or figures
 NEW_TODAY = set()   # (name, disclosed) of the KYC entries first seen today; rows_html marks them
 
 
@@ -123,18 +124,18 @@ def rows_html(rows, kind):
             rec = none if kind == "banks" else "–"
         via = f" <i>(via {esc(e['via'])})</i>" if e.get("via") else ""
         if kind == "kyc" and (e["name"], e["disclosed"]) in NEW_TODAY:
-            via += ' <span class="new">added today</span>'
             if e is max((x for x in rows if (x["name"], x["disclosed"]) in NEW_TODAY), key=lambda x: x["records"] or 0):
                 via += '<span id="added-today"></span>'   # the "today" figures link to the biggest of today's additions
         cells = [f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>{via}</th>', f'<td>{esc(e["country"])}</td>']
         if kind == "kyc":
             cells.append(f'<td>{esc(e["sector"])}</td>')
-        cells.append(f'<td class="d"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
-        cells.append(f"<td>{rec}</td>")
+        cells.append(f'<td class="d" data-s="{e["disclosed"]}"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
+        cells.append(f'<td data-s="{-1 if e["records"] is None else e["records"]}">{rec}</td>')   # data-s is what the column sorts by
         if kind == "banks":
-            cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else none}</td>')
+            cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else none}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
-        out.append(('<tr class="more">' if n >= SHORT else "<tr>") + "".join(cells) + "</tr>")
+        cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if kind == "kyc" and (e["name"], e["disclosed"]) in NEW_TODAY else []))
+        out.append((f'<tr class="{cls}">' if cls else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
 
 
@@ -300,9 +301,9 @@ def page(kind, entries, today, checked, whole=False):
     related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
+                      "HEADER": header, "LONGER": longer, "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
-           "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
+           "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{SORTS.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))
     assert "{{" not in s.replace("{{BUILD}}", "")
