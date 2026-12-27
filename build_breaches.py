@@ -29,6 +29,8 @@ DAYS = 60
 SINCE = "2026-10-28"  # the first day the lists cover
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 BASE = "https://batcoinz.com/beest/"
+# The two tables are shown at the top level of batcoinz.com, under their names. These are the addresses to share.
+TOP = {"banks-hacked.html": "https://batcoinz.com/banks-hacked", "kyc-breaches.html": "https://batcoinz.com/kyc-data-breaches"}
 esc = lambda s: html.escape(str(s), quote=True)
 
 
@@ -156,8 +158,8 @@ def read_next(kind):
     """Three links and a newsletter button, shown straight after the table so a reader on a phone meets them before the methodology.
     Each link is a whole block, so it is easy to tap."""
     art = article(kind)
-    other = (("kyc-breaches.html", "KYC data breaches in the last 60 days", "Companies that check customers’ IDs and had those details exposed.") if kind == "banks"
-             else ("banks-hacked.html", "Banks hacked in the last 60 days", "Every bank that has disclosed an attack, updated daily."))
+    other = ((TOP["kyc-breaches.html"], "KYC data breaches in the last 60 days", "Companies that check customers’ IDs and had those details exposed.") if kind == "banks"
+             else (TOP["banks-hacked.html"], "Banks hacked in the last 60 days", "Every bank that has disclosed an attack, updated daily."))
     cards = [other, (art[0], art[1], art[3]), ("https://batcoinz.com/start-here/", "Start here", "Bitcoin and energy in five articles, for readers new to both.")]
     card = lambda u, t, d: f'<li><a href="{u}"><b>{t}</b>{"<span>" + d + "</span>" if d else ""}</a></li>'
     return f"""<section class="method next" id="read-next">
@@ -220,7 +222,7 @@ def page(kind, entries, today, checked, whole=False):
     # (The totals since the first day repeat the figures above, so they are not shown.)
     longer = ""
     if archive and not whole:
-        longer = f'<a href="{file.replace(".html", "-all.html")}">All {len(allrows)} {"incidents" if kind == "banks" else "breaches"} since {day(SINCE, True)}</a>'
+        longer = f'<a href="{BASE}{file.replace(".html", "-all.html")}">All {len(allrows)} {"incidents" if kind == "banks" else "breaches"} since {day(SINCE, True)}</a>'
     if whole:
         what = "banks hacked" if kind == "banks" else "KYC data breaches"
         back = f'<a href="{file}">{h1}</a>'
@@ -278,7 +280,7 @@ def page(kind, entries, today, checked, whole=False):
         top = method = note = ""   # the estimates and the methodology live on the 60-day page
     nxt = read_next(kind)
     # The address to share and the one search engines are given: the table's name, without ".html".
-    url = BASE + ({"banks-hacked.html": "banks-hacked", "kyc-breaches.html": "kyc-data-breaches"}.get(file, file))
+    url = TOP.get(file, BASE + file)
     # The image shown when the page is shared. It is redrawn with today's figures, and its address carries the date,
     # because social sites keep a copy of an image for as long as its address stays the same.
     img = "og/" + file.replace(".html", ".jpg")
@@ -312,7 +314,8 @@ def page(kind, entries, today, checked, whole=False):
     # given an out-of-date copy of the page (batcoinz.com/beest/ sits behind a cache), it loads the current one.
     # nav.js is requested with its own fingerprint, because batcoinz.com/beest/ keeps a plain nav.js for 7 days.
     navv = hashlib.sha1(open("nav.js", "rb").read()).hexdigest()[:10]
-    s = s.replace('<script src="nav.js"></script>', f'<script src="nav.js?v={navv}"></script>')
+    # Given in full, because on batcoinz.com the tables sit at the top level and the script is in /beest/.
+    s = s.replace('<script src="nav.js"></script>', f'<script src="{BASE}nav.js?v={navv}"></script>')
     build = hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
     s = s.replace("{{BUILD}}", build)
     open(file, "w", encoding="utf-8").write(s)

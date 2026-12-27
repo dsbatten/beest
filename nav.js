@@ -12,15 +12,18 @@
         "@media (max-width: 900px) { .nav { padding: 14px 14px 18px !important; } .nav .nav-inner { position: static; } .nav a.nav-link { font-size: 16px !important; } .nav a.nav-link svg { width: 16px !important; height: 16px !important; } }";
   document.head.appendChild(st);
   var here = location.pathname.split("/").pop() || "index.html";
-  // The two tables also answer at short addresses without ".html" (batcoinz.com/beest/kyc-data-breaches, /beest/banks-hacked).
+  // On batcoinz.com the two tables sit at the top level (batcoinz.com/kyc-data-breaches, batcoinz.com/banks-hacked), and
+  // everything else (the charts, this script, charts.json, builds.json) is in /beest/. On beest.batcoinz.com all of it is in one folder.
   var SHORT = { "kyc-data-breaches": "kyc-breaches.html", "kyc-breaches": "kyc-breaches.html", "banks-hacked": "banks-hacked.html" };
   if (SHORT[here]) here = SHORT[here];
+  var MAIN = location.hostname === "batcoinz.com", BASE = MAIN ? "/beest/" : "";
+  var TOP = { "kyc-breaches.html": "/kyc-data-breaches", "banks-hacked.html": "/banks-hacked" };
   // The two daily tables: make sure the visitor is looking at the current version. batcoinz.com/beest/ sits behind
   // a cache that can hand out an old copy of a page for hours. Each built page carries a short fingerprint in
   // <meta name="beest-build">, and builds.json lists the current fingerprint of each page. If they differ (or the
   // page is too old to carry one), load the current page once, at an address the cache has not stored (?v=...).
   if (/^(banks-hacked|kyc-breaches)\.html$/.test(here)) {
-    fetch("builds.json?t=" + Math.floor(Date.now() / 60000)).then(function (r) { return r.json(); }).then(function (b) {
+    fetch(BASE + "builds.json?t=" + Math.floor(Date.now() / 60000)).then(function (r) { return r.json(); }).then(function (b) {
       var want = b[here], meta = document.querySelector('meta[name="beest-build"]');
       var seen = new URLSearchParams(location.search).get("v");
       if (want && (!meta || meta.content !== want) && seen !== want) location.replace(location.pathname + "?v=" + want + location.hash);
@@ -53,7 +56,7 @@
     a.querySelector("span").textContent = title;
     return a;
   }
-  fetch("charts.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (charts) {
+  fetch(BASE + "charts.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (charts) {
     var outer = document.getElementById("nav");
     if (!outer) return;
     var nav = document.createElement("div"); nav.className = "nav-inner"; outer.appendChild(nav);
@@ -67,7 +70,7 @@
       }
       var a = document.createElement("a");
       a.className = "nav-link";
-      a.href = c.file; a.title = c.description || "";
+      a.href = /^https?:/.test(c.file) ? c.file : (MAIN && TOP[c.file]) || BASE + c.file; a.title = c.description || "";
       a.innerHTML = (ICONS[c.icon] || ICONS.chart) + "<span></span>";
       a.querySelector("span").textContent = c.title;
       if (c.file === here) a.setAttribute("aria-current", "page");
