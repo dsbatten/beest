@@ -171,7 +171,7 @@ def page(kind, entries, today, checked, whole=False):
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})  # banks that had money taken
         # The count of banks is in the heading. The money figure covers only the banks that disclosed an amount, and says so.
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed"), (stolen, "banks had money taken"),
-                 (money(taken), f"taken from the {told} that disclosed the amount")]
+                 (money(taken), f"disclosed by {told} of them")]
         foot = (f'<tfoot><tr><th scope="row">Total disclosed</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(taken)}</b></td>'
                 f'<td>{told} of the {stolen} banks that had money taken have disclosed the amount</td></tr></tfoot>')
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
