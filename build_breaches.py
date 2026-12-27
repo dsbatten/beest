@@ -95,14 +95,23 @@ def missing(rows):
     return (sum(1 for e in rows if e["records"] is None and not e.get("no_data")), sum(1 for e in rows if e.get("usd_unknown") and not e.get("usd")))
 
 
-def added_today(total, today, path="kyc-history.json"):
+NEW_TODAY = set()   # (name, disclosed) of the KYC entries first seen today; rows_html marks them
+
+
+def added_today(allrows, today, path="kyc-history.json"):
     """Records added to the KYC list today: today's running total since SINCE, less the total on the last earlier day on file.
-    The running total never drops a breach, so a breach leaving the 60-day table doesn't show as a fall. A figure revised down counts as 0."""
+    The running total never drops a breach, so a breach leaving the 60-day table doesn't show as a fall. A figure revised down counts as 0.
+    The file also keeps the day each entry was first seen, so today's additions can be marked in the table."""
     hist = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    hist[today.isoformat()] = total
-    json.dump(hist, open(path, "w", encoding="utf-8"), indent=1, sort_keys=True)
-    earlier = [d for d in hist if d < today.isoformat()]
-    return max(0, total - hist[max(earlier)]) if earlier else 0
+    totals, seen, day_ = hist.setdefault("totals", {}), hist.setdefault("first_seen", {}), today.isoformat()
+    totals[day_] = total = records(allrows)
+    for e in allrows:
+        seen.setdefault(f'{e["name"]}|{e["disclosed"]}', day_)
+    json.dump(hist, open(path, "w", encoding="utf-8"), indent=1, sort_keys=True, ensure_ascii=False)
+    NEW_TODAY.clear()
+    NEW_TODAY.update(tuple(k.rsplit("|", 1)) for k, d in seen.items() if d == day_)
+    earlier = [d for d in totals if d < day_]
+    return max(0, total - totals[max(earlier)]) if earlier else 0
 
 
 def rows_html(rows, kind):
@@ -113,6 +122,10 @@ def rows_html(rows, kind):
         if e.get("no_data"):
             rec = none if kind == "banks" else "–"
         via = f" <i>(via {esc(e['via'])})</i>" if e.get("via") else ""
+        if kind == "kyc" and (e["name"], e["disclosed"]) in NEW_TODAY:
+            via += ' <span class="new">added today</span>'
+            if e is max((x for x in rows if (x["name"], x["disclosed"]) in NEW_TODAY), key=lambda x: x["records"] or 0):
+                via += '<span id="added-today"></span>'   # the "today" figures link to the biggest of today's additions
         cells = [f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>{via}</th>', f'<td>{esc(e["country"])}</td>']
         if kind == "kyc":
             cells.append(f'<td>{esc(e["sector"])}</td>')
@@ -195,7 +208,7 @@ def page(kind, entries, today, checked, whole=False):
         file, h1 = "kyc-breaches.html", f"KYC data breaches in the last {DAYS} days"
         big, biglabel = short(records(rows)), "records exposed"  # the total on a line of its own, its label straight after
         title = f"KYC data breaches in {year}: {short(records(rows))} records exposed in the last {DAYS} days"
-        new = added_today(records(allrows), today)   # records added to the list today
+        new = added_today(allrows, today)   # records added to the list today
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(new), "records added today")]
         longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]

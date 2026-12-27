@@ -77,7 +77,7 @@ SUCCESSFUL = "Expected new victims of successful crime using their stolen KYC da
 
 def top(attempts, crimes, new_attempts="", new_crimes=""):
     """new_attempts and new_crimes are the expected victims from the records added to the list today."""
-    today = lambda n: f"+{n} today" if n != "" else ""
+    today = lambda n: f'<a href="#added-today" title="See the breaches added today">+{n} today</a>' if n not in ("", "0") else ("+0 today" if n == "0" else "")
     row = lambda label, fig, new, odds, to: (f'<tr class="top"><th colspan="6"><div><span>{label}</span><b>{fig}</b><i>{today(new)}</i><em>{odds}</em>'
                                              f'<a href="#{to}">How we get this</a></div></th></tr>')
     return (row(ATTEMPTED, attempts, new_attempts, f"Your chance: 1 in {1 / ATTEMPT_SHARE:.0f}", "attempted-crime")
@@ -105,7 +105,7 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources,
 <p>We multiply the records exposed in the last 60 days by the share of people who are targeted after a breach: {records} × {ATTEMPT_SHARE * 100:.1f}% = {attempts}.</p>
 <p>In a 2025 survey by the {a('https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/', 'Identity Theft Resource Center')}, 53.7% of people said they got more scam attempts after being told of a breach. On average, they had been told of {BREACHES_EACH:.1f} breaches that year. We assume that only one of those breaches led to the extra attempts, so we divide 53.7% by {BREACHES_EACH:.1f}, which gives {ATTEMPT_SHARE * 100:.1f}%. We count each person once, however many times criminals try. This survey was small, so treat the attempted figure as a rougher estimate than the successful one.</p>
 <p>An attempt that fails can still be distressing for the person targeted.</p>
-<p>The “today” figure is the same calculation for the records we added to the list today. Some of those breaches were disclosed on earlier days and found today.</p>
+<p>The “today” figure is the same calculation for the records we added to the list today. Those breaches are marked “added today” in the table. Some of them were disclosed on earlier days and found today, so they appear further down.</p>
 <h3 id="successful-crime">{SUCCESSFUL}: {crimes}</h3>
 <p>We multiply the records exposed in the last 60 days by the share of stolen records that lead to identity theft: {records} × {SHARE * 100:.3f}% = {crimes}. We found no study that measures this share directly, so we estimated it from US figures for 2021:</p>
 {li([f"Of the people who had been told their data was in a breach, {RATE_TOLD * 100:.1f}% were victims of identity theft that year. For everyone else, it was {RATE_REST * 100:.1f}%. We worked out both from a {a('https://bjs.ojp.gov/data-breach-notifications-and-identity-theft-2021', 'US government survey')}.",
