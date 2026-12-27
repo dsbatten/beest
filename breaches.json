@@ -90,7 +90,7 @@
   "no_data": true
  },
  {
-  "name": "Cr\u00e9dit Mutuel Ark\u00e9a",
+  "name": "Crédit Mutuel Arkéa",
   "country": "France",
   "disclosed": "2026-11-04",
   "records": null,
@@ -787,7 +787,8 @@
   "what": "ID numbers, birth dates and ID images (Texas residents only)",
   "source": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data",
   "kyc": true,
-  "sector": "ID checks"
+  "sector": "ID checks",
+  "group": "au10tix"
  },
  {
   "name": "Taiwan Life",
@@ -1039,7 +1040,7 @@
   "no_data": true
  },
  {
-  "name": "Banco de la Naci\u00f3n",
+  "name": "Banco de la Nación",
   "country": "Peru",
   "disclosed": "2026-12-16",
   "records": null,
@@ -1310,7 +1311,7 @@
   "sector": "Bank software"
  },
  {
-  "name": "Caixa Agr\u00edcola de Mafra",
+  "name": "Caixa Agrícola de Mafra",
   "country": "Portugal",
   "disclosed": "2026-12-21",
   "records": null,
@@ -1320,7 +1321,7 @@
   "no_data": true
  },
  {
-  "name": "Caixa Geral de Dep\u00f3sitos",
+  "name": "Caixa Geral de Depósitos",
   "country": "Portugal",
   "disclosed": "2026-12-21",
   "records": null,
@@ -1577,7 +1578,7 @@
   "no_data": true
  },
  {
-  "name": "Sparda-Bank Baden-W\u00fcrttemberg",
+  "name": "Sparda-Bank Baden-Württemberg",
   "country": "Germany",
   "disclosed": "2026-12-22",
   "records": null,
@@ -1587,7 +1588,7 @@
   "no_data": true
  },
  {
-  "name": "Th\u00e9mis Banque",
+  "name": "Thémis Banque",
   "country": "France",
   "disclosed": "2026-12-22",
   "records": null,
@@ -1803,5 +1804,153 @@
   "source": "https://www.smbc.co.jp/news_e/pdf/e20261105_02.pdf",
   "bank": true,
   "via": "Arara"
+ },
+ {
+  "name": "Japan Post Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-25",
+  "records": 45000,
+  "what": "Names, addresses and account numbers",
+  "source": "https://kizanoto.pcsonota.com/articles/yucho-international-remittance-leak/",
+  "bank": true,
+  "max": true
+ },
+ {
+  "name": "Snappi",
+  "country": "Greece",
+  "disclosed": "2026-12-25",
+  "records": 20737,
+  "what": "Names, tax numbers, birth dates; some ID numbers",
+  "source": "https://greekcitytimes.com/2026/12/26/snappi-cyberattack/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "Banco Credibom",
+  "country": "Portugal",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Customers' personal data",
+  "source": "https://sol.iol.pt/sociedade/noticias/ciberataque-ao-credibom-deixa-expostos-dados-pessoais-de-clientes/20261224/6b2d41610cf2c0fc744baf88",
+  "bank": true,
+  "via": "a supplier"
+ },
+ {
+  "name": "Banco Caja Social",
+  "country": "Colombia",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Customer data accessed; types not given",
+  "source": "https://www.elpais.com.co/economia/banco-caja-social-y-colmena-seguros-fueron-victimas-de-ciberataque-esto-se-sabe-sobre-los-datos-de-sus-clientes-2550.html",
+  "bank": true
+ },
+ {
+  "name": "Kyoto Shinkin Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-23",
+  "records": 15152,
+  "what": "Names, phone numbers and account numbers",
+  "source": "https://www.kyoto-shinkin.co.jp/info/pdf/info20261223-1.pdf",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank",
+  "via": "LiveCall",
+  "kyc_records": 1434,
+  "kyc_what": "Names, birth dates and account numbers"
+ },
+ {
+  "name": "Belize Bank",
+  "country": "Belize",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Online and mobile banking shut after an attack",
+  "source": "https://www.breakingbelizenews.com/2026/12/23/belize-bank-confirms-cyberattack-as-online-and-mobile-banking-remain-offline-days-before-christmas/",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Jio Payments Bank",
+  "country": "India",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Money taken in 111 transfers in 17 minutes",
+  "source": "https://bfsi.eletsonline.com/jio-payments-bank-cyber-fraud/",
+  "bank": true,
+  "no_data": true,
+  "via": "a supplier",
+  "usd": 394000
+ },
+ {
+  "name": "Samsung Securities",
+  "country": "South Korea",
+  "disclosed": "2026-11-23",
+  "records": 8241,
+  "what": "Names, account and driver's license numbers",
+  "source": "https://www.newsway.co.kr/news/view?ud=2026112310534097330",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Caixa Vida e Previdência",
+  "country": "Brazil",
+  "disclosed": "2026-11-12",
+  "records": 7600000,
+  "what": "Names, tax ID numbers and birth dates",
+  "source": "https://diariodocomercio.com.br/legislacao/caixa-seguridade-vazamento-dados/",
+  "kyc": true,
+  "sector": "Life insurer"
+ },
+ {
+  "name": "Vanguard",
+  "country": "US",
+  "disclosed": "2026-11-04",
+  "records": 280047,
+  "what": "Social Security numbers",
+  "source": "https://settlementinsight.com/vanguard-data-breach-lawsuit",
+  "kyc": true,
+  "sector": "Investments"
+ },
+ {
+  "name": "Vienna Life",
+  "country": "Poland",
+  "disclosed": "2026-12-14",
+  "records": null,
+  "what": "National ID and ID document numbers, birth dates",
+  "source": "https://tvn24.pl/biznes/z-kraju/atak-na-ubezpieczyciela-vienna-life-wyciekly-numery-pesel-i-dowodow-osobistych-czesci-klientow-st9390013",
+  "kyc": true,
+  "sector": "Life insurer"
+ },
+ {
+  "name": "Secta9ine",
+  "country": "South Korea",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Resident registration and account numbers",
+  "source": "https://www.segye.com/newsView/20261222518623",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Onbe",
+  "country": "US",
+  "disclosed": "2026-12-02",
+  "records": null,
+  "what": "Names and Social Security numbers",
+  "source": "https://www.claimdepot.com/data-breach/onbe-2026-12",
+  "kyc": true,
+  "sector": "Payments"
+ },
+ {
+  "name": "Coinbase",
+  "country": "US",
+  "disclosed": "2026-12-21",
+  "records": 17382,
+  "what": "ID numbers, birth dates and ID images (Texas residents only)",
+  "source": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+  "kyc": true,
+  "sector": "Crypto exchange",
+  "via": "AU10TIX",
+  "group": "au10tix"
  }
 ]
