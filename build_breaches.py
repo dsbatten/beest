@@ -172,6 +172,16 @@ def page(kind, entries, today, checked):
         top, method = kyc_method.top(attempts, crimes), kyc_method.method(short(records(rows)), attempts, crimes, blank, len(rows), day(open("kyc-evidence-checked.txt").read().strip(), True), sources, round(records(rows) * kyc_method.SHARE), DAYS)
         note = ""  # the methodology says it
     url = BASE + file
+    # The image shown when the page is shared. It is redrawn with today's figures, and its address carries the date,
+    # because social sites keep a copy of an image for as long as its address stays the same.
+    img = "og/" + file.replace(".html", ".jpg")
+    extra = stats + ([(money(sum(e.get("usd", 0) for e in rows)), "taken")] if kind == "banks" else [])
+    try:
+        import preview
+        preview.draw(img, h1 if kind == "banks" else f"KYC breaches in the last {DAYS} days", big, biglabel, extra)
+    except ImportError:
+        pass
+    image = f"https://beest.batcoinz.com/{img}?d={today.isoformat()}"
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     s = open("breaches-template.html", encoding="utf-8").read()
@@ -182,7 +192,7 @@ def page(kind, entries, today, checked):
     label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer,
+                      "HEADER": header, "LONGER": longer, "IMAGE": image, "ALT": esc(title),
            "HEAD": "".join(f'<th scope="col">{h}</th>' for h in head), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
         s = s.replace("{{" + k + "}}", str(v))

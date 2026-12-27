@@ -18,8 +18,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild the bank and KYC tables
-        run: python3 build_breaches.py
+      - name: Rebuild the bank and KYC tables (Pillow draws their preview images)
+        run: |
+          pip install pillow
+          python3 build_breaches.py
       - name: Rebuild the BEEST charts and the methodology page (Saturdays)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '38 9 * * 6'
         run: |
@@ -49,6 +51,6 @@ jobs:
         run: |
           git config user.name "beest-refresh"
           git config user.email "beest-refresh@users.noreply.github.com"
-          git add series.json history.json grid_greening.json methodology.html index.html emissions.html intensity.html mitigated.html sustainable.html since-2019.html banks-hacked.html kyc-breaches.html builds.json
+          git add series.json history.json grid_greening.json methodology.html index.html emissions.html intensity.html mitigated.html sustainable.html since-2019.html banks-hacked.html kyc-breaches.html builds.json og/banks-hacked.jpg og/kyc-breaches.jpg
           git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
           git push
