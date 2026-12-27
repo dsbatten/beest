@@ -101,6 +101,10 @@
     if (!t || !p) return;
     t.classList.add("short"); p.classList.add("on");
     p.querySelector("button").addEventListener("click", function () { t.classList.remove("short"); p.remove(); });
+    // The "today" figures link to a row that may be among the hidden ones: show every row first, then go to it.
+    function show() { t.classList.remove("short"); if (p.parentNode) p.remove(); var a = document.getElementById("added-today"); if (a) a.closest("tr").scrollIntoView({ block: "center" }); }
+    document.querySelectorAll('a[href="#added-today"]').forEach(function (l) { l.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+    if (location.hash === "#added-today") window.addEventListener("load", show);
   })();
   </script>
   {{NEXT}}

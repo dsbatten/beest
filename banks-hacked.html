@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banks hacked in 2026: 146 banks in 28 countries in the last 60 days</title>
 <meta name="description" content="146 banks in 28 countries disclosed a cyberattack or data breach in the 60 days to Dec 27, 2026. Each one with its date, scale and source.">
-<meta name="beest-build" content="173b6a364f">
+<meta name="beest-build" content="7ba4f47bb6">
 <link rel="canonical" href="https://batcoinz.com/beest/banks-hacked.html">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/beest/banks-hacked.html"><meta property="og:title" content="Banks hacked in 2026: 146 banks in 28 countries in the last 60 days"><meta property="og:description" content="146 banks in 28 countries disclosed a cyberattack or data breach in the 60 days to Dec 27, 2026. Each one with its date, scale and source.">
@@ -256,6 +256,10 @@
     if (!t || !p) return;
     t.classList.add("short"); p.classList.add("on");
     p.querySelector("button").addEventListener("click", function () { t.classList.remove("short"); p.remove(); });
+    // The "today" figures link to a row that may be among the hidden ones: show every row first, then go to it.
+    function show() { t.classList.remove("short"); if (p.parentNode) p.remove(); var a = document.getElementById("added-today"); if (a) a.closest("tr").scrollIntoView({ block: "center" }); }
+    document.querySelectorAll('a[href="#added-today"]').forEach(function (l) { l.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+    if (location.hash === "#added-today") window.addEventListener("load", show);
   })();
   </script>
   <section class="method next" id="read-next">
