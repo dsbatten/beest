@@ -277,7 +277,8 @@ def page(kind, entries, today, checked, whole=False):
     if whole:
         top = method = note = ""   # the estimates and the methodology live on the 60-day page
     nxt = read_next(kind)
-    url = BASE + file
+    # The address to share and the one search engines are given: the table's name, without ".html".
+    url = BASE + ({"banks-hacked.html": "banks-hacked", "kyc-breaches.html": "kyc-data-breaches"}.get(file, file))
     # The image shown when the page is shared. It is redrawn with today's figures, and its address carries the date,
     # because social sites keep a copy of an image for as long as its address stays the same.
     img = "og/" + file.replace(".html", ".jpg")

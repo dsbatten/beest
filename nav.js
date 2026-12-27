@@ -12,6 +12,9 @@
         "@media (max-width: 900px) { .nav { padding: 14px 14px 18px !important; } .nav .nav-inner { position: static; } .nav a.nav-link { font-size: 16px !important; } .nav a.nav-link svg { width: 16px !important; height: 16px !important; } }";
   document.head.appendChild(st);
   var here = location.pathname.split("/").pop() || "index.html";
+  // The two tables also answer at short addresses without ".html" (batcoinz.com/beest/kyc-data-breaches, /beest/banks-hacked).
+  var SHORT = { "kyc-data-breaches": "kyc-breaches.html", "kyc-breaches": "kyc-breaches.html", "banks-hacked": "banks-hacked.html" };
+  if (SHORT[here]) here = SHORT[here];
   // The two daily tables: make sure the visitor is looking at the current version. batcoinz.com/beest/ sits behind
   // a cache that can hand out an old copy of a page for hours. Each built page carries a short fingerprint in
   // <meta name="beest-build">, and builds.json lists the current fingerprint of each page. If they differ (or the

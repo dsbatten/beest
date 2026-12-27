@@ -36,14 +36,14 @@
   "description": "Every input, calculation and assumption, with sources"
  },
  {
-  "title": "Banks hacked",
+  "title": "Banks Hacked",
   "file": "banks-hacked.html",
   "icon": "institute",
   "section": "Bank and KYC security",
   "description": "Banks that disclosed a cyberattack or data breach in the last 60 days"
  },
  {
-  "title": "KYC breaches",
+  "title": "KYC Data Breaches",
   "file": "kyc-breaches.html",
   "icon": "person",
   "section": "Bank and KYC security",
