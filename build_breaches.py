@@ -169,10 +169,11 @@ def page(kind, entries, today, checked, whole=False):
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
                 "or handles those checks for others, and customers’ identity details were exposed.")
         desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
-    if cutoff <= SINCE:
-        longer = ""  # the window already reaches back to the first day covered
-    elif archive and not whole:
-        longer = f'<a href="{file.replace(".html", "-all.html")}">{longer.rstrip(".")}</a>.'
+    # The line under the figures is only a link to the all-incidents page, once that page exists.
+    # (The totals since the first day repeat the figures above, so they are not shown.)
+    longer = ""
+    if archive and not whole:
+        longer = f'<a href="{file.replace(".html", "-all.html")}">All {len(allrows)} {"incidents" if kind == "banks" else "breaches"} since {day(SINCE, True)}</a>'
     if whole:
         what = "banks hacked" if kind == "banks" else "KYC data breaches"
         back = f'<a href="{file}">{h1}</a>'
