@@ -9,7 +9,8 @@ breaches.json, one entry per bank or company per incident:
   kyc_records: the figure for the KYC page when only some of the records held ID numbers, birth dates or ID documents
   no_data: true -> money or a service was hit and no records were involved
   via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
-  The name links to the source. Rows run oldest first; within a day, entries with a figure come first.
+  usd_unknown: true -> money was taken, or losses are being counted, and no amount has been disclosed yet
+  The name links to the source. Rows run newest first; within a day, entries with a figure come first.
   group: entries sharing one records figure; it is counted once
 kyc-evidence-checked.txt holds the date of the last monthly search for evidence that KYC prevents crime (log: kyc-evidence-log.md).
 breaches-checked.txt holds the date the news and the outside trackers were last searched.
@@ -80,12 +81,30 @@ def check(entries):
 SHORT = 20  # rows a phone shows before the "Show all" button
 
 
+def medians(rows):
+    """The middle disclosed figure for records and for money, used as a placeholder where a bank has not disclosed one."""
+    import statistics
+    rec = [e["records"] for e in rows if e["records"]]
+    usd = [e["usd"] for e in rows if e.get("usd")]
+    return (round(statistics.median(rec)) if rec else 0), (round(statistics.median(usd)) if usd else 0)
+
+
+def missing(rows):
+    """How many rows have records not disclosed, and how many have money not disclosed."""
+    return (sum(1 for e in rows if e["records"] is None and not e.get("no_data")), sum(1 for e in rows if e.get("usd_unknown") and not e.get("usd")))
+
+
 def rows_html(rows, kind):
     out = []
+    med_rec, med_usd = medians(rows) if kind == "banks" else (0, 0)
+    est = lambda s: f'Not disclosed<span class="est">est. {s}</span>'
+    none = '<span class="none">None reported</span>'
     for n, e in enumerate(rows):
         rec = "Not disclosed" if e["records"] is None else ("Up to " if e.get("max") else "") + f"<b>{short(e['records'])}</b>"
+        if e["records"] is None and kind == "banks" and med_rec:
+            rec = est(short(med_rec))
         if e.get("no_data"):
-            rec = "–"
+            rec = none if kind == "banks" else "–"
         via = f" <i>(via {esc(e['via'])})</i>" if e.get("via") else ""
         cells = [f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>{via}</th>', f'<td>{esc(e["country"])}</td>']
         if kind == "kyc":
@@ -93,7 +112,7 @@ def rows_html(rows, kind):
         cells.append(f'<td class="d"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
         cells.append(f"<td>{rec}</td>")
         if kind == "banks":
-            cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "–"}</td>')
+            cells.append(f'<td>{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else est(money(med_usd)) if e.get("usd_unknown") and med_usd else none}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
         out.append(('<tr class="more">' if n >= SHORT else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
@@ -151,8 +170,13 @@ def page(kind, entries, today, checked, whole=False):
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
         big, biglabel = names(rows), ""  # shown on a line of its own under the heading
         title = f"Banks hacked in {year}: {names(rows)} banks in {places(rows)} countries in the last {DAYS} days"
-        stats = [(places(rows), "countries"), (short(records(rows)), "records exposed")]  # the count of banks is in the heading
-        foot = f'<tfoot><tr><th scope="row">Total</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(sum(e.get("usd", 0) for e in rows))}</b></td><td></td></tr></tfoot>'
+        (med_rec, med_usd), (no_rec, no_usd) = medians(rows), missing(rows)
+        taken = sum(e.get("usd", 0) for e in rows)
+        # The count of banks is in the heading. The money figure is the one with placeholders for amounts not yet disclosed.
+        stats = [(places(rows), "countries"), (short(records(rows)), "records exposed"), (money(taken + no_usd * med_usd), "taken (estimate)")]
+        foot = (f'<tfoot><tr><th scope="row">Total disclosed</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(taken)}</b></td><td></td></tr>'
+                f'<tr class="withest"><th scope="row">Total with estimates</th><td></td><td></td><td>{short(records(rows) + no_rec * med_rec)}</td><td>{money(taken + no_usd * med_usd)}</td>'
+                f'<td>Adds {short(med_rec)} records for each of {no_rec} entries, and {money(med_usd)} for each of {no_usd}</td></tr></tfoot>')
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
@@ -200,6 +224,7 @@ def page(kind, entries, today, checked, whole=False):
 <li><b>Outside lists:</b> we check our table against {", ".join(f'<a href="{u}" rel="noopener" target="_blank">{n}</a>' for n, u in lists)}, and the breach lists published by the attorneys general of Massachusetts, Texas and California. A listing there isn’t enough. We add an incident only after opening a page that shows the {body} or an official body disclosed it.</li></ul>"""
     if kind == "banks":
         li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+        (med_rec, med_usd), (_, no_usd) = medians(rows), missing(rows)
         suppliers = sum(1 for e in rows if e.get("via"))
         no_records = sum(1 for e in rows if e.get("no_data"))
         method = f"""<section class="method" id="methodology">
@@ -213,8 +238,10 @@ def page(kind, entries, today, checked, whole=False):
 {sources}
 <h3>What the figures mean</h3>
 {li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
-     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries), and we count those as zero. A dash means no records were involved, because money was taken or a service was taken offline ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
-     "<b>Money taken:</b> the amount confirmed stolen from the bank or its customers. Amounts in other currencies are converted to US dollars at the exchange rate on that date. Preliminary or disputed totals aren’t used.",
+     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means customer records were exposed and no figure has been given ({blank} of the {len(rows)} entries). “None reported” means money was taken or a service was taken offline, and no exposed records were reported ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
+     f"<b>Money taken:</b> the latest amount given by the bank, a regulator, a court or a prosecutor for money stolen from the bank or its customers. Where the source calls the amount provisional, the entry says so. Amounts in other currencies are converted to US dollars at the exchange rate on that date. “Not disclosed” means money was taken, or losses are still being counted, and no amount has been given ({no_usd} entries). “None reported” means no theft of money was reported.",
+     f"<b>Estimates:</b> under each “Not disclosed” we show a placeholder, marked “est.” It is the median of the figures that other banks in the table have disclosed: {short(med_rec)} records and {money(med_usd)}. The median is the middle figure, and it is lower than the average, because a few very large incidents pull the average up. The first total counts disclosed figures only. The second adds the placeholders.",
+     "<b>Follow-up:</b> we check every “Not disclosed” entry again at least every three days, and replace the placeholder as soon as a figure is disclosed.",
      "<b>Disclosed:</b> the date the incident was made public. When only the month is known, we show the month and count it from the 1st."])}
 </section>"""
         note = ""  # the methodology says it
@@ -230,7 +257,7 @@ def page(kind, entries, today, checked, whole=False):
     # The image shown when the page is shared. It is redrawn with today's figures, and its address carries the date,
     # because social sites keep a copy of an image for as long as its address stays the same.
     img = "og/" + file.replace(".html", ".jpg")
-    extra = stats + ([(money(sum(e.get("usd", 0) for e in rows)), "taken")] if kind == "banks" else [])
+    extra = stats
     try:
         import preview
         if not whole:

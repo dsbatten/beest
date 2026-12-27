@@ -94,10 +94,10 @@
   "country": "France",
   "disclosed": "2026-11-04",
   "records": null,
-  "what": "Money taken",
+  "what": "Taken from the bank’s own accounts; prosecutor’s provisional estimate",
   "source": "https://www.insurancejournal.com/news/international/2026/12/21/896618.htm",
   "bank": true,
-  "usd": 106660000,
+  "usd": 234640000,
   "no_data": true
  },
  {
@@ -1392,7 +1392,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Bangladesh Development Bank",
@@ -1402,7 +1403,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Cajamar",
@@ -1421,7 +1423,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Dutch-Bangla Bank",
@@ -1431,7 +1434,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Fidelity International",
@@ -1462,7 +1466,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Janata Bank",
@@ -1472,7 +1477,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "KIR",
@@ -1514,7 +1520,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Neon",
@@ -1534,7 +1541,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Padma Bank",
@@ -1544,7 +1552,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Prime Bank",
@@ -1554,7 +1563,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Sendai Bank",
@@ -1575,7 +1585,8 @@
   "what": "Attacked, per the central bank; no loss figure yet",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Sparda-Bank Baden-Württemberg",
@@ -1678,7 +1689,8 @@
   "what": "Unauthorized transfers; amount not given",
   "source": "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "usd_unknown": true
  },
  {
   "name": "Taipei Star Bank",
