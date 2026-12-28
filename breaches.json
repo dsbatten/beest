@@ -69,6 +69,68 @@
   "via": "supplier"
  },
  {
+  "name": "Saraswat Co-operative Bank",
+  "country": "India",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Mobile and internet banking and website shut after an attack",
+  "source": "https://www.businesstoday.in/industry/banks/story/no-customer-account-is-impacted-mumbai-based-saraswat-bank-suspends-digital-services-after-cyber-incident-575804-2026-12-27",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "DNB Finans (DNB)",
+  "country": "Norway",
+  "disclosed": "2026-12-27",
+  "records": 10000,
+  "max": true,
+  "what": "Vehicle loan and leasing customers: names, ID numbers",
+  "source": "https://e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainnbrudd",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
+  "name": "J&T Banka",
+  "country": "Czechia",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Online banking shut; customers' personal data accessed",
+  "source": "https://www.penize.cz/podnikatelske-ucty/501964-utocnici-ziskali-pristup-k-osobnim-udajum-klientu-jt-banky",
+  "bank": true
+ },
+ {
+  "name": "West African Development Bank (BOAD)",
+  "country": "Togo",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Ransomware attack; data published outside the bank",
+  "source": "https://www.osiris.sn/communique-officiel-de-la-boad-relatif-a-un-incident-de-cybersecurite.html",
+  "bank": true
+ },
+ {
+  "name": "Europabank",
+  "country": "Belgium",
+  "disclosed": "2026-12-24",
+  "records": 20000,
+  "max": true,
+  "what": "Details of customers who had been sent invoices",
+  "source": "https://datalekken.be/datalek/basware-datalek/",
+  "bank": true,
+  "via": "Basware"
+ },
+ {
+  "name": "Lea Bank",
+  "country": "Norway",
+  "disclosed": "2026-12-23",
+  "records": 2100,
+  "what": "ID and account numbers; Norway only, more in Sweden",
+  "source": "https://e24.no/boers-og-finans/i/3BJwx9/datainnbrudd-i-bank-personopplysninger-paa-avveie",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank"
+ },
+ {
   "name": "Bank of the Ryukyus",
   "country": "Japan",
   "disclosed": "2026-11-02",
