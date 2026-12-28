@@ -2012,6 +2012,16 @@
   "usd": 174600
  },
  {
+  "name": "Bank of Cyprus",
+  "country": "Cyprus",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Web banking shut after a suspected attack",
+  "source": "https://en.politis.com.cy/news/1089660/bank-of-cyprus-suspends-web-banking-after-detecting-possible-cyberattack",
+  "bank": true,
+  "no_data": true
+ },
+ {
   "name": "Karur Vysya Bank",
   "country": "India",
   "disclosed": "2026-12-26",
