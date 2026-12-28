@@ -2122,5 +2122,24 @@
   "source": "https://eualive.net/revolut-data-breach-via-compromised-email-system-reopens-cybersecurity-questions-in-italy-and-europe/",
   "bank": true,
   "rechecked": "2026-12-28"
+ },
+ {
+  "name": "Deželna banka Slovenije",
+  "country": "Slovenia",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Online and mobile banking shut after a security incident",
+  "source": "https://www.rtvslo.si/gospodarstvo/hekerski-napad-na-spletno-in-mobilno-banko-dezelne-banke-slovenije-in-hranilnice-lon/804486",
+  "bank": true
+ },
+ {
+  "name": "Hranilnica LON",
+  "country": "Slovenia",
+  "disclosed": "2026-12-28",
+  "records": null,
+  "what": "Online and mobile banking shut after a security incident",
+  "source": "https://www.lon.si/dodatno-pojasnilo-glede-zacasne-nedostopnosti-spletne-mobilne-banke",
+  "bank": true,
+  "no_data": true
  }
 ]
