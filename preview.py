@@ -5,12 +5,12 @@ BG, INK, TITLE, MUTED, LINK = "#092142", "#EEEEEE", "#CCCCCC", "#B8C0CC", "#6CB2
 W, H = 1200, 630
 
 
-def draw(out, title, big, biglabel, stats):
+def draw(out, title, big, biglabel, stats, bg=BG):
     """title: the page heading. big: the headline figure. biglabel: words after it ("" for none).
-    stats: [(figure, label), ...] for the line under it."""
+    stats: [(figure, label), ...] for the line under it. bg: background colour."""
     from PIL import Image, ImageDraw, ImageFont
     f = lambda name, size: ImageFont.truetype(f"fonts/{name}.ttf", size)
-    im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
     width = lambda s, font: d.textlength(s, font=font)
     # heading: Open Sans Light, as wide as the margins allow, never above 64px
     size = 64

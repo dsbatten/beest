@@ -100,6 +100,7 @@ def missing(rows):
 
 
 SORTS = {"Disclosed": ' data-num="d"', "Records": ' data-num="n"', "Money taken": ' data-num="n"'}   # columns that sort as dates or figures
+PREVIEW_BG = {"banks": "#2A1E52", "kyc": "#0F3B2A"}   # preview-image backgrounds: violet for the banks table, green for the KYC table
 NEW_TODAY = set()   # (name, disclosed) of the KYC entries first seen today; rows_html marks them
 
 
@@ -290,10 +291,10 @@ def page(kind, entries, today, checked, whole=False):
     try:
         import preview
         if not whole:
-            preview.draw(img, h1, big, biglabel, extra)
+            preview.draw(img, h1, big, biglabel, extra, bg=PREVIEW_BG[kind])
     except ImportError:
         pass
-    image = f"https://beest.batcoinz.com/{img}?d={today.isoformat()}"
+    image = f"https://beest.batcoinz.com/{img}?d={today.isoformat()}-c"   # "-c": the colours changed on Dec 27, 2026, so sites fetch the new image
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     s = open("breaches-template.html", encoding="utf-8").read()
