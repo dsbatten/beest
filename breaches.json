@@ -98,7 +98,8 @@
   "source": "https://www.insurancejournal.com/news/international/2026/12/21/896618.htm",
   "bank": true,
   "usd": 234640000,
-  "no_data": true
+  "no_data": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Shikoku Bank",
@@ -451,7 +452,8 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank",
-  "kyc_what": "Names, tax ID numbers, some account numbers"
+  "kyc_what": "Names, tax ID numbers, some account numbers",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Herring Bank",
@@ -617,7 +619,8 @@
   "records": null,
   "what": "Personal identification data",
   "source": "https://bitlifemedia.com/2026/11/un-ciberataque-a-renta-4-banco-expone-datos-personales-de-sus-clientes/",
-  "bank": true
+  "bank": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Barclays US",
@@ -663,7 +666,8 @@
   "records": null,
   "what": "Account numbers and account passwords",
   "source": "https://news2day.co.kr/article/20261218500167",
-  "bank": true
+  "bank": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Azalea",
@@ -747,7 +751,8 @@
   "source": "https://www.selectronic.fr/web/socram-banque-fuite-donnees-credit/",
   "bank": true,
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Hokkoku Bank",
@@ -850,7 +855,8 @@
   "what": "National Insurance numbers and birth dates",
   "source": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649",
   "kyc": true,
-  "sector": "Investments"
+  "sector": "Investments",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "National Australia Bank",
@@ -900,7 +906,8 @@
   "records": null,
   "what": "Contact, account and transaction details may be affected",
   "source": "https://www.bankingday.com/regional-australia-bank-is-investigating-a-cyber-security-incident-and-potential-data-breach",
-  "bank": true
+  "bank": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Saxo Bank",
@@ -982,7 +989,8 @@
   "source": "https://straussborrelli.com/2026/12/16/buckeye-state-bank-data-breach-investigation/",
   "bank": true,
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "CaixaBank",
@@ -1115,10 +1123,11 @@
   "country": "Japan",
   "disclosed": "2026-12-17",
   "records": null,
-  "what": "Names and account numbers may be affected",
-  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "what": "Names, birth dates, account numbers may be affected",
+  "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
-  "via": "a supplier"
+  "via": "a supplier",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Miyazaki Bank",
@@ -1135,10 +1144,11 @@
   "country": "Japan",
   "disclosed": "2026-12-17",
   "records": null,
-  "what": "Names and account numbers may be affected",
-  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "what": "Names, birth dates, account numbers may be affected",
+  "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
-  "via": "a supplier"
+  "via": "a supplier",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "SC First Bank",
@@ -1172,10 +1182,11 @@
   "country": "Japan",
   "disclosed": "2026-12-17",
   "records": null,
-  "what": "Names and account numbers may be affected",
-  "source": "https://ascii.jp/elem/000/004/462/4462327/",
+  "what": "Names, birth dates, account numbers may be affected",
+  "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
-  "via": "a supplier"
+  "via": "a supplier",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "AMP Bank",
@@ -1237,7 +1248,8 @@
   "what": "Passport and driver's license details",
   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
   "kyc": true,
-  "sector": "Online lender"
+  "sector": "Online lender",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Towa Bank",
@@ -1370,7 +1382,8 @@
   "what": "Personal details in contact forms",
   "source": "https://roams.es/actualidad/finanzas/kutxabank-avisa-afectados-acceso-no-autorizado-formularios-datos-personales/",
   "bank": true,
-  "via": "a supplier"
+  "via": "a supplier",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Sumitomo Mitsui Trust Bank",
@@ -1393,7 +1406,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Bangladesh Development Bank",
@@ -1404,7 +1418,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Cajamar",
@@ -1413,7 +1428,8 @@
   "records": null,
   "what": "Some personal data may be affected",
   "source": "https://www.zonamovilidad.es/cajamar-kutxabank-sufren-ciberataques-comprometen-datos-personales-clientes",
-  "bank": true
+  "bank": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Citizens Bank",
@@ -1424,7 +1440,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Dutch-Bangla Bank",
@@ -1435,7 +1452,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd": 311147
+  "usd": 311147,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Fidelity International",
@@ -1445,7 +1463,8 @@
   "what": "Names, birth dates and postcodes",
   "source": "https://britbrief.co.uk/crime/cybercrime/fidelity-uk-confirms-data-breach-affecting-17m-customers.html",
   "kyc": true,
-  "sector": "Investments"
+  "sector": "Investments",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Fio banka",
@@ -1467,7 +1486,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd": 30473
+  "usd": 30473,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Janata Bank",
@@ -1478,7 +1498,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "KIR",
@@ -1488,7 +1509,8 @@
   "what": "National ID and ID document numbers",
   "source": "https://www.rp.pl/bezpieczenstwo/art45680851-cyberatak-na-krajowa-izbe-rozliczeniowa-zagrozone-dane-osobowe-klientow",
   "kyc": true,
-  "sector": "Clearing house"
+  "sector": "Clearing house",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Kirayaka Bank",
@@ -1510,18 +1532,20 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "usd": 2165196,
-  "no_data": true
+  "no_data": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "NRB Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; losses being verified",
-  "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+  "what": "Taken from customers' accounts; first estimate",
+  "source": "https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd": 1684043,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Neon",
@@ -1542,7 +1566,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Padma Bank",
@@ -1553,7 +1578,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Prime Bank",
@@ -1564,7 +1590,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Sendai Bank",
@@ -1586,7 +1613,8 @@
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_checking": true
+  "usd_checking": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Sparda-Bank Baden-Württemberg",
@@ -1659,7 +1687,8 @@
   "what": "Names, birth dates and bank account numbers",
   "source": "https://www.cyberattaque.org/bitstack-les-iban-et-soldes-de-comptes-de-ses-clients-menaces-apres-un-incident-chez-xpollens/",
   "kyc": true,
-  "sector": "Payments"
+  "sector": "Payments",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Interbank",
@@ -1690,7 +1719,8 @@
   "source": "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_unknown": true,
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Taipei Star Bank",
@@ -1775,7 +1805,8 @@
   "source": "https://news.bitcoin.com/security/coinone-data-breach-exposes-passwords-and-sensitive-customer-records/",
   "kyc": true,
   "sector": "Crypto exchange",
-  "via": "MetaM"
+  "via": "MetaM",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Rakuten Securities",
@@ -1791,11 +1822,12 @@
   "name": "Best Egg",
   "country": "US",
   "disclosed": "2026-11-24",
-  "records": null,
+  "records": 791852,
   "what": "Social Security and bank account numbers",
-  "source": "https://www.pkware.com/blog/2026-data-breaches",
+  "source": "https://breachrecord.com/breach/best-egg-2026-11/",
   "kyc": true,
-  "sector": "Online lender"
+  "sector": "Online lender",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Yamagata Bank",
@@ -1931,7 +1963,8 @@
   "what": "National ID and ID document numbers, birth dates",
   "source": "https://tvn24.pl/biznes/z-kraju/atak-na-ubezpieczyciela-vienna-life-wyciekly-numery-pesel-i-dowodow-osobistych-czesci-klientow-st9390013",
   "kyc": true,
-  "sector": "Life insurer"
+  "sector": "Life insurer",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Secta9ine",
@@ -1941,17 +1974,19 @@
   "what": "Resident registration and account numbers",
   "source": "https://www.segye.com/newsView/20261222518623",
   "kyc": true,
-  "sector": "Payments"
+  "sector": "Payments",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Onbe",
   "country": "US",
   "disclosed": "2026-12-02",
-  "records": null,
+  "records": 29049,
   "what": "Names and Social Security numbers",
-  "source": "https://www.claimdepot.com/data-breach/onbe-2026-12",
+  "source": "https://classactionu.org/current-data-breaches/onbe/",
   "kyc": true,
-  "sector": "Payments"
+  "sector": "Payments",
+  "rechecked": "2026-12-28"
  },
  {
   "name": "Coinbase",
@@ -1964,5 +1999,56 @@
   "sector": "Crypto exchange",
   "via": "AU10TIX",
   "group": "au10tix"
+ },
+ {
+  "name": "Maybank Singapore",
+  "country": "Singapore",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Taken from 138 customers' accounts",
+  "source": "https://scmp.com/news/asia/southeast-asia/article/3379480/maybank-singapore-breach-drains-us175000-138-accounts",
+  "bank": true,
+  "no_data": true,
+  "usd": 174600
+ },
+ {
+  "name": "Karur Vysya Bank",
+  "country": "India",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Banking app shut for some time after a suspected attack",
+  "source": "https://www.businesstoday.in/markets/stocks/story/axis-bank-bank-of-india-csb-bank-kvb-sbi-life-shares-stocks-in-focus-after-cybersecurity-incidents-575833-2026-12-28",
+  "bank": true,
+  "no_data": true
+ },
+ {
+  "name": "Kyobo Securities",
+  "country": "South Korea",
+  "disclosed": "2026-12-28",
+  "records": 857,
+  "what": "Phone numbers; some names and encrypted ID numbers",
+  "source": "https://www.nocutnews.co.kr/news/6628026",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Hanyang Securities",
+  "country": "South Korea",
+  "disclosed": "2026-11-03",
+  "records": 31,
+  "what": "Names, birth dates, some resident registration numbers",
+  "source": "https://www.ddaily.co.kr/page/view/2026110310002854810",
+  "kyc": true,
+  "sector": "Broker"
+ },
+ {
+  "name": "Revolut",
+  "country": "UK",
+  "disclosed": "2026-11-17",
+  "records": null,
+  "what": "Customer details sent to hackers posing as Italian police",
+  "source": "https://eualive.net/revolut-data-breach-via-compromised-email-system-reopens-cybersecurity-questions-in-italy-and-europe/",
+  "bank": true,
+  "rechecked": "2026-12-28"
  }
 ]
