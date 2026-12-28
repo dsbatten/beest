@@ -1389,22 +1389,22 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Bangladesh Development Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Cajamar",
@@ -1420,22 +1420,22 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Dutch-Bangla Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Money taken; central bank’s first estimate",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd": 311147
  },
  {
   "name": "Fidelity International",
@@ -1463,22 +1463,22 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Money taken; central bank’s first estimate",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd": 30473
  },
  {
   "name": "Janata Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "KIR",
@@ -1517,11 +1517,11 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Neon",
@@ -1538,33 +1538,33 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Padma Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Prime Bank",
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Sendai Bank",
@@ -1582,11 +1582,11 @@
   "country": "Bangladesh",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Attacked, per the central bank; no loss figure yet",
+  "what": "Attacked, per the central bank; losses being verified",
   "source": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
   "bank": true,
   "no_data": true,
-  "usd_unknown": true
+  "usd_checking": true
  },
  {
   "name": "Sparda-Bank Baden-Württemberg",

@@ -9,7 +9,9 @@ breaches.json, one entry per bank or company per incident:
   kyc_records: the figure for the KYC page when only some of the records held ID numbers, birth dates or ID documents
   no_data: true -> money or a service was hit and no records were involved
   via: supplier the breach came through       usd: money taken, US dollars       max: true -> figure is an upper limit
-  usd_unknown: true -> money was taken, or losses are being counted, and no amount has been disclosed yet
+  usd_unknown: true -> money was taken from this bank, and no amount has been disclosed yet
+  usd_checking: true -> the bank was attacked in an incident where money was taken from other banks, and it is not yet
+                        confirmed whether this bank lost money. Shown as "Being verified"; not counted as a bank that had money taken
   The name links to the source. Rows run newest first; within a day, entries with a figure come first.
   group: entries sharing one records figure; it is counted once
 kyc-evidence-checked.txt holds the date of the last monthly search for evidence that KYC prevents crime (log: kyc-evidence-log.md).
@@ -134,7 +136,7 @@ def rows_html(rows, kind):
         cells.append(f'<td class="d" data-s="{e["disclosed"]}"><time datetime="{e["disclosed"]}">{day(e["disclosed"])}</time></td>')
         cells.append(f'<td data-s="{-1 if e["records"] is None else e["records"]}">{rec}</td>')   # data-s is what the column sorts by
         if kind == "banks":
-            cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else none}</td>')
+            cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else "Being verified" if e.get("usd_checking") else none}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
         cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if kind == "kyc" and (e["name"], e["disclosed"]) in NEW_TODAY else []))
         out.append((f'<tr class="{cls}">' if cls else "<tr>") + "".join(cells) + "</tr>")
@@ -266,7 +268,7 @@ def page(kind, entries, today, checked, whole=False):
 <h3>What the figures mean</h3>
 {li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
      f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means customer records were exposed and no figure has been given ({blank} of the {len(rows)} entries). “None reported” means money was taken or a service was taken offline, and no exposed records were reported ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
-     f"<b>Money taken:</b> the latest amount given by the bank, a regulator, a court or a prosecutor for money stolen from the bank or its customers. Where the source calls the amount provisional, the entry says so. Amounts in other currencies are converted to US dollars at the exchange rate on that date. “Not disclosed” means money was taken, or losses are still being counted, and no amount has been given ({no_usd} entries). “None reported” means no theft of money was reported. {stolen} banks had money taken, and {told} of them have disclosed the amount. The total covers those {told} only, so the real total is higher.",
+     f"<b>Money taken:</b> the latest amount given by the bank, a regulator, a court or a prosecutor for money stolen from the bank or its customers. Where the source calls the amount provisional, the entry says so. Amounts in other currencies are converted to US dollars at the exchange rate on that date. “Not disclosed” means money was taken, or losses are still being counted, and no amount has been given ({no_usd} entries). “Being verified” means the bank was attacked in an incident where money was taken from other banks, and it has not been confirmed whether this bank lost money ({sum(1 for e in rows if e.get("usd_checking"))} entries). “None reported” means no theft of money was reported. {stolen} banks had money taken, and {told} of them have disclosed the amount. The total covers those {told} only, so the real total is higher.",
      "<b>Follow-up:</b> we check every “Not disclosed” entry again at least every three days, and add the figure as soon as it is disclosed.",
      "<b>Disclosed:</b> the date the incident was made public. When only the month is known, we show the month and count it from the 1st."])}
 </section>"""
