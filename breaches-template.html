@@ -42,7 +42,7 @@
   td { color: #D8DEE6; } td b { color: var(--ink); font-weight: 700; } td.d { white-space: nowrap; }
   @media (min-width: 1200px) { tbody th, td { white-space: nowrap; } }
   tfoot th, tfoot td { text-align: left; font-weight: 600; background: #0F2E57; padding: 10px 9px; border-bottom: 0; }
-  .cite { text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 16px 0 0; }
+  .cite { text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 16px 0 0; } .cite + .cite { margin-top: 6px; }
   .missed { text-align: center; font-size: 15px; line-height: 1.5; margin: -16px 0 26px; }
   .note { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin: 24px auto 0; max-width: 900px; }
   thead .top th { background: #0B2850; padding: 14px 10px; border-bottom: 1px solid var(--rule); white-space: normal; }
@@ -101,6 +101,7 @@
 </tbody>{{FOOT}}</table></div>
   {{SHOWALL}}
   <p class="cite">Using this table? Cite it as: Daniel Batten, “{{H1}}”, <a href="{{URL}}">{{CITEURL}}</a>. Questions: <a href="mailto:daniel@danielbatten.co">daniel@danielbatten.co</a></p>
+  <p class="cite"><a href="https://batcoinz.com/work-with-me/">Briefings on this data</a> for boards, regulators and policymakers</p>
   <script>
   // The table opens with its newest rows only; the button shows the rest. Without scripts, every row shows.
   (function () {
