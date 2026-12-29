@@ -282,7 +282,7 @@ def page(kind, entries, today, checked, whole=False):
 <h3 id="hacked">What “hacked” means</h3>
 <p>A bank is hacked when someone gets into its systems, or into a supplier’s systems, without permission. We count it when one of three things is true: customers’ records were exposed, money was taken, or the bank, its supplier or a regulator has said that someone gained unauthorized access.</p>
 <p>Four things aren’t counted:</p>
-{li(["<b>DDoS attacks</b> (floods of traffic that block a website or an app). Nobody gets into the bank’s systems in a DDoS attack.",
+{li([f"<b>DDoS attacks</b> (floods of traffic that block a website or an app). Nobody gets into the bank’s systems in a DDoS attack. Two examples that we left out: National Australia Bank, which said its outage was <a href=\"https://www.indailysa.com.au/news/just-in/2026/12/10/cyberattack-nab\" target=\"_blank\" rel=\"noopener\">a DDoS attack</a>, and Indian Bank, which shut its internet banking after <a href=\"https://menafn.com/1112158047/Indian-Bank-Restores-Internet-Banking-Services-After-Bot-Based-Cyberattacks\" target=\"_blank\" rel=\"noopener\">a flood of bot traffic</a>.",
      "<b>Attacks that the bank stopped.</b> If the bank says it blocked the attempt before anyone got in, we don’t count it, even when the bank shut a service as a precaution.",
      "<b>Outages</b> whose cause hasn’t been disclosed.",
      "<b>Leaks by a bank’s own staff.</b>"])}
