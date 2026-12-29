@@ -85,5 +85,29 @@
   "no_data": true,
   "excluded": "Flood of bot traffic, per the bank",
   "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Degroof Petercam",
+  "country": "Belgium",
+  "disclosed": "2026-12-28",
+  "records": null,
+  "what": "Website and app taken offline as a precaution",
+  "source": "https://www.bnr.nl/nieuws/tech-innovatie/10617847/ook-belgische-vermogensbanken-leggen-digitale-dienstverlening-stil-wegens-wereldwijde-cyberdreiging",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Precaution against global cyber threats; no attack on the bank reported",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Nagelmackers",
+  "country": "Belgium",
+  "disclosed": "2026-12-28",
+  "records": null,
+  "what": "Website and app taken offline as a precaution",
+  "source": "https://www.bnr.nl/nieuws/tech-innovatie/10617847/ook-belgische-vermogensbanken-leggen-digitale-dienstverlening-stil-wegens-wereldwijde-cyberdreiging",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Precaution against global cyber threats; no attack on the bank reported",
+  "excluded_on": "2026-12-29"
  }
 ]
