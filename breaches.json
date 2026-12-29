@@ -77,7 +77,8 @@
   "source": "https://www.businesstoday.in/industry/banks/story/no-customer-account-is-impacted-mumbai-based-saraswat-bank-suspends-digital-services-after-cyber-incident-575804-2026-12-27",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "DNB Finans (DNB)",
@@ -475,7 +476,8 @@
   "what": "Links to partner companies' services shut twice",
   "source": "https://gmo-aozora.com/news/2026/20261110-01.html",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "review": true
  },
  {
   "name": "Seven Bank",
@@ -634,16 +636,6 @@
   "what": "Some customer data; attempted transfers failed",
   "source": "https://www.cyberattaque.org/banque-delubac-des-pirates-echouent-a-voler-de-largent-mais-derobent-des-donnees-clients/",
   "bank": true
- },
- {
-  "name": "Banco do Nordeste",
-  "country": "Brazil",
-  "disclosed": "2026-11-24",
-  "records": null,
-  "what": "Some digital services shut after an attack",
-  "source": "https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-adota-medidas-de-seguran%C3%A7a-para-os-seus-canais-digitais/44540",
-  "bank": true,
-  "no_data": true
  },
  {
   "name": "Banpara (Banco do Estado do Para)",
@@ -925,16 +917,6 @@
   "rechecked": "2026-12-28"
  },
  {
-  "name": "National Australia Bank",
-  "country": "Australia",
-  "disclosed": "2026-12-09",
-  "records": null,
-  "what": "Online and mobile banking down for ~5 hours",
-  "source": "https://www.indailysa.com.au/news/just-in/2026/12/10/cyberattack-nab",
-  "bank": true,
-  "no_data": true
- },
- {
   "name": "LCNB National Bank",
   "country": "US",
   "disclosed": "2026-12-10",
@@ -1112,7 +1094,8 @@
   "source": "https://eco.sapo.pt/2026/12/16/banco-bai-europa-suspende-canais-digitais-apos-ataque-informatico/",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Banco de la Nación",
@@ -1123,7 +1106,8 @@
   "source": "https://caretas.pe/sociedad/banco-de-la-nacion-confirma-incidente-de-ciberseguridad-en-pagalo-pe-y-descarta-que-fondos-de-clientes-hayan-sido-afectados/",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Burgan Bank",
@@ -1334,16 +1318,6 @@
   "rechecked": "2026-12-29"
  },
  {
-  "name": "Bank of India",
-  "country": "India",
-  "disclosed": "2026-12-19",
-  "records": null,
-  "what": "Kenya services shut after an attack",
-  "source": "https://bfsi.eletsonline.com/bank-of-maharashtra-boi-cyber-incidents/",
-  "bank": true,
-  "no_data": true
- },
- {
   "name": "Bank of Maharashtra",
   "country": "India",
   "disclosed": "2026-12-19",
@@ -1371,7 +1345,8 @@
   "what": "Services shut after an attack",
   "source": "https://www.cna.com.tw/news/afe/202612210200.aspx",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "review": true
  },
  {
   "name": "700Credit",
@@ -1402,7 +1377,8 @@
   "source": "https://canoticias.pt/bancos-portugueses-sofreram-20-incidentes-dezembro/",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Caixa Geral de Depósitos",
@@ -1413,7 +1389,8 @@
   "source": "https://eco.sapo.pt/2026/12/22/ciberataque-a-caixa-geral-de-depositos-o-que-ja-se-sabe-e-o-que-ainda-falta-saber/",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Cidel Bank & Trust",
@@ -1770,17 +1747,6 @@
   "rechecked": "2026-12-28"
  },
  {
-  "name": "Interbank",
-  "country": "Peru",
-  "disclosed": "2026-12-23",
-  "records": null,
-  "what": "App, cards and cash machines shut after an attack",
-  "source": "https://forbes.pe/negocios/2026-12-23/interbank-admite-que-recibio-un-intento-de-ciberataque-decidio-apagar-sus-canales-para-reforzar-sus-sistemas/",
-  "bank": true,
-  "no_data": true,
-  "rechecked": "2026-12-29"
- },
- {
   "name": "Bank of India",
   "country": "India",
   "disclosed": "2026-12-24",
@@ -1995,7 +1961,8 @@
   "source": "https://www.breakingbelizenews.com/2026/12/23/belize-bank-confirms-cyberattack-as-online-and-mobile-banking-remain-offline-days-before-christmas/",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Jio Payments Bank",
@@ -2104,18 +2071,8 @@
   "source": "https://en.politis.com.cy/news/1089660/bank-of-cyprus-suspends-web-banking-after-detecting-possible-cyberattack",
   "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
- },
- {
-  "name": "Karur Vysya Bank",
-  "country": "India",
-  "disclosed": "2026-12-26",
-  "records": null,
-  "what": "Banking app shut for some time after a suspected attack",
-  "source": "https://www.businesstoday.in/markets/stocks/story/axis-bank-bank-of-india-csb-bank-kvb-sbi-life-shares-stocks-in-focus-after-cybersecurity-incidents-575833-2026-12-28",
-  "bank": true,
-  "no_data": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-29",
+  "review": true
  },
  {
   "name": "Kyobo Securities",
@@ -2156,18 +2113,8 @@
   "source": "https://www.rtvslo.si/gospodarstvo/hekerski-napad-na-spletno-in-mobilno-banko-dezelne-banke-slovenije-in-hranilnice-lon/804486",
   "bank": true,
   "rechecked": "2026-12-29",
-  "no_data": true
- },
- {
-  "name": "Hranilnica LON",
-  "country": "Slovenia",
-  "disclosed": "2026-12-28",
-  "records": null,
-  "what": "Online and mobile banking shut after a security incident",
-  "source": "https://www.lon.si/dodatno-pojasnilo-glede-zacasne-nedostopnosti-spletne-mobilne-banke",
-  "bank": true,
   "no_data": true,
-  "rechecked": "2026-12-29"
+  "review": true
  },
  {
   "name": "Bank of Valletta",
@@ -2208,7 +2155,8 @@
   "what": "App, transfers and website restricted after an attack",
   "source": "https://report.az/en/other-countries/international-bank-of-tajikistan-restricts-services-after-cyberattack",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "review": true
  },
  {
   "name": "NBS Bank",
@@ -2217,16 +2165,6 @@
   "records": null,
   "what": "Some services shut after a breach of one company account",
   "source": "https://www.nyasatimes.com/nbs-bank-restores-digital-services-after-corporate-account-breach/",
-  "bank": true,
-  "no_data": true
- },
- {
-  "name": "Indian Bank",
-  "country": "India",
-  "disclosed": "2026-12-23",
-  "records": null,
-  "what": "Internet banking shut after an attack by bots",
-  "source": "https://menafn.com/1112158047/Indian-Bank-Restores-Internet-Banking-Services-After-Bot-Based-Cyberattacks",
   "bank": true,
   "no_data": true
  },
@@ -2268,7 +2206,8 @@
   "what": "Online banking and app shut after a suspected attack",
   "source": "https://www.newsdrum.in/business/axis-bank-cyber-attack-list-13-banks-saraswat-bank-of-india-money-safe-12955824",
   "bank": true,
-  "no_data": true
+  "no_data": true,
+  "review": true
  },
  {
   "name": "Sallie Mae Bank",

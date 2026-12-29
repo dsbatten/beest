@@ -8,3 +8,11 @@ Bitcoin network emissions tracker by Daniel Batten: gross and net emissions, fla
 - `series.json`, `history.json`: the data the charts draw, rebuilt every Saturday by the workflow in `.github/workflows/refresh.yml`
 - `build_series.py`, `build_history.py`, `hashrate_feed.py`: the builders; `sources/`: the BEEST 1 and CBECI tables they read
 - `banks-hacked.html`, `kyc-breaches.html`: rolling 60-day tables, rebuilt every day by `build_breaches.py` from `breaches.json` and `breaches-template.html`. The two crime lines and the methodology on the KYC page come from `kyc_method.py`. New incidents are added to `breaches.json` only; the date of the last search goes in `breaches-checked.txt`
+
+## Banks table: what counts as hacked (rule set December 29, 2026)
+
+- A bank is counted when someone got into its systems, or a supplier's, without permission: records exposed, money taken, or access stated by the bank, its supplier or a regulator.
+- Not counted and not listed: DDoS attacks (traffic floods), attacks the bank says it stopped before anyone got in (even if it shut a service as a precaution), outages with no disclosed cause, leaks by the bank's own staff. Entries removed under this rule are kept in `breaches-excluded.json` with the reason, so they are not added again.
+- Attack confirmed and a service shut, but access not stated either way: add the entry with `"review": true`. It shows in the table as "Under review" and is left out of every count. Recheck at least every three days; remove the flag when access is reported, or move the entry to `breaches-excluded.json` when the bank reports a DDoS attack or a blocked attempt.
+- `banks-history.json` keeps the day each bank entry was first seen; today's additions show in green, as on the KYC table.
+- Both tables open on their newest 20 rows at every screen size. A link above each table opens the Jotform form for reporting a missed hack or breach.

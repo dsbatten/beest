@@ -150,7 +150,7 @@ def rows_html(rows, kind):
         cells.append(f'<td data-s="{-1 if e["records"] is None else e["records"]}">{rec}</td>')   # data-s is what the column sorts by
         if kind == "banks":
             cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else "Being verified" if e.get("usd_checking") else none}</td>')
-        cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
+        cells.append(f'<td>{"<i>Under review:</i> " if kind == "banks" and e.get("review") else ""}{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
         cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if (e["name"], e["disclosed"]) in (NEW_TODAY if kind == "kyc" else NEW_BANKS) else []))
         out.append((f'<tr class="{cls}">' if cls else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
@@ -201,8 +201,9 @@ def page(kind, entries, today, checked, whole=False):
         return
     rows = order(allrows) if whole else window
     year = (today - dt.timedelta(days=DAYS // 2)).year   # the year most of the 60 days fall in
-    names = lambda r: len({e["name"] for e in r})
-    places = lambda r: len({e["country"] for e in r})
+    # Entries under review (attack confirmed, access not yet disclosed) are listed and left out of every count.
+    names = lambda r: len({e["name"] for e in r if not e.get("review")})
+    places = lambda r: len({e["country"] for e in r if not e.get("review")})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
@@ -214,13 +215,13 @@ def page(kind, entries, today, checked, whole=False):
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})  # banks that had money taken
         # The count of banks is in the heading. The money figure covers only the banks that disclosed an amount, and says so.
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed"), (stolen, "banks had money taken"),
-                 (money(taken), "money taken (disclosed)")]
+                 (money(taken), "money taken (disclosed)")] + ([(sum(1 for e in rows if e.get("review")), "under review")] if any(e.get("review") for e in rows) else [])
         foot = (f'<tfoot><tr><th scope="row">Total disclosed</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(taken)}</b></td>'
                 f'<td>{told} of the {stolen} banks that had money taken have disclosed the amount</td></tr></tfoot>')
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
-        note = ("These are the incidents we’ve found, so the real totals are higher. A bank is listed when an attack exposed its customers’ records, took money or shut a service, "
-                "including through a supplier. Leaks by a bank’s own staff aren’t listed here.")
+        note = ("These are the incidents we’ve found, so the real totals are higher. A bank is counted when someone got into its systems, or a supplier’s, without permission. "
+                "DDoS attacks and attacks that the bank stopped aren’t counted.")
         desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the {DAYS} days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
     else:
         foot = ""
@@ -272,18 +273,31 @@ def page(kind, entries, today, checked, whole=False):
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})
         suppliers = sum(1 for e in rows if e.get("via"))
         no_records = sum(1 for e in rows if e.get("no_data"))
+        under_review = sum(1 for e in rows if e.get("review"))
         method = f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from banks and regulators, stock exchange filings, and the breach lists that US states publish. We add a bank when both of these are true:</p>
-{li(["A cyberattack or data leak exposed its customers’ records, took money, or took one of its services offline, such as online banking or cash machines. This includes an attack on a supplier that held the bank’s data.",
+{li(["It was hacked, as defined below. This includes a hack of a supplier that held the bank’s data or ran one of its services.",
      "The bank, a regulator, a court, a government body or a stock exchange filing has disclosed it. A claim made only by the hackers isn’t enough."])}
-<p>Three things aren’t listed: leaks by a bank’s own staff, outages whose cause hasn’t been disclosed, and attacks that failed, where no records were exposed, no money was taken and no service went offline.</p>
+<h3 id="hacked">What “hacked” means</h3>
+<p>A bank is hacked when someone gets into its systems, or into a supplier’s systems, without permission. We count it when one of three things is true: customers’ records were exposed, money was taken, or the bank, its supplier or a regulator has said that someone gained unauthorized access.</p>
+<p>Four things aren’t counted:</p>
+{li(["<b>DDoS attacks</b> (floods of traffic that block a website or an app). Nobody gets into the bank’s systems in a DDoS attack.",
+     "<b>Attacks that the bank stopped.</b> If the bank says it blocked the attempt before anyone got in, we don’t count it, even when the bank shut a service as a precaution.",
+     "<b>Outages</b> whose cause hasn’t been disclosed.",
+     "<b>Leaks by a bank’s own staff.</b>"])}
+<h3 id="under-review">When a bank doesn’t say whether anyone got in</h3>
+<p>Some banks confirm an attack and shut a service, and don’t say whether the attackers gained access. We take three steps with each of those:</p>
+<ol><li>We read the bank’s own statement, and any notice from its regulator, its supplier or a stock exchange.</li>
+<li>If those say that someone gained access, we count the bank. If they say it was a DDoS attack, or that the bank blocked the attempt, we remove the bank.</li>
+<li>If they don’t say, we list the bank as “Under review” and leave it out of every total. We check it again at least every three days, and count it or remove it once the bank, a regulator or an investigator reports what happened.</li></ol>
+<p>{under_review} of the {len(rows)} entries are under review.</p>
 <p>We may have missed some incidents, because some are reported only in local news or official filings that our daily searches don’t reach. So the real totals are likely higher. Each incident leaves the table after {DAYS} days.</p>
 {sources}
 <h3>What the figures mean</h3>
 {li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
-     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means customer records were exposed and no figure has been given ({blank} of the {len(rows)} entries). “None reported” means money was taken or a service was taken offline, and no exposed records were reported ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
+     f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means customer records were exposed and no figure has been given ({blank} of the {len(rows)} entries). “None reported” means no exposed records were reported ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
      f"<b>Money taken:</b> the latest amount given by the bank, a regulator, a court or a prosecutor for money stolen from the bank or its customers. Where the source calls the amount provisional, the entry says so. Amounts in other currencies are converted to US dollars at the exchange rate on that date. “Not disclosed” means money was taken, or losses are still being counted, and no amount has been given ({no_usd} entries). “Being verified” means the bank was attacked in an incident where money was taken from other banks, and it has not been confirmed whether this bank lost money ({sum(1 for e in rows if e.get("usd_checking"))} entries). “None reported” means no theft of money was reported. {stolen} banks had money taken, and {told} of them have disclosed the amount. The total covers those {told} only, so the real total is higher.",
      "<b>Follow-up:</b> we check every “Not disclosed” entry again at least every three days, and add the figure as soon as it is disclosed.",
      "<b>Disclosed:</b> the date the incident was made public. When only the month is known, we show the month and count it from the 1st."])}

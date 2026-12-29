@@ -1,0 +1,89 @@
+[
+ {
+  "name": "Banco do Nordeste",
+  "country": "Brazil",
+  "disclosed": "2026-11-24",
+  "records": null,
+  "what": "Some digital services shut after an attack",
+  "source": "https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-adota-medidas-de-seguran%C3%A7a-para-os-seus-canais-digitais/44540",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Attempt, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "National Australia Bank",
+  "country": "Australia",
+  "disclosed": "2026-12-09",
+  "records": null,
+  "what": "Online and mobile banking down for ~5 hours",
+  "source": "https://www.indailysa.com.au/news/just-in/2026/12/10/cyberattack-nab",
+  "bank": true,
+  "no_data": true,
+  "excluded": "DDoS attack, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Bank of India",
+  "country": "India",
+  "disclosed": "2026-12-19",
+  "records": null,
+  "what": "Kenya services shut after an attack",
+  "source": "https://bfsi.eletsonline.com/bank-of-maharashtra-boi-cyber-incidents/",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Unauthorized access attempt, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Interbank",
+  "country": "Peru",
+  "disclosed": "2026-12-23",
+  "records": null,
+  "what": "App, cards and cash machines shut after an attack",
+  "source": "https://forbes.pe/negocios/2026-12-23/interbank-admite-que-recibio-un-intento-de-ciberataque-decidio-apagar-sus-canales-para-reforzar-sus-sistemas/",
+  "bank": true,
+  "no_data": true,
+  "rechecked": "2026-12-29",
+  "excluded": "Threat neutralized before any impact, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Karur Vysya Bank",
+  "country": "India",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Banking app shut for some time after a suspected attack",
+  "source": "https://www.businesstoday.in/markets/stocks/story/axis-bank-bank-of-india-csb-bank-kvb-sbi-life-shares-stocks-in-focus-after-cybersecurity-incidents-575833-2026-12-28",
+  "bank": true,
+  "no_data": true,
+  "rechecked": "2026-12-29",
+  "excluded": "Suspected event; suspicious IP addresses blocked, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Hranilnica LON",
+  "country": "Slovenia",
+  "disclosed": "2026-12-28",
+  "records": null,
+  "what": "Online and mobile banking shut after a security incident",
+  "source": "https://www.lon.si/dodatno-pojasnilo-glede-zacasne-nedostopnosti-spletne-mobilne-banke",
+  "bank": true,
+  "no_data": true,
+  "rechecked": "2026-12-29",
+  "excluded": "Unauthorized access prevented, per the bank",
+  "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "Indian Bank",
+  "country": "India",
+  "disclosed": "2026-12-23",
+  "records": null,
+  "what": "Internet banking shut after an attack by bots",
+  "source": "https://menafn.com/1112158047/Indian-Bank-Restores-Internet-Banking-Services-After-Bot-Based-Cyberattacks",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Flood of bot traffic, per the bank",
+  "excluded_on": "2026-12-29"
+ }
+]
