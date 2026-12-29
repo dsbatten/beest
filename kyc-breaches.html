@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KYC data breaches in 2026: 44.5M records exposed in the last 60 days</title>
 <meta name="description" content="69 companies that check customers&#x27; IDs disclosed a data breach in the 60 days to Dec 29, 2026, exposing 44.5M records. Each one with its source.">
-<meta name="beest-build" content="149740ba21">
+<meta name="beest-build" content="6c7f6598ac">
 <link rel="canonical" href="https://batcoinz.com/kyc-data-breaches">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/kyc-data-breaches"><meta property="og:title" content="KYC data breaches in 2026: 44.5M records exposed in the last 60 days"><meta property="og:description" content="69 companies that check customers&#x27; IDs disclosed a data breach in the 60 days to Dec 29, 2026, exposing 44.5M records. Each one with its source.">
@@ -68,7 +68,7 @@
   .next .sub span { color: var(--ink-muted); font-size: 15px; }
   .showall { display: none; text-align: center; margin: 16px 0 0; }
   .showall button { font: inherit; font-size: 16px; font-weight: 600; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 999px; padding: 10px 22px; cursor: pointer; }
-  @media (max-width: 640px) { table.short tr.more { display: none; } .showall.on { display: block; } }
+  table.short tr.more { display: none; } .showall.on { display: block; }
   .related { text-align: center; font-size: 16px; line-height: 1.5; margin: 0 auto 16px; max-width: 820px; color: var(--ink-muted); text-wrap: balance; }
   .related a { font-weight: 600; }
   .method p { margin: 0 0 14px; } .method ul { margin: 0 0 14px; padding-left: 22px; } .method li { margin-bottom: 8px; } .method b { color: var(--ink); font-weight: 600; }
@@ -172,7 +172,7 @@
 </tbody></table></div>
   <p class="showall"><button type="button">Show all 69 breaches</button></p>
   <script>
-  // On a phone the table opens with its newest rows only; the button shows the rest. Without scripts, every row shows.
+  // The table opens with its newest rows only; the button shows the rest. Without scripts, every row shows.
   (function () {
     var t = document.getElementById("kyc"), p = document.querySelector(".showall");
     if (!t || !p) return;
@@ -195,7 +195,7 @@
         heads.forEach(function (x) { x.removeAttribute("aria-sort"); }); h.setAttribute("aria-sort", dir);
         var rows = [].slice.call(body.rows);
         rows.sort(function (a, b) { var x = val(a, i), y = val(b, i), r = kind === "n" ? x - y : (x < y ? -1 : x > y ? 1 : 0); return dir === "ascending" ? r : -r; });
-        rows.forEach(function (r, n) { r.classList.toggle("more", n >= 20); body.appendChild(r); });   // a phone still opens on the first rows
+        rows.forEach(function (r, n) { r.classList.toggle("more", n >= 20); body.appendChild(r); });   // the short view still shows the first rows
       }
       h.addEventListener("click", go);
       h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });

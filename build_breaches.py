@@ -83,7 +83,7 @@ def check(entries):
         seen.add(key)
 
 
-SHORT = 20  # rows a phone shows before the "Show all" button
+SHORT = 20  # rows shown before the "Show all" button
 
 
 def medians(rows):
@@ -102,6 +102,18 @@ def missing(rows):
 SORTS = {"Disclosed": ' data-num="d"', "Records": ' data-num="n"', "Money taken": ' data-num="n"'}   # columns that sort as dates or figures
 PREVIEW_BG = {"banks": "#2A1E52", "kyc": "#0F3B2A"}   # preview-image backgrounds: violet for the banks table, green for the KYC table
 NEW_TODAY = set()   # (name, disclosed) of the KYC entries first seen today; rows_html marks them
+NEW_BANKS = set()   # the same for the banks table
+
+
+def banks_first_seen(allrows, today, path="banks-history.json"):
+    """Keeps the day each bank incident was first seen, so today's additions can be marked in the table."""
+    hist = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    seen, day_ = hist.setdefault("first_seen", {}), today.isoformat()
+    for e in allrows:
+        seen.setdefault(f'{e["name"]}|{e["disclosed"]}', day_)
+    json.dump(hist, open(path, "w", encoding="utf-8"), indent=1, sort_keys=True, ensure_ascii=False)
+    NEW_BANKS.clear()
+    NEW_BANKS.update(tuple(k.rsplit("|", 1)) for k, d in seen.items() if d == day_)
 
 
 def added_today(allrows, today, path="kyc-history.json"):
@@ -139,7 +151,7 @@ def rows_html(rows, kind):
         if kind == "banks":
             cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else "Being verified" if e.get("usd_checking") else none}</td>')
         cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
-        cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if kind == "kyc" and (e["name"], e["disclosed"]) in NEW_TODAY else []))
+        cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if (e["name"], e["disclosed"]) in (NEW_TODAY if kind == "kyc" else NEW_BANKS) else []))
         out.append((f'<tr class="{cls}">' if cls else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
 
@@ -194,6 +206,7 @@ def page(kind, entries, today, checked, whole=False):
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
+        banks_first_seen(allrows, today)
         big, biglabel = names(rows), ""  # shown on a line of its own under the heading
         title = f"Banks hacked in {year}: {names(rows)} banks in {places(rows)} countries in the last {DAYS} days"
         taken = sum(e.get("usd", 0) for e in rows)
@@ -237,6 +250,8 @@ def page(kind, entries, today, checked, whole=False):
         longer = f"The last {DAYS} days, with the method: {back}."
     note += f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries). Amounts taken in other currencies are converted to US dollars." if kind == "banks" else f" “Not disclosed” means no figure has been given ({blank} of the {len(rows)} entries)."
     top = method = ""
+    if kind == "banks" and any((e["name"], e["disclosed"]) in NEW_BANKS for e in rows):   # the same key as the KYC table
+        top = '<tr class="key"><td colspan="6"><span class="sw"></span><b>New incidents added today.</b> Some were disclosed earlier and found today.</td></tr>'
     # Where the data comes from: the same block on both pages, with the count of sites worked out from the rows shown.
     sites = len({urlparse(e["source"]).netloc.replace("www.", "") for e in rows})
     lists = [("matt.security", "https://matt.security/bank-hacks"), ("nigelwalsh.com", "https://nigelwalsh.com/cyber"), ("hacked.com", "https://hacked.com/"),
