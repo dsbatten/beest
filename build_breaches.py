@@ -335,7 +335,7 @@ def page(kind, entries, today, checked, whole=False):
     related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
+                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
            "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{SORTS.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():
