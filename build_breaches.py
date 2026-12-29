@@ -221,7 +221,7 @@ def page(kind, entries, today, checked, whole=False):
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is counted when someone got into its systems, or a supplier’s, without permission. "
                 "DDoS attacks and attacks that the bank stopped aren’t counted.")
-        desc = f"{names(rows)} banks in {places(rows)} countries disclosed a cyberattack or data breach in the {DAYS} days to {day(today.isoformat(), True)}. Each one with its date, scale and source."
+        desc = f"{names(rows)} banks in {places(rows)} countries were hacked in the {DAYS} days to {day(today.isoformat(), True)}. Every entry is confirmed by the bank, a regulator, a court or a stock exchange filing, and links to its source."
     else:
         foot = ""
         file, h1 = "kyc-breaches.html", f"KYC data breaches in the last {DAYS} days"
@@ -233,7 +233,7 @@ def page(kind, entries, today, checked, whole=False):
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
                 "or handles those checks for others, and customers’ identity details were exposed.")
-        desc = f"{names(rows)} companies that check customers' IDs disclosed a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Each one with its source."
+        desc = f"{names(rows)} companies that check customers' IDs had a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Every entry is confirmed by the company, a regulator, a court or a stock exchange filing, and links to its source."
     # The line under the figures is only a link to the all-incidents page, once that page exists.
     # (The totals since the first day repeat the figures above, so they are not shown.)
     longer = ""
@@ -324,6 +324,10 @@ def page(kind, entries, today, checked, whole=False):
         pass
     image = f"https://beest.batcoinz.com/{img}?d={today.isoformat()}-c"   # "-c": the colours changed on Dec 27, 2026, so sites fetch the new image
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"},
+          "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://batcoinz.com/"},
+          "measurementTechnique": ("A bank is listed only when the bank itself, a regulator, a court, a government body or a stock exchange filing has confirmed that someone got into its systems or a supplier's without permission. DDoS attacks, blocked attempts and unconfirmed cases are left out. Each entry links to its source."
+                                   if kind == "banks" else
+                                   "A company is listed only when the company itself, a regulator, a court, a government body or a stock exchange filing has disclosed a breach that exposed customers' identity records. Each entry links to its source."),
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     s = open("breaches-template.html", encoding="utf-8").read()
     source = ('  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
