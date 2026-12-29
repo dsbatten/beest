@@ -150,7 +150,7 @@ def rows_html(rows, kind):
         cells.append(f'<td data-s="{-1 if e["records"] is None else e["records"]}">{rec}</td>')   # data-s is what the column sorts by
         if kind == "banks":
             cells.append(f'<td data-s="{e.get("usd") or (-1 if e.get("usd_unknown") else -2)}">{"<b>" + money(e["usd"]) + "</b>" if e.get("usd") else "Not disclosed" if e.get("usd_unknown") else "Being verified" if e.get("usd_checking") else none}</td>')
-        cells.append(f'<td>{"<i>Under review:</i> " if kind == "banks" and e.get("review") else ""}{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
+        cells.append(f'<td>{esc(e.get("kyc_what", e["what"]) if kind == "kyc" else e["what"])}</td>')
         cls = " ".join((["more"] if n >= SHORT else []) + (["new"] if (e["name"], e["disclosed"]) in (NEW_TODAY if kind == "kyc" else NEW_BANKS) else []))
         out.append((f'<tr class="{cls}">' if cls else "<tr>") + "".join(cells) + "</tr>")
     return "\n".join(out)
@@ -201,9 +201,8 @@ def page(kind, entries, today, checked, whole=False):
         return
     rows = order(allrows) if whole else window
     year = (today - dt.timedelta(days=DAYS // 2)).year   # the year most of the 60 days fall in
-    # Entries under review (attack confirmed, access not yet disclosed) are listed and left out of every count.
-    names = lambda r: len({e["name"] for e in r if not e.get("review")})
-    places = lambda r: len({e["country"] for e in r if not e.get("review")})
+    names = lambda r: len({e["name"] for e in r})
+    places = lambda r: len({e["country"] for e in r})
     blank = sum(1 for e in rows if e["records"] is None and not e.get("no_data"))
     if kind == "banks":
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
@@ -215,7 +214,7 @@ def page(kind, entries, today, checked, whole=False):
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})  # banks that had money taken
         # The count of banks is in the heading. The money figure covers only the banks that disclosed an amount, and says so.
         stats = [(places(rows), "countries"), (short(records(rows)), "records exposed"), (stolen, "banks had money taken"),
-                 (money(taken), "money taken (disclosed)")] + ([(sum(1 for e in rows if e.get("review")), "under review")] if any(e.get("review") for e in rows) else [])
+                 (money(taken), "money taken (disclosed)")]
         foot = (f'<tfoot><tr><th scope="row">Total disclosed</th><td></td><td></td><td><b>{short(records(rows))}</b></td><td><b>{money(taken)}</b></td>'
                 f'<td>{told} of the {stolen} banks that had money taken have disclosed the amount</td></tr></tfoot>')
         longer = f"Since {day(SINCE, True)}: {names(allrows)} banks in {places(allrows)} countries, {short(records(allrows))} records exposed and ${sum(e.get('usd', 0) for e in allrows) / 1e6:.0f}M taken."
@@ -273,7 +272,7 @@ def page(kind, entries, today, checked, whole=False):
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})
         suppliers = sum(1 for e in rows if e.get("via"))
         no_records = sum(1 for e in rows if e.get("no_data"))
-        under_review = sum(1 for e in rows if e.get("review"))
+        unsettled = len(json.load(open("breaches-unsettled.json", encoding="utf-8"))) if os.path.exists("breaches-unsettled.json") else 0
         method = f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
 <h3>How the table is built</h3>
@@ -287,12 +286,12 @@ def page(kind, entries, today, checked, whole=False):
      "<b>Attacks that the bank stopped.</b> If the bank says it blocked the attempt before anyone got in, we don’t count it, even when the bank shut a service as a precaution.",
      "<b>Outages</b> whose cause hasn’t been disclosed.",
      "<b>Leaks by a bank’s own staff.</b>"])}
-<h3 id="under-review">When a bank doesn’t say whether anyone got in</h3>
-<p>Some banks confirm an attack and shut a service, and don’t say whether the attackers gained access. We take three steps with each of those:</p>
+<h3 id="unsettled">When a bank doesn’t say whether anyone got in</h3>
+<p>Some banks confirm an attack and shut a service, and don’t say whether the attackers gained access. Those banks aren’t in the table. We add a bank only once a hack is confirmed. We take three steps with each unsettled case:</p>
 <ol><li>We read the bank’s own statement, and any notice from its regulator, its supplier or a stock exchange.</li>
-<li>If those say that someone gained access, we count the bank. If they say it was a DDoS attack, or that the bank blocked the attempt, we remove the bank.</li>
-<li>If they don’t say, we list the bank as “Under review” and leave it out of every total. We check it again at least every three days, and count it or remove it once the bank, a regulator or an investigator reports what happened.</li></ol>
-<p>{under_review} of the {len(rows)} entries are under review.</p>
+<li>If those say that someone gained access, we add the bank. If they say it was a DDoS attack, or that the bank blocked the attempt, we drop the case.</li>
+<li>If they don’t say, we keep the bank off the table and check the case again at least every three days. We add the bank if the bank, a regulator or an investigator later reports that someone gained access.</li></ol>
+<p>We are checking {unsettled} unsettled cases today.</p>
 <p>We may have missed some incidents, because some are reported only in local news or official filings that our daily searches don’t reach. So the real totals are likely higher. Each incident leaves the table after {DAYS} days.</p>
 {sources}
 <h3>What the figures mean</h3>
