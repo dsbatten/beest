@@ -329,8 +329,19 @@ def page(kind, entries, today, checked, whole=False):
                                    if kind == "banks" else
                                    "A company is listed only when the company itself, a regulator, a court, a government body or a stock exchange filing has disclosed a breach that exposed customers' identity records. Each entry links to its source."),
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
+    qa = faqld = ""
+    if kind == "banks" and not whole:
+        def within(n):
+            c = (today - dt.timedelta(days=n - 1)).isoformat()
+            r = [e for e in flagged if start(e) >= c]
+            return f"{names(r)} banks in {places(r)} countries."
+        pairs = [(f"How many banks were hacked in the last {n} days?", within(n)) for n in (7, 30, DAYS)]
+        qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(pairs[:2]))
+        faq = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+        faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     s = open("breaches-template.html", encoding="utf-8").read()
-    source = ('  <div class="source"><b>source:</b> bank, regulator and news reports <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
+    source = ('  <div class="source"><b>confirmed by:</b> the ' + ("bank" if kind == "banks" else "company") + ', a regulator, a court or an exchange filing <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
               + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n')
     figures = '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
     # The headline figure on its own line (the label, if any, hangs to its right so the figure stays centred), then the other figures, then the source line.
@@ -339,7 +350,7 @@ def page(kind, entries, today, checked, whole=False):
     related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
+                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
            "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{SORTS.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():

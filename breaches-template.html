@@ -11,7 +11,7 @@
 <meta property="og:image" content="{{IMAGE}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{ALT}}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{TITLE}}"><meta name="twitter:description" content="{{DESC}}"><meta name="twitter:image" content="{{IMAGE}}">
 <script type="application/ld+json">{{LD}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+{{FAQLD}}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
 <style>
   /* Same look as the BEEST chart pages: navy canvas, centred light headline, one line of sources, panel on the right. */
   :root { --bg: #092142; --ink: #EEEEEE; --ink-title: #CCCCCC; --ink-muted: #B8C0CC; --link: #6CB2EA; --rule: rgba(238,238,238,0.13);
@@ -42,6 +42,7 @@
   td { color: #D8DEE6; } td b { color: var(--ink); font-weight: 700; } td.d { white-space: nowrap; }
   @media (min-width: 1200px) { tbody th, td { white-space: nowrap; } }
   tfoot th, tfoot td { text-align: left; font-weight: 600; background: #0F2E57; padding: 10px 9px; border-bottom: 0; }
+  .qa { text-align: center; font-size: 15px; line-height: 1.5; margin: 6px 0 0; } .qa.first { margin-top: 22px; }
   .cite { text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 16px 0 0; } .cite + .cite { margin-top: 6px; }
   .missed { text-align: center; font-size: 15px; line-height: 1.5; margin: -16px 0 26px; }
   .note { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin: 24px auto 0; max-width: 900px; }
@@ -100,7 +101,7 @@
 {{ROWS}}
 </tbody>{{FOOT}}</table></div>
   {{SHOWALL}}
-  <p class="cite">Using this table? Cite it as: Daniel Batten, “{{H1}}”, <a href="{{URL}}">{{CITEURL}}</a>. Questions: <a href="mailto:daniel@danielbatten.co">daniel@danielbatten.co</a></p>
+{{QA}}  <p class="cite">Using this table? Cite it as: Daniel Batten, “{{H1}}”, <a href="{{URL}}">{{CITEURL}}</a>. Questions: <a href="mailto:daniel@danielbatten.co">daniel@danielbatten.co</a></p>
   <p class="cite"><a href="https://batcoinz.com/work-with-me/">Briefings on this data</a> for boards, regulators and policymakers</p>
   <script>
   // The table opens with its newest rows only; the button shows the rest. Without scripts, every row shows.
