@@ -28,6 +28,8 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - Bank Van Breda (Belgium), parts of website and app, nights up to Dec 25-26. The bank has not said which services or for how long (brusselstimes.com/2464271).
 
 ## Leads not added yet, December 30, 2026
+- InsingerGilissen (Netherlands): online payments suspended Dec 29 after "an irregularity" at its outside payment provider (rd.nl/a/insinger-gilissen-schort-onlinebetalingsverkeer-op-uit-voorzorg). No cyber reason given, so test (2) fails for now. Recheck daily.
+- NWB Bank (Netherlands): payment services on working days only since Dec 29, no incident of its own. Shorter hours alone, so out.
 - Beobank (Belgium): instant payments stop again Dec 31, 6 pm to Jan 4, 9 am. Banca Generali and other banks using CSE (Italy): second stop planned Dec 31 to Jan 4. Mizuho (Japan): planned New Year stop, not linked to an attack.
 - MCB Bank (Pakistan): paused access to a service on Dec 30; the State Bank of Pakistan warned the same day of more stops.
 - HPB and Erste (Croatia): off around Dec 25-28, "technical difficulties"; no cyber cause confirmed. Also OTP, Agram, Podravska and Addiko.
