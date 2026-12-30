@@ -210,5 +210,19 @@
   "no_data": true,
   "unsettled_since": "2026-12-30",
   "last_checked": "2026-12-30"
+ },
+ {
+  "name": "Banca Generali",
+  "country": "Italy",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "App and online banking shut for four days after an attack on its IT supplier",
+  "source": "https://www.cybersecurity360.it/nuove-minacce/attacco-a-cse-che-cosa-si-sa-del-blocco-su-milioni-di-conti-correnti/",
+  "bank": true,
+  "no_data": true,
+  "via": "CSE",
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "note": "CSE (IT supplier to 223 Italian banks and lenders) says a hacker attack from December 24 was neutralized with no data or money taken, and that it shut apps and online banking itself as a precaution. It has not said whether anyone got into its systems, or what kind of attack it was. No statement found from the Bank of Italy, the police or the national cybersecurity agency. Also named in press reports: Cassa di Ravenna, Banca Popolare Pugliese. Reported by a reader on December 30."
  }
 ]

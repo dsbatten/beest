@@ -133,5 +133,17 @@
   "no_data": true,
   "excluded": "Outage; system maintenance, per the bank; no attack confirmed",
   "excluded_on": "2026-12-30"
+ },
+ {
+  "name": "Banca Cambiano",
+  "country": "Italy",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Some digital services unavailable",
+  "source": "https://www.bancacambiano.it/banca/avvisi-ai-clienti/avviso/servizi-digitali-temporaneamente-indisponibili/",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Outage; a technical malfunction at its technology supplier, per the bank; no attack confirmed",
+  "excluded_on": "2026-12-30"
  }
 ]
