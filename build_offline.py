@@ -168,7 +168,7 @@ qa_pairs = [(f"{ask} today?", within(1))] + [(f"{ask} in the last {n} days?", wi
 qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(qa_pairs))
 s = open("breaches-template.html", encoding="utf-8").read()
 rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": "",
-       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}", "ALT": esc(title), "NEXT": "",
+       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}b", "ALT": esc(title), "NEXT": "",
        "SHOWALL": (f'<p class="showall"><button type="button">Show all banks</button></p>' if len(rows) > B.SHORT else ""),
        "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{sorts.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)),
        "ROWS": "\n".join(row(n, e) for n, e in enumerate(rows)), "FOOT": foot, "TOP": "", "METHOD": method, "NOTE": "", "KIND": "banks"}
@@ -186,5 +186,6 @@ json.dump(builds, open("builds.json", "w", encoding="utf-8"), indent=1, sort_key
 assert "{{" not in s
 open(os.path.join(HERE, "banks-offline.html"), "w", encoding="utf-8").write(s)
 import preview
-preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG)
+preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG,
+             line=("Bitcoin network last outage: ", ago(BTC_UP.date(), dt.datetime.now(dt.timezone.utc).date()), " ago"))
 print(title, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)
