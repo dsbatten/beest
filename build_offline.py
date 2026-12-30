@@ -109,12 +109,15 @@ btcline = (f'  <p class="btcline">Bitcoin network last outage: <b id="btc-ago">{
            '  <script>(function(){var e=document.getElementById("btc-ago"),n=new Date(),Y=n.getUTCFullYear(),M=n.getUTCMonth(),d=n.getUTCDate();'
            'var m=(Y-2013)*12+M-2-(d<12?1:0),a=Date.UTC(2013,2+m,12),D=Math.floor((Date.UTC(Y,M,d)-a)/864e5);'
            'function o(x,w){return x+" "+w+(x===1?"":"s")}e.textContent=o(Math.floor(m/12),"year")+" "+o(m%12,"month")+" "+o(D,"day")})();</script>\n')
+art = B.ARTICLES["bankhacks"]
+RELATED = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
+FAR = f'<span class="far">Related article: <a href="{art[0]}">{art[1]}</a></span>'
 header = (style + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
           + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
           + btcline
           + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
           + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n'
-          + '  <p class="dotkey"><span class="dot offline"></span>Still offline<span class="dot uncertain"></span>Status uncertain<span class="dot back"></span>Back online</p>\n')
+          + RELATED + '  <div class="dotkey keyrow"><span><span class="dot offline"></span>Still offline<span class="dot uncertain"></span>Status uncertain<span class="dot back"></span>Back online</span>' + FAR + '</div>\n')
 head = ["", "Bank", "Country", "Offline since", "Back online", "Time offline", "What was shut"]
 sorts = {"": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
 li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"

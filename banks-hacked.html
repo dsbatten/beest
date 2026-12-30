@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banks hacked in 2026: 152 banks in 35 countries in the last 60 days</title>
 <meta name="description" content="152 banks in 35 countries were hacked in the 60 days to Dec 30, 2026. Every entry is confirmed by the bank, a regulator, a court or a stock exchange filing, and links to its source.">
-<meta name="beest-build" content="336d020928">
+<meta name="beest-build" content="9efa6eb279">
 <link rel="canonical" href="https://batcoinz.com/banks-hacked">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/banks-hacked"><meta property="og:title" content="Banks hacked in 2026: 152 banks in 35 countries in the last 60 days"><meta property="og:description" content="152 banks in 35 countries were hacked in the 60 days to Dec 30, 2026. Every entry is confirmed by the bank, a regulator, a court or a stock exchange filing, and links to its source.">
@@ -85,7 +85,11 @@
   .showall button { font: inherit; font-size: 16px; font-weight: 600; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 999px; padding: 10px 22px; cursor: pointer; }
   table.short tr.more { display: none; } .showall.on { display: block; }
   .related { text-align: center; font-size: 16px; line-height: 1.5; margin: 0 auto 16px; max-width: 820px; color: var(--ink-muted); text-wrap: balance; }
-  .related a { font-weight: 600; }
+  .related a, .far a { font-weight: 600; }
+  .keyrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; } .keyrow > span:first-child { flex: none; }
+  .far { text-align: right; font-size: 15px; line-height: 1.45; color: var(--ink-muted); text-wrap: balance; }
+  .longer:empty { margin: 0 0 18px; }
+  @media (min-width: 1200px) { .related { display: none; } } @media (max-width: 1199px) { .far { display: none; } tr.key.only { display: none; } }
   .method p { margin: 0 0 14px; } .method ul { margin: 0 0 14px; padding-left: 22px; } .method li { margin-bottom: 8px; } .method b { color: var(--ink); font-weight: 600; }
   .site { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 20px; max-width: 1480px; margin: 0 auto; } .wrap, .below { min-width: 0; grid-column: 1; } .nav { grid-column: 2; grid-row: 1 / span 2; }
   .nav { padding-top: 10px; border-left: 2px dotted rgba(238,238,238,0.25); padding-left: 16px; align-self: start; position: sticky; top: 16px; }
@@ -112,9 +116,9 @@
   <div class="stats"><div><b>35</b><span>countries</span></div><div><b>26.9M</b><span>records exposed</span></div><div><b>16</b><span>banks had money taken</span></div><div><b>$254.2M</b><span>money taken (disclosed)</span></div></div>
   <p class="btcline">Bitcoin network: last hacked <b>16 years</b> ago</p>
   <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> Dec 29, 2026 <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>
-  <p class="related">Related article: <a href="https://batcoinz.com/bank-hacks-2026/">After the Bank Hack, What Happens to Your Data?</a></p>
+  <p class="related">Related article: <a href="https://batcoinz.com/bank-hacks-2026/">After a Bank Hack, What Happens to Your Data?</a></p>
   <p class="longer"></p>
-  <div class="scroll"><table id="banks"><thead><tr class="key"><td colspan="6"><span class="sw"></span><b>New incidents added today.</b> Some were disclosed earlier and found today.</td></tr><tr><th scope="col" class="sort" tabindex="0">Bank</th><th scope="col" class="sort" tabindex="0">Country</th><th scope="col" class="sort" tabindex="0" data-num="d">Disclosed</th><th scope="col" class="sort" tabindex="0" data-num="n">Records</th><th scope="col" class="sort" tabindex="0" data-num="n">Money taken</th><th scope="col">What happened</th></tr></thead>
+  <div class="scroll"><table id="banks"><thead><tr class="key"><td colspan="6"><div class="keyrow"><span><span class="sw"></span><b>New incidents added today.</b> Some were disclosed earlier and found today.</span><span class="far">Related article: <a href="https://batcoinz.com/bank-hacks-2026/">After a Bank Hack, What Happens to Your Data?</a></span></div></td></tr><tr><th scope="col" class="sort" tabindex="0">Bank</th><th scope="col" class="sort" tabindex="0">Country</th><th scope="col" class="sort" tabindex="0" data-num="d">Disclosed</th><th scope="col" class="sort" tabindex="0" data-num="n">Records</th><th scope="col" class="sort" tabindex="0" data-num="n">Money taken</th><th scope="col">What happened</th></tr></thead>
 <tbody>
 <tr class="new"><th scope="row"><a href="https://n1info.si/novice/slovenija/hekerji-pridobili-dostop-do-podatkov-komitentov-bks-bank" target="_blank" rel="noopener">BKS Bank</a> <i>(via a supplier)</i></th><td>Slovenia</td><td class="d" data-s="2026-12-30"><time datetime="2026-12-30">Dec 30</time></td><td data-s="-1">Not disclosed</td><td data-s="-2"><span class="none">None reported</span></td><td>Trading app users&#x27; contact details, IBANs and holdings</td></tr>
 <tr><th scope="row"><a href="https://www.claimdepot.com/data-breach/td-bank-2026-12" target="_blank" rel="noopener">TD Bank</a> <i>(via a former supplier)</i></th><td>US</td><td class="d" data-s="2026-12-28"><time datetime="2026-12-28">Dec 28</time></td><td data-s="532"><b>532</b></td><td data-s="-2"><span class="none">None reported</span></td><td>Social Security numbers (Massachusetts residents only)</td></tr>
@@ -314,7 +318,7 @@
   <section class="method next" id="read-next">
 <h2>Read next</h2>
 <ul>
-<li><a href="https://batcoinz.com/kyc-data-breaches"><b>KYC data breaches in the last 60 days</b><span>Companies that check customers’ IDs and had those details exposed.</span></a></li><li><a href="https://batcoinz.com/bank-hacks-2026/"><b>After the Bank Hack, What Happens to Your Data?</b><span>The scams that follow once customers’ details have leaked.</span></a></li><li><a href="https://batcoinz.com/start-here/"><b>Start here</b><span>Bitcoin and energy in five articles, for readers new to both.</span></a></li>
+<li><a href="https://batcoinz.com/kyc-data-breaches"><b>KYC data breaches in the last 60 days</b><span>Companies that check customers’ IDs and had those details exposed.</span></a></li><li><a href="https://batcoinz.com/bank-hacks-2026/"><b>After a Bank Hack, What Happens to Your Data?</b><span>The scams that follow once customers’ details have leaked.</span></a></li><li><a href="https://batcoinz.com/start-here/"><b>Start here</b><span>Bitcoin and energy in five articles, for readers new to both.</span></a></li>
 </ul>
 <p class="sub"><a class="btn" href="https://newsletter.batcoinz.com/">Subscribe to the newsletter</a> <span>New research by email, in The Bitcoin Adoption Letter.</span></p>
 </section>

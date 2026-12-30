@@ -201,7 +201,7 @@ def rows_html(rows, kind):
 ARCHIVE_GAP = 10  # the "all incidents" page appears once it holds this many more rows than the 60-day table
 ARTICLES = {  # the article offered under each table: (address, title, live from, in UTC)
     "cbdc": ("https://batcoinz.com/cbdc-digital-id-biometrics-risks/", "How CBDCs, Biometric Data and Digital IDs Together Expose You to Risk in the AI Age", "2026-12-26T14:00", ""),
-    "bankhacks": ("https://batcoinz.com/bank-hacks-2026/", "After the Bank Hack, What Happens to Your Data?", "2026-12-28T14:00", "The scams that follow once customers’ details have leaked."),
+    "bankhacks": ("https://batcoinz.com/bank-hacks-2026/", "After a Bank Hack, What Happens to Your Data?", "2026-12-28T14:00", "The scams that follow once customers’ details have leaked."),
 }
 
 
@@ -398,6 +398,15 @@ def page(kind, entries, today, checked, whole=False):
     label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
     art = article(kind)
     related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
+    # On wide windows the related article sits at the far right of the line just above the column headings, beside the "added today" key.
+    # On narrower ones the table scrolls sideways, so the centered line under the figures is shown in its place.
+    if not whole:
+        far = f'<span class="far">Related article: <a href="{art[0]}">{art[1]}</a></span>'
+        if 'class="key"' in top:
+            i = top.index('class="key"')
+            top = top[:i] + top[i:].replace('<td colspan="6">', '<td colspan="6"><div class="keyrow"><span>', 1).replace('</td>', f'</span>{far}</div></td>', 1)
+        else:
+            top += f'<tr class="key only"><td colspan="6"><div class="keyrow"><span></span>{far}</div></td></tr>'
     # The Bitcoin network was last hacked on August 15, 2010 (value overflow, block 74638).
     hacked = (2010, 8, 15)
     years = today.year - hacked[0] - ((today.month, today.day) < hacked[1:])
