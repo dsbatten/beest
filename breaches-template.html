@@ -50,7 +50,9 @@
   tfoot th, tfoot td { text-align: left; font-weight: 600; background: #0F2E57; padding: 10px 9px; border-bottom: 0; }
   .qa { text-align: center; font-size: 15px; line-height: 1.5; margin: 6px 0 0; } .qa.first { margin-top: 22px; }
   .cite { text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 16px 0 0; } .cite + .cite { margin-top: 6px; }
-  .missed { text-align: center; font-size: 15px; line-height: 1.5; margin: -16px 0 26px; }
+  .missed { text-align: center; font-size: 15px; line-height: 1.5; margin: 18px 0 14px; }
+.btcline { text-align: center; font-size: 17px; line-height: 1.5; margin: 0 0 16px; }
+.btcline b { color: #5FCF86; font-weight: 600; }
   .note { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin: 24px auto 0; max-width: 900px; }
   thead .top th { background: #0B2850; padding: 14px 10px; border-bottom: 1px solid var(--rule); white-space: normal; }
   .top div { display: flex; align-items: center; gap: 14px; font-size: 17px; line-height: 1.4; } .top span { flex: 0 1 600px; min-width: 0; } .top a { flex: 0 0 auto; } .top em { font-style: normal; font-weight: 400; flex: 0 0 174px; white-space: nowrap; } .top i { font-style: normal; font-weight: 400; flex: 0 0 112px; white-space: nowrap; color: #8FDCA6; } .top i a { color: #8FDCA6; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -102,13 +104,13 @@
   <h1>{{H1}}</h1>
   <p class="followrow"><a class="follow {{KIND}}" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @dsbatten</a></p>
 {{HEADER}}  <p class="longer">{{LONGER}}</p>
-  <p class="missed">Did we miss a {{MISSED}}? <a href="https://form.jotform.com/263618357265869" target="_blank" rel="noopener">Let us know here</a>.</p>
   <div class="scroll"><table id="{{KIND}}"><thead>{{TOP}}<tr>{{HEAD}}</tr></thead>
 <tbody>
 {{ROWS}}
 </tbody>{{FOOT}}</table></div>
   {{SHOWALL}}
-{{QA}}  <p class="cite">Using this table? Cite it as: Daniel Batten, “{{H1}}”, <a href="{{URL}}">{{CITEURL}}</a>.</p>
+{{QA}}  <p class="missed">Did we miss a {{MISSED}}? <a href="https://form.jotform.com/263618357265869" target="_blank" rel="noopener">Let us know here</a>.</p>
+  <p class="cite">Using this table? Cite it as: Daniel Batten, “{{H1}}”, <a href="{{URL}}">{{CITEURL}}</a>.</p>
   <p class="cite"><a href="https://batcoinz.com/work-with-me/">Briefings on this data</a> for boards, regulators and policymakers</p>
   <script>
   // The table opens with its newest rows only; the button shows the rest. Without scripts, every row shows.

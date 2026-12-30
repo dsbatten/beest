@@ -92,6 +92,7 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources,
     li = lambda items: "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
     return f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
+<p><b>Confirmed by:</b> the company, a regulator, a court or an exchange filing.</p>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from companies and regulators, stock exchange filings, and the breach lists that US states publish. We add a company when all three of these are true:</p>
 {li(["It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.",

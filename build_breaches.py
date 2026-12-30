@@ -317,6 +317,7 @@ def page(kind, entries, today, checked, whole=False):
         unsettled = len(json.load(open("breaches-unsettled.json", encoding="utf-8"))) if os.path.exists("breaches-unsettled.json") else 0
         method = f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
+<p><b>Confirmed by:</b> the bank, a regulator, a court or an exchange filing.</p>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from banks and regulators, stock exchange filings, and the breach lists that US states publish. We add a bank when both of these are true:</p>
 {li(["It was hacked, as defined below. This includes a hack of a supplier that held the bank’s data or ran one of its services.",
@@ -328,6 +329,8 @@ def page(kind, entries, today, checked, whole=False):
      "<b>Attacks that the bank stopped.</b> If the bank says it blocked the attempt before anyone got in, we don’t count it, even when the bank shut a service as a precaution.",
      "<b>Outages</b> whose cause hasn’t been disclosed.",
      "<b>Leaks by a bank’s own staff.</b>"])}
+<h3 id="bitcoin">The Bitcoin network</h3>
+<p>The Bitcoin network was last hacked on August 15, 2010, when someone used <a href="https://decrypt.co/39750/184-billion-bitcoin-anonymous-creator" target="_blank" rel="noopener">a flaw in the code</a> to create 184 billion bitcoin. Developers released a fix within five hours, and the extra coins were erased. Thefts from exchanges are hacks of those companies, and the Bitcoin network kept running through each one.</p>
 <h3 id="unsettled">When a bank doesn’t say whether anyone got in</h3>
 <p>Some banks confirm an attack and shut a service, and don’t say whether the attackers gained access. Those banks aren’t in the table. We add a bank only once a hack is confirmed. We take three steps with each unsettled case:</p>
 <ol><li>We read the bank’s own statement, and any notice from its regulator, its supplier or a stock exchange.</li>
@@ -388,14 +391,18 @@ def page(kind, entries, today, checked, whole=False):
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
         faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     s = open("breaches-template.html", encoding="utf-8").read()
-    source = ('  <div class="source"><b>confirmed by:</b> the ' + ("bank" if kind == "banks" else "company") + ', a regulator, a court or an exchange filing <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
+    source = ('  <div class="source"><a href="' + ("" if not whole else TOP[{"banks": "banks-hacked.html", "kyc": "kyc-breaches.html"}[kind]]) + '#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(checked, True)
               + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n')
     figures = '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
     # The headline figure on its own line (the label, if any, hangs to its right so the figure stays centred), then the other figures, then the source line.
     label = f'<span class="biglabel">{biglabel}</span>' if biglabel else ""
     art = article(kind)
     related = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a></p>\n'
-    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + related
+    # The Bitcoin network was last hacked on August 15, 2010 (value overflow, block 74638).
+    hacked = (2010, 8, 15)
+    years = today.year - hacked[0] - ((today.month, today.day) < hacked[1:])
+    btc = (f'  <p class="btcline">Bitcoin network: last hacked <b>{years} years</b> ago</p>\n' if kind == "banks" and not whole else "")
+    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + btc + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
