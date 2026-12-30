@@ -9,7 +9,7 @@
 #   back: the day it came back (status "back")      last_report: the last day a source confirmed it was off (status "offline" or "uncertain")
 #   An "offline" entry whose last_report is more than 3 days old is shown as uncertain: the build does this by itself.
 #   hours: used in place of the day count when a report gives hours, or 8 when it says only "overnight"
-#   length_unknown: true when no source gives the length; the bank is listed and not counted
+#   length_unknown: true when no source gives the length; the bank is left out of the table; keep it under "Waiting" in offline-search.md instead
 #   hi_to: for an "uncertain" bank, the latest day it can have been off, when a later report says banks of its group are mostly back without naming each one
 #   region: true when "country" names a region (Standard Chartered); it is then left out of the number of countries
 # Counting rule: a bank counts when its service was off for at least 4 hours.
@@ -34,7 +34,7 @@ def hours(e):
     if "hours" in e:
         return e["hours"]
     end = {"back": lambda: D(e["back"]), "offline": lambda: today, "uncertain": lambda: D(e["last_report"])}[e["status"]]()
-    return max((end - D(e["since"])).days, 0) * 24
+    return max((end - D(e["since"])).days * 24, MIN_HOURS if e["status"] != "back" else 0)   # a stop that is still on, or was at the last report, is only entered once it has passed the minimum
 
 
 data = json.load(open(os.path.join(HERE, "banks-offline.json"), encoding="utf-8"))
@@ -47,6 +47,8 @@ for e in rows:
     # an amber row could still be offline: its high figure runs to today
     e["hi"] = (min(today, D(e.get("hi_to", today.isoformat()))) - D(e["since"])).days * 24 if e["status"] == "uncertain" and not e.get("length_unknown") else e["h"]
 counted = [e for e in rows if e["h"] is not None and e["h"] >= MIN_HOURS]
+unknown = [e["name"] for e in rows if e not in counted]   # never shown: see "Waiting" in offline-search.md
+rows = counted[:]
 order = {"offline": 0, "uncertain": 1, "back": 2}
 rows.sort(key=lambda e: (order[e["status"]], -(e["h"] or 0)))
 banks = len({e["name"] for e in counted})
@@ -121,7 +123,6 @@ header = (style + f'  <div class="big banks"><span class="bigwrap">{banks}</span
 head = ["", "Bank", "Country", "Offline since", "Back online", "Time offline", "What was shut"]
 sorts = {"": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
 li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
-unknown = [e["name"] for e in rows if not e["h"]]
 method = f'''<section class="method" id="methodology">
 <h2>Methodology</h2>
 <p><b>Confirmed by:</b> the bank, its supplier, a regulator or a news report.</p>
@@ -132,7 +133,7 @@ method = f'''<section class="method" id="methodology">
      f"The service was off for at least {MIN_HOURS} hours."])}
 <h3 id="offline">What we leave out</h3>
 <p>Banks also go offline for maintenance, faults and failed updates. We don’t count those outages unless the bank later says that an attack, or a precaution against one, was the reason. We also leave out a bank that takes down only its public website while customers can still bank online.</p>
-<p>When a bank announces a stop in advance, we add it on the day the service goes off. Stops shorter than {MIN_HOURS} hours aren’t counted.{f" For {len(unknown)} banks, nobody has reported how long the service was off. They are listed as “Not reported” and aren’t in the totals." if unknown else ""}</p>
+<p>When a bank announces a stop in advance, we add it on the day the service goes off. Stops shorter than {MIN_HOURS} hours aren’t counted. If nobody has reported how long a service was off, we leave the bank out and keep checking.</p>
 <h3 id="status">What the three colors mean</h3>
 {li(["<b>Red:</b> still offline, confirmed within the last 3 days.",
      "<b>Green:</b> back online, confirmed by the bank or a news report.",
@@ -186,4 +187,4 @@ assert "{{" not in s
 open(os.path.join(HERE, "banks-offline.html"), "w", encoding="utf-8").write(s)
 import preview
 preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG)
-print(title, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| not reported", unknown)
+print(title, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)

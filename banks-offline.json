@@ -157,21 +157,9 @@
   "service": "Net banking, app and UPI",
   "since": "2026-12-13",
   "since_approx": false,
-  "source": "https://www.retailbankerinternational.com/news/kotak-mahindra-cloud-security-alert/",
+  "source": "https://thefederal.com/category/business/cyber-attack-indian-banks-11-banks-in-14-days-heres-what-happened-267860",
   "status": "back",
-  "back": "2026-12-14",
-  "length_unknown": true
- },
- {
-  "name": "Karur Vysya Bank",
-  "country": "India",
-  "service": "Mobile banking app",
-  "since": "2026-12-26",
-  "since_approx": false,
-  "source": "https://blog.gridinsoft.com/indian-banks-cyber-incidents/",
-  "status": "back",
-  "back": "2026-12-26",
-  "length_unknown": true
+  "back": "2026-12-14"
  },
  {
   "name": "APS Bank",
@@ -238,11 +226,11 @@
   "name": "Bank of the Philippine Islands (VYBE)",
   "country": "Philippines",
   "service": "E-wallet app",
-  "since": "2026-12-20",
-  "since_approx": true,
-  "source": "https://newsbytes.ph/2026/12/20/bpi-takes-vybe-app-offline-after-possible-customer-data-breach/",
+  "since": "2026-12-16",
+  "since_approx": false,
+  "source": "https://bitpinas.com/fintech/bpi-vybe-app-remains-offline/",
   "status": "uncertain",
-  "last_report": "2026-12-20"
+  "last_report": "2026-12-22"
  },
  {
   "name": "Belize Bank",
@@ -361,18 +349,6 @@
   "hours": 8,
   "hours_basis": "overnight",
   "note": "Off from 10 pm to 6 am over several nights; one night counted"
- },
- {
-  "name": "Bank Van Breda",
-  "country": "Belgium",
-  "service": "Parts of website and app",
-  "since": "2026-12-25",
-  "since_approx": true,
-  "source": "https://www.brusselstimes.com/2464271/belgian-banks-disable-apps-overnight-as-cyber-threat-rises",
-  "status": "back",
-  "back": "2026-12-26",
-  "length_unknown": true,
-  "note": "Overnight limits; bank has not said which services or for how long"
  },
  {
   "name": "Miyazaki Bank",
@@ -793,12 +769,11 @@
   "name": "Southeast Bank",
   "country": "Bangladesh",
   "service": "Online banking and app",
-  "since": "2026-12-21",
-  "since_approx": true,
+  "since": "2026-12-20",
+  "since_approx": false,
   "source": "https://en.prothomalo.com/business/local/nb00r0d5vq",
   "status": "back",
-  "back": "2026-12-22",
-  "length_unknown": true
+  "back": "2026-12-22"
  },
  {
   "name": "Dutch-Bangla Bank",

@@ -19,6 +19,11 @@ Trackers are leads only. Open or find a news report or notice from the bank befo
 ## Recheck, every day
 Every "offline" and "uncertain" entry, newest first, for 60 days. One search can cover several banks in a country. Back: status "back" with the day. Still off: set last_report to the report's date. Nothing new: leave last_report alone; the build turns the row amber after 3 days. If someone is confirmed to have got in, the hacked table's own rule applies as well.
 
+## Waiting: the length is not confirmed (Daniel, December 30, 2026: never on the table, only here)
+Every bank on the table must be counted. A bank whose stop has no reported length, or is reported as under 4 hours, goes here and is rechecked daily. Move it to banks-offline.json once a report confirms at least 4 hours; delete it after 60 days.
+- Karur Vysya Bank (India), app, Dec 26, back the same day. One outlet says ~3 hours (wellstrack.com), which would rule it out.
+- Bank Van Breda (Belgium), parts of website and app, nights up to Dec 25-26. The bank has not said which services or for how long (brusselstimes.com/2464271).
+
 ## Leads not added yet, December 30, 2026
 - Beobank (Belgium): instant payments stop again Dec 31, 6 pm to Jan 4, 9 am. Banca Generali and other banks using CSE (Italy): second stop planned Dec 31 to Jan 4. Mizuho (Japan): planned New Year stop, not linked to an attack.
 - MCB Bank (Pakistan): paused access to a service on Dec 30; the State Bank of Pakistan warned the same day of more stops.
