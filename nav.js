@@ -101,6 +101,8 @@
     var h2 = document.createElement("h2"); h2.textContent = "More from Daniel"; nav.appendChild(h2);
     EXTERNAL.forEach(function (e) { nav.appendChild(link(e.href, e.icon, e.title)); });
     // Patron invite: a short line and a button, styled inline like the rest of the panel.
+    // Left off the KYC table, which carries the donation invite in its place.
+    if (here === "kyc-breaches.html") return;
     var patron = document.createElement("div");
     patron.className = "nav-patron";
     patron.style.cssText = "margin-top:18px;";

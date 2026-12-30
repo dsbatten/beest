@@ -372,12 +372,14 @@ def page(kind, entries, today, checked, whole=False):
                                    "A company is listed only when the company itself, a regulator, a court, a government body or a stock exchange filing has disclosed a breach that exposed customers' identity records. Each entry links to its source."),
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     qa = faqld = ""
-    if kind == "banks" and not whole:
+    if not whole:
+        unit = "banks" if kind == "banks" else "companies"
+        ask = "How many banks were hacked" if kind == "banks" else "How many KYC data breaches were disclosed"
         def within(n):
             c = (today - dt.timedelta(days=n - 1)).isoformat()
             r = [e for e in flagged if start(e) >= c]
-            return f"{names(r)} banks in {places(r)} countries."
-        pairs = [(f"How many banks were hacked in the last {n} days?", within(n)) for n in (7, 30, DAYS)]
+            return f"{names(r)} {unit} in {places(r)} countries."
+        pairs = [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30, DAYS)]
         qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(pairs[:2]))
         faq = {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
