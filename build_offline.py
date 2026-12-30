@@ -89,8 +89,8 @@ desc = (f"{banks} banks in {countries} countries took online banking, an app or 
 url = "https://batcoinz.com/banks-offline"
 style = ('<style>.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}.dot.offline{background:#C0392B}.dot.uncertain{background:#E0A526}.dot.back{background:#2E8B57}'
          '.vh{position:absolute;left:-9999px}td.st{width:22px;text-align:center}.dotkey{margin:10px 0 0;font-size:.92em}.dotkey span.dot{margin:0 6px 0 16px}.dotkey span.dot:first-child{margin-left:0}'
-         '.tabs{margin:18px 0 10px;font-size:.95em;text-align:center}.tabs a,.tabs b{display:inline-block;padding:5px 12px;border:1px solid #C9D0D5;border-radius:4px;margin-right:6px;text-decoration:none}.tabs b{background:#fff;color:#0B1A33;border-color:#fff}</style>\n')
-tabs = ('  <p class="tabs"><a href="/banks-hacked">Banks hacked</a><b>Banks offline</b><a href="/kyc-data-breaches">KYC data breaches</a></p>\n')
+         '</style>\n')
+tabs = B.tabs("offline")
 stats = [(countries, "countries"), (f"{days(total)}-{days(total_hi)}", "days offline"), (f"{still}-{still_hi}", "banks still offline")]
 # Bitcoin's last interruption ended when the split chain rejoined at block 225454, 2013-03-12 06:19:32 UTC (block timestamp, mempool.space).
 # The time is written at build time and brought up to date in the visitor's browser.

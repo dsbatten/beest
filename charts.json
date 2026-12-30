@@ -14,6 +14,13 @@
   "description": "Banks that disclosed a cyberattack or data breach in the last 60 days"
  },
  {
+  "title": "Banks Offline",
+  "file": "banks-offline.html",
+  "icon": "institute",
+  "section": "Banks and KYC",
+  "description": "Banks that took a service offline over a cyberattack or the fear of one in the last 60 days"
+ },
+ {
   "title": "KYC Breaches",
   "file": "kyc-breaches.html",
   "icon": "person",
