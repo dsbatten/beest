@@ -21,15 +21,16 @@
   h1 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.1; font-weight: 300; color: var(--ink-title); margin: 0; text-align: center; text-wrap: balance; }
   .source { text-align: center; font-size: 15px; margin-top: 16px; line-height: 1.6; }
   .wrap { position: relative; }
-  .follow { position: absolute; top: 74px; right: 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #6CB2EA; border-radius: 999px; color: #6CB2EA; font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .follow { position: absolute; top: calc(clamp(28px, 4.4vw, 54px) * 1.1 + 10px + clamp(88px, 13vw, 168px) / 2 - 17px); right: 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #6CB2EA; border-radius: 999px; color: #6CB2EA; font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
   .follow:hover { background: #6CB2EA; color: #092142; } .follow svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+  .follow.kyc { top: calc(clamp(28px, 4.4vw, 54px) * 1.1 + 10px + clamp(72px, 10vw, 130px) / 2 - 17px); }
   .followrow { margin: 0; }
-  @media (max-width: 1199px) { .followrow { text-align: center; margin: 14px 0 0; } .follow { position: static; } }
+  @media (max-width: 1199px) { .followrow { text-align: center; margin: 14px 0 0; } .follow, .follow.kyc { position: static; } }
   .big { --bigfs: clamp(88px, 13vw, 168px); font-size: var(--bigfs); font-weight: 700; line-height: 1; color: var(--ink); text-align: center; margin: 10px 0 0; letter-spacing: -0.01em; }
   .bigwrap { position: relative; display: inline-block; }
   .big.kyc { --bigfs: clamp(72px, 10vw, 130px); }
-  .biglabel { position: absolute; left: 100%; bottom: calc(var(--bigfs) * 0.142 - 5px); margin-left: 18px; white-space: nowrap; font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); line-height: 1; }
-  @media (max-width: 900px) { .biglabel { position: static; display: block; margin: 8px 0 0; font-size: 15px; } }
+  .biglabel { display: block; margin: 6px 0 0; white-space: nowrap; font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); line-height: 1; }
+  @media (max-width: 900px) { .biglabel { margin: 8px 0 0; font-size: 15px; } }
   thead tr.top:first-child th { border-top: 2px solid #5FA8E8; }
   .big + .stats { margin-top: 22px; } .stats + .source { margin-top: 4px; margin-bottom: 14px; }
   .source b { font-weight: 600; } .source .sep { color: var(--ink-muted); margin: 0 8px; }
@@ -99,7 +100,7 @@
 <div class="site">
 <div class="wrap">
   <h1>{{H1}}</h1>
-  <p class="followrow"><a class="follow" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow me on X: @dsbatten</a></p>
+  <p class="followrow"><a class="follow {{KIND}}" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow me: @dsbatten</a></p>
 {{HEADER}}  <p class="longer">{{LONGER}}</p>
   <p class="missed">Did we miss a {{MISSED}}? <a href="https://form.jotform.com/263618357265869" target="_blank" rel="noopener">Let us know here</a>.</p>
   <div class="scroll"><table id="{{KIND}}"><thead>{{TOP}}<tr>{{HEAD}}</tr></thead>
