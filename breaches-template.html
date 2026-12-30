@@ -24,9 +24,11 @@
   .follow { position: absolute; top: calc(clamp(28px, 4.4vw, 54px) * 1.1 + 10px + clamp(88px, 13vw, 168px) / 2 - 17px); right: 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #6CB2EA; border-radius: 999px; color: #6CB2EA; font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
   .follow:hover { background: #6CB2EA; color: #092142; } .follow svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
   .follow.kyc { top: calc(clamp(28px, 4.4vw, 54px) * 1.1 + 10px + clamp(72px, 10vw, 130px) / 2 - 17px); }
-  @media (min-width: 1300px) { .follow, .follow.kyc { display: block; text-align: center; font-size: 13px; line-height: 1.35; padding: 6px 7px; border-radius: 10px; margin-top: -5px; } .follow svg { width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; } }
   .followrow { margin: 0; }
-  @media (max-width: 1299px) { .followrow { text-align: center; margin: 14px 0 0; } .follow, .follow.kyc { position: static; } .follow br { display: none; } }
+  /* The button only sits beside the figure where the window is wide enough for it to clear the end of the title; otherwise it is centred under the title. */
+  .followrow.kyc { margin: 0; }
+  @media (max-width: 1399px) { .followrow { text-align: center; margin: 14px 0 0; } .follow { position: static; } }
+  @media (max-width: 1511px) { .followrow.kyc { text-align: center; margin: 14px 0 0; } .follow.kyc { position: static; } }
   .big { --bigfs: clamp(88px, 13vw, 168px); font-size: var(--bigfs); font-weight: 700; line-height: 1; color: var(--ink); text-align: center; margin: 10px 0 0; letter-spacing: -0.01em; }
   .bigwrap { position: relative; display: inline-block; }
   .big.kyc { --bigfs: clamp(72px, 10vw, 130px); }
@@ -103,7 +105,7 @@
 <div class="site">
 <div class="wrap">
   <h1>{{H1}}</h1>
-  <p class="followrow"><a class="follow {{KIND}}" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow<br> @dsbatten</a></p>
+  <p class="followrow {{KIND}}"><a class="follow {{KIND}}" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @dsbatten</a></p>
 {{HEADER}}  <p class="longer">{{LONGER}}</p>
   <div class="scroll"><table id="{{KIND}}"><thead>{{TOP}}<tr>{{HEAD}}</tr></thead>
 <tbody>
