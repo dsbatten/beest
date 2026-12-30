@@ -12,6 +12,8 @@
 #   length_unknown: true when no source gives the length; the bank is left out of the table; keep it under "Waiting" in offline-search.md instead
 #   hi_to: for an "uncertain" bank, the latest day it can have been off, when a later report says banks of its group are mostly back without naming each one
 #   region: true when "country" names a region (Standard Chartered); it is then left out of the number of countries
+#   cause: "hacked" (someone got into the bank or its supplier: same test as the banks table) | "attack" (an attack, an attempt or suspicious
+#     activity, and no hack confirmed) | "precaution" (no attack on the bank or its supplier reported). Every entry needs one.
 # Counting rule: a bank counts when its service was off for at least 4 hours.
 #   back: whole days between the two dates x 24 (or "hours")      offline: whole days from "since" to today x 24, and counting
 #   uncertain: whole days from "since" to "last_report" x 24, shown as "at least"
@@ -41,6 +43,7 @@ data = json.load(open(os.path.join(HERE, "banks-offline.json"), encoding="utf-8"
 cut = today - dt.timedelta(days=B.DAYS - 1)
 rows = [e for e in data if D(e["since"]) >= cut]
 for e in rows:
+    assert e.get("cause") in ("hacked", "attack", "precaution"), f'{e["name"]}: cause must be hacked, attack or precaution'
     if e["status"] == "offline" and (today - D(e["last_report"])).days > 3:
         e["status"] = "uncertain"
     e["h"] = hours(e)
@@ -76,13 +79,17 @@ def length(e):
     return f"<b>{span(e['h'])}</b>" + (" and counting" if e["status"] == "offline" else "")
 
 
+CLABEL = {"hacked": "Hacked", "attack": "Attacked", "precaution": "Precaution"}
+CORDER = {"hacked": 0, "attack": 1, "precaution": 2}
+
+
 def row(n, e):
     since = ("By " if e.get("since_approx") else "") + day(e["since"])
     back = day(e["back"]) if e["status"] == "back" else ("–" if e["status"] == "offline" else "Not confirmed")
     cells = [f'<td class="st" data-s="{order[e["status"]]}"><span class="dot {e["status"]}" title="{LABEL[e["status"]]}"></span><span class="vh">{LABEL[e["status"]]}</span></td>',
              f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a></th>', f'<td>{esc(e["country"])}</td>',
              f'<td class="d" data-s="{e["since"]}"><time datetime="{e["since"]}">{since}</time></td>',
-             f'<td data-s="{e.get("back", "")}">{back}</td>', f'<td data-s="{-1 if e["h"] is None else e["h"]}">{length(e)}</td>', f'<td>{esc(e["service"])}</td>']
+             f'<td data-s="{CORDER[e["cause"]]}"><span class="sq {e["cause"]}"></span>{CLABEL[e["cause"]]}</td>', f'<td data-s="{e.get("back", "")}">{back}</td>', f'<td data-s="{-1 if e["h"] is None else e["h"]}">{length(e)}</td>', f'<td>{esc(e["service"])}</td>']
     return (f'<tr class="more">' if n >= B.SHORT else "<tr>") + "".join(cells) + "</tr>"
 
 
@@ -107,6 +114,13 @@ def ago(a, b):
     return f"{one(m // 12, 'year')} {one(m % 12, 'month')} {one((b - anchor).days, 'day')}"
 
 
+num = {k: len({e["name"] for e in counted if e["cause"] == k}) for k in CLABEL}
+LONG = {"hacked": "hacked", "attack": "attacked, no hack confirmed", "precaution": "precaution, no attack reported"}
+causebar = ('  <style>.sq{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}.hacked{background:#D9659F}.attack{background:#5FA8E8}.precaution{background:#8A97AB}'
+            '.cause{max-width:760px;margin:22px auto 16px}.cause .bar{display:flex;gap:2px;height:14px}.cause .bar i{display:block}.cause .bar i:first-child{border-radius:4px 0 0 4px}.cause .bar i:last-child{border-radius:0 4px 4px 0}'
+            '.cause .key{display:flex;gap:2px;margin-top:8px;font-size:14px;line-height:1.35;color:var(--ink-muted)}.cause .key b{color:var(--ink);font-size:17px;margin-right:5px}</style>\n'
+            '  <div class="cause"><div class="bar">' + "".join(f'<i class="{k}" style="flex:{v}"></i>' for k, v in num.items()) + '</div><div class="key">'
+            + "".join(f'<span style="flex:{v}"><b>{v}</b>{LONG[k]}</span>' for k, v in num.items()) + '</div></div>\n')
 btcline = (f'  <p class="btcline">Bitcoin network last outage: <a href="#bitcoin"><b id="btc-ago">{ago(BTC_UP.date(), dt.datetime.now(dt.timezone.utc).date())}</b></a> ago</p>\n'
            '  <script>(function(){var e=document.getElementById("btc-ago"),n=new Date(),Y=n.getUTCFullYear(),M=n.getUTCMonth(),d=n.getUTCDate();'
            'var m=(Y-2013)*12+M-2-(d<12?1:0),a=Date.UTC(2013,2+m,12),D=Math.floor((Date.UTC(Y,M,d)-a)/864e5);'
@@ -116,12 +130,12 @@ RELATED = f'  <p class="related">Related article: <a href="{art[0]}">{art[1]}</a
 FAR = f'<span class="far">Related article: <a href="{art[0]}">{art[1]}</a></span>'
 header = (style + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
           + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
-          + btcline
+          + causebar + btcline
           + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
           + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n'
           + RELATED + '  <div class="dotkey keyrow"><span><span class="dot offline"></span>Still offline<span class="dot uncertain"></span>Status uncertain<span class="dot back"></span>Back online</span>' + FAR + '</div>\n')
-head = ["", "Bank", "Country", "Offline since", "Back online", "Time offline", "What was shut"]
-sorts = {"": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
+head = ["", "Bank", "Country", "Offline since", "Cause", "Back online", "Time offline", "What was shut"]
+sorts = {"": ' data-num="n"', "Cause": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
 li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 method = f'''<section class="method" id="methodology">
 <h2>Methodology</h2>
@@ -138,6 +152,11 @@ method = f'''<section class="method" id="methodology">
 {li(["<b>Red:</b> still offline, confirmed within the last 3 days.",
      "<b>Green:</b> back online, confirmed by the bank or a news report.",
      "<b>Amber:</b> uncertain. The service was off when we last found a report, that report is more than 3 days old, and nobody has reported that it is back."])}
+<h3 id="cause">What caused each stop</h3>
+{li(["<b>Hacked:</b> someone got into the bank’s systems, or its supplier’s, without permission. The test is the same as for the <a href=\"/banks-hacked#hacked\">banks hacked</a> table.",
+     "<b>Attacked:</b> the bank, its supplier or a regulator reported an attack, an attempt or suspicious activity, and nobody has confirmed that anyone got in.",
+     "<b>Precaution:</b> the bank shut the service because of the threat of an attack, and no attack on it has been reported."])}
+<p>Banks often say little at first. When a bank later confirms a hack, we change its cause.</p>
 <h3 id="time">How the time offline is counted</h3>
 <p>For a bank that is back online, we count the whole days between the day the service went off and the day it came back. If the length was reported in hours, we use the hours. Some reports say only that a service was off overnight, and we count those as 8 hours. For a bank that is still offline, we count to today, so the figure rises each day.</p>
 <p>Amber banks have a range, because we don’t know whether the service is back. For example, if a service went off 12 days ago and was last confirmed off 5 days ago, we show 7-12 days.</p>
@@ -187,4 +206,6 @@ assert "{{" not in s
 open(os.path.join(HERE, "banks-offline.html"), "w", encoding="utf-8").write(s)
 import preview
 preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG)
-print(title, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)
+hacked_list = {e["name"] for e in json.load(open("breaches.json", encoding="utf-8")) if e.get("bank")}
+print("Check the cause: on the hacked table, not marked hacked here:", [e["name"] for e in rows if e["name"] in hacked_list and e["cause"] != "hacked"])
+print(title, "| causes", num, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)

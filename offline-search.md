@@ -6,6 +6,9 @@ All three: (1) a customer service was shut: online banking, app, website with ba
 Out: maintenance, faults and "technical difficulties" with no cyber reason given; a public website alone; lower limits or shorter hours alone; loan-application, booking and enquiry systems; log-in by one method when another still works; banks a report does not name.
 Trackers are leads only. Open or find a news report or notice from the bank before adding, and link that. Never estimate a date: use since_approx true ("By Dec 25") when the source only shows it was off by then. "overnight" with no hours = hours 8.
 
+## The cause (added December 30, 2026)
+Every entry needs "cause". "hacked": someone got into the bank or its supplier, by the same test as the banks table. "attack": an attack, an attempt, a DDoS attack or suspicious activity at the bank or its supplier, and no hack confirmed. "precaution": no attack on the bank or its supplier reported, only a general threat. When unsure between two, use the milder one. Whenever a bank is added or moved to breaches.json because of the incident that shut the service, set its cause to "hacked" here in the same run: the build prints any it finds that do not match.
+
 ## The inputs, every day
 1. CROSS-CHECK OUR OWN LISTS. For every bank added since the last run to breaches.json (bank true), breaches-unsettled.json or breaches-excluded.json: was a service shut? A blocked attack, a DDoS attack or a precaution is not a hack, and it can still belong here.
 2. investin.news/bank-cyber-attacks: the table "Banks with online services off or limited" and the "Online services" line of each entry. The page is long: read on with offset 100000 and 200000 when new entries are there.
