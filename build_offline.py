@@ -111,9 +111,9 @@ btcline = (f'  <p class="btcline">Bitcoin network last outage: <b id="btc-ago">{
            'function o(x,w){return x+" "+w+(x===1?"":"s")}e.textContent=o(Math.floor(m/12),"year")+" "+o(m%12,"month")+" "+o(D,"day")})();</script>\n')
 header = (style + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
           + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
+          + btcline
           + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
           + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n'
-          + btcline
           + '  <p class="dotkey"><span class="dot offline"></span>Still offline<span class="dot uncertain"></span>Status uncertain<span class="dot back"></span>Back online</p>\n')
 head = ["", "Bank", "Country", "Offline since", "Back online", "Time offline", "What was shut"]
 sorts = {"": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
