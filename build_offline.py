@@ -148,6 +148,8 @@ method = f'''<section class="method" id="methodology">
 <h3 id="offline">What we leave out</h3>
 <p>Banks also go offline for maintenance, faults and failed updates. We don’t count those outages unless the bank later says that an attack, or a precaution against one, was the reason. We also leave out a bank that takes down only its public website while customers can still bank online.</p>
 <p>When a bank announces a stop in advance, we add it on the day the service goes off. Stops shorter than {MIN_HOURS} hours aren’t counted. If nobody has reported how long a service was off, we leave the bank out and keep checking.</p>
+<h3 id="bitcoin">The Bitcoin network</h3>
+<p>The Bitcoin network has had two outages since it began in January 2009. The first lasted 8 hours 27 minutes, in August 2010. The second lasted 6 hours 20 minutes and ended on March 12, 2013. The time at the top of the page is counted from that day.</p>
 <h3 id="status">What the three colors mean</h3>
 {li(["<b>Red:</b> still offline, confirmed within the last 3 days.",
      "<b>Green:</b> back online, confirmed by the bank or a news report.",
@@ -162,8 +164,6 @@ method = f'''<section class="method" id="methodology">
 <p>Amber banks have a range, because we don’t know whether the service is back. For example, if a service went off 12 days ago and was last confirmed off 5 days ago, we show 7-12 days.</p>
 <p>The totals at the top of the page are ranges for the same reason. The low figure treats every amber bank as back online since its last confirmed day, and the high figure treats it as still offline today. A bank that stopped a service twice is counted as one bank, and the days from both stops are added.</p>
 <p>Bangladesh is a special case. On December 27, the heads of several banks said that most banks there were back online, and they didn’t name each one. For the banks they didn’t name, we count no further than December 27, and we leave them out of the number still offline.</p>
-<h3 id="bitcoin">The Bitcoin network</h3>
-<p>The Bitcoin network has had two outages since it began in January 2009. The first lasted 8 hours 27 minutes, in August 2010. The second lasted 6 hours 20 minutes and ended on March 12, 2013. The time at the top of the page is counted from that day.</p>
 <h3 id="checks">How each bank is rechecked</h3>
 <p>We check every red and amber bank daily, for up to 60 days after its service went off:</p>
 <ol><li>We look for a new statement from the bank, its supplier or a regulator, and for recent news reports.</li>
