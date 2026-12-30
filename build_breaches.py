@@ -410,7 +410,7 @@ def page(kind, entries, today, checked, whole=False):
     # The Bitcoin network was last hacked on August 15, 2010 (value overflow, block 74638).
     hacked = (2010, 8, 15)
     years = today.year - hacked[0] - ((today.month, today.day) < hacked[1:])
-    btc = (f'  <p class="btcline">Bitcoin network: last hacked <b>{years} years</b> ago</p>\n' if kind == "banks" and not whole else "")
+    btc = (f'  <p class="btcline">Bitcoin network: last hacked <a href="#bitcoin"><b>{years} years</b></a> ago</p>\n' if kind == "banks" and not whole else "")
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + btc + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,

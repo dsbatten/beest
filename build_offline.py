@@ -107,7 +107,7 @@ def ago(a, b):
     return f"{one(m // 12, 'year')} {one(m % 12, 'month')} {one((b - anchor).days, 'day')}"
 
 
-btcline = (f'  <p class="btcline">Bitcoin network last outage: <b id="btc-ago">{ago(BTC_UP.date(), dt.datetime.now(dt.timezone.utc).date())}</b> ago</p>\n'
+btcline = (f'  <p class="btcline">Bitcoin network last outage: <a href="#bitcoin"><b id="btc-ago">{ago(BTC_UP.date(), dt.datetime.now(dt.timezone.utc).date())}</b></a> ago</p>\n'
            '  <script>(function(){var e=document.getElementById("btc-ago"),n=new Date(),Y=n.getUTCFullYear(),M=n.getUTCMonth(),d=n.getUTCDate();'
            'var m=(Y-2013)*12+M-2-(d<12?1:0),a=Date.UTC(2013,2+m,12),D=Math.floor((Date.UTC(Y,M,d)-a)/864e5);'
            'function o(x,w){return x+" "+w+(x===1?"":"s")}e.textContent=o(Math.floor(m/12),"year")+" "+o(m%12,"month")+" "+o(D,"day")})();</script>\n')
