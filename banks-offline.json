@@ -336,12 +336,12 @@
   "name": "Nagelmackers",
   "country": "Belgium",
   "service": "Online banking, app and website",
-  "since": "2026-12-28",
+  "since": "2026-12-27",
   "since_approx": true,
   "source": "https://belgiumcloud.com/2026/12/30/nagelmackers-verscherpt-zijn-beveiligingsmaatregelen-en-bereidt-het-geleidelijke-herstel-van-zijn-dienstverlening-voor/",
   "status": "offline",
   "last_report": "2026-12-30",
-  "note": "Cyber incident on two servers; bank reports no customer data leak",
+  "note": "Suspected break-in on two servers; bank reports no customer data leak",
   "cause": "attack"
  },
  {
