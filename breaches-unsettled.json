@@ -86,7 +86,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "Belize Bank",
@@ -112,7 +112,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "Deželna banka Slovenije",
@@ -125,7 +125,7 @@
   "rechecked": "2026-12-29",
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "International Bank of Tajikistan",
@@ -184,18 +184,6 @@
   "source": "https://www.dutchitchannel.nl/news/768431/enkele-banken-digitaal-onbereikbaar-door-cyberincidenten",
   "bank": true,
   "no_data": true,
-  "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
- },
- {
-  "name": "Hanseatic Bank",
-  "country": "Germany",
-  "disclosed": "2026-12-29",
-  "records": null,
-  "what": "Online banking and app shut; bank confirms a cyber incident affecting some customers' personal data, without saying an outside party accessed it",
-  "source": "https://www.hanseaticbank.de/services/presse/pressemitteilungen/it-sicherheitsvorfall",
-  "bank": true,
-  "via": "a supplier",
   "unsettled_since": "2026-12-29",
   "last_checked": "2026-12-30"
  },

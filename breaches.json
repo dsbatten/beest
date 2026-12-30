@@ -2173,5 +2173,36 @@
    "by": "the bank (central bank of Japan's labour banks), as reported by Security Measures Lab",
    "words": "traces of unauthorized access from outside were found in the loan application system; no leak of customer data confirmed as of December 22"
   }
+ },
+ {
+  "name": "Hanseatic Bank",
+  "country": "Germany",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Personal data of some customers, through a supplier",
+  "source": "https://www.computerbase.de/news/wirtschaft/hanseatic-bank-nach-cyberangriff-bleiben-app-und-online-banking-offline.101035/",
+  "bank": true,
+  "via": "a supplier",
+  "rechecked": "2026-12-30",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its notice to affected customers, as reported by ComputerBase",
+   "words": "the bank was the target of an external cyberattack that came through one of its service providers; personal data of a limited number of customers was affected, and the bank warns them of phishing and identity misuse; BaFin, the data protection authority and Hamburg police were informed"
+  }
+ },
+ {
+  "name": "BKS Bank",
+  "country": "Slovenia",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Trading app users' contact details, IBANs and holdings",
+  "source": "https://n1info.si/novice/slovenija/hekerji-pridobili-dostop-do-podatkov-komitentov-bks-bank",
+  "bank": true,
+  "via": "a supplier",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its notice to MyBroker users, as reported by N1 and 24ur",
+   "words": "after a cyberattack on one of its outside service providers, attackers gained unauthorized access to a limited set of MyBroker users' data: identification and contact details, IBAN and securities held; no passwords, no unauthorized transactions"
+  }
  }
 ]
