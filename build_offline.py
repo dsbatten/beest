@@ -143,14 +143,14 @@ method = f'''<section class="method" id="methodology">
 <p>Amber banks have a range, because we don’t know whether the service is back. For example, if a service went off 12 days ago and was last confirmed off 5 days ago, we show 7-12 days.</p>
 <p>The totals at the top of the page are ranges for the same reason. The low figure treats every amber bank as back online since its last confirmed day, and the high figure treats it as still offline today. A bank that stopped a service twice is counted as one bank, and the days from both stops are added.</p>
 <p>Bangladesh is a special case. On December 27, the heads of several banks said that most banks there were back online, and they didn’t name each one. For the banks they didn’t name, we count no further than December 27, and we leave them out of the number still offline.</p>
+<h3 id="bitcoin">The Bitcoin network</h3>
+<p>The Bitcoin network has had two outages since it began in January 2009. The first lasted 8 hours 27 minutes, in August 2010. The second lasted 6 hours 20 minutes and ended on March 12, 2013. The time at the top of the page is counted from that day.</p>
 <h3 id="checks">How each bank is rechecked</h3>
 <p>We check every red and amber bank daily, for up to 60 days after its service went off:</p>
 <ol><li>We look for a new statement from the bank, its supplier or a regulator, and for recent news reports.</li>
 <li>If the service is back, we record the day and the row turns green. If it is confirmed as still off, the row stays red, or goes from amber back to red.</li>
 <li>If we find nothing new for 3 days, a red row turns amber.</li></ol>
 <p>Some of these banks turn out to have been hacked. When that is confirmed, we add the bank to the <a href="/banks-hacked">banks hacked</a> table as well, and it stays in this one.</p>
-<h3 id="bitcoin">The Bitcoin network</h3>
-<p>The Bitcoin network has had two outages since it began in January 2009. The first lasted 8 hours 27 minutes, in August 2010. The second lasted 6 hours 20 minutes and ended on March 12, 2013. The time at the top of the page is counted from that day.</p>
 </section>'''
 foot = ""
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten"}, "dateModified": today.isoformat()}
