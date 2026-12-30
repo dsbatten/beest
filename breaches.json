@@ -88,7 +88,7 @@
   "what": "Taken from 51 customers' accounts; personal data accessed",
   "source": "https://denikn.cz/minuta/2535222",
   "bank": true,
-  "rechecked": "2026-12-29",
+  "rechecked": "2026-12-30",
   "usd_unknown": true
  },
  {
@@ -661,10 +661,18 @@
   "name": "Barclays US",
   "country": "US",
   "disclosed": "2026-11-27",
-  "records": null,
-  "what": "Credit card application data",
-  "source": "https://databreaches.net/2026/11/27/barclays-us-banking-arm-confirms-data-breach/",
-  "bank": true
+  "records": 27272,
+  "what": "Names, birth dates, Social Security numbers (Texas filing)",
+  "source": "https://breachnews.com/breaches/barclays-bank-delaware-credit-card-application-data-breach/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank",
+  "rechecked": "2026-12-30",
+  "kyc_test": {
+   "covered": "Bank that must identify its customers; the data was given in credit card applications",
+   "ids": "dates of birth and Social Security numbers, with names",
+   "by": "Barclays, in its filings with the Texas and California attorneys general, as reported by BreachNews; the count of 27,272 is from the Texas filing, and the filing itself was not opened"
+  }
  },
  {
   "name": "Chiba Bank",
@@ -1385,7 +1393,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Bangladesh Development Bank",
@@ -1397,7 +1405,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Cajamar",
@@ -1419,7 +1427,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Dutch-Bangla Bank",
@@ -1431,7 +1439,7 @@
   "bank": true,
   "no_data": true,
   "usd": 311147,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Fidelity International",
@@ -1465,7 +1473,7 @@
   "bank": true,
   "no_data": true,
   "usd": 30473,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Janata Bank",
@@ -1477,7 +1485,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "KIR",
@@ -1512,7 +1520,7 @@
   "bank": true,
   "usd": 2165196,
   "no_data": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "NRB Bank",
@@ -1524,7 +1532,7 @@
   "bank": true,
   "no_data": true,
   "usd": 1684043,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Neon",
@@ -1546,7 +1554,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Padma Bank",
@@ -1558,7 +1566,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Prime Bank",
@@ -1570,7 +1578,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Sendai Bank",
@@ -1594,7 +1602,7 @@
   "bank": true,
   "no_data": true,
   "usd_checking": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-30"
  },
  {
   "name": "Sparda-Bank Baden-Württemberg",
@@ -2132,6 +2140,38 @@
    "covered": "Registered crypto exchange that must identify customers and pass their details on with transfers (Travel Rule); the data was held by its Travel Rule supplier",
    "ids": "dates of birth and identification-document numbers",
    "by": "Mercury, the exchange's operator, which said unauthorized access to Sygna Gate exposed the data; the 3,553 people include customers of other exchanges"
+  }
+ },
+ {
+  "name": "GLS Bank",
+  "country": "Germany",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Email addresses of newsletter subscribers",
+  "source": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/cybersicherheit-sicherheitsvorfaelle-bei-gls-bank-und-banker-gewerkschaft/100280564.html",
+  "bank": true,
+  "via": "a newsletter supplier",
+  "rechecked": "2026-12-30",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, as reported by Handelsblatt",
+   "words": "unknown people accessed data without authorization at the company the bank uses to send its newsletters; only email addresses are affected"
+  }
+ },
+ {
+  "name": "Rokinren Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Loan application system shut; no leak confirmed",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/rokin-loan-application-system-unauthorized-access-20261222/",
+  "bank": true,
+  "no_data": true,
+  "rechecked": "2026-12-30",
+  "hack": {
+   "basis": "access stated",
+   "by": "the bank (central bank of Japan's labour banks), as reported by Security Measures Lab",
+   "words": "traces of unauthorized access from outside were found in the loan application system; no leak of customer data confirmed as of December 22"
   }
  }
 ]

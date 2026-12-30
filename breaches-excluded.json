@@ -109,5 +109,29 @@
   "no_data": true,
   "excluded": "Precaution against global cyber threats; no attack on the bank reported",
   "excluded_on": "2026-12-29"
+ },
+ {
+  "name": "APS Bank",
+  "country": "Malta",
+  "disclosed": "2026-12-24",
+  "records": null,
+  "what": "Online banking taken offline for a time",
+  "source": "https://theshiftnews.com/2026/12/28/bov-suspends-online-banking-for-third-time-in-five-days/",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Precaution against reported cyber threats; no attack on the bank reported",
+  "excluded_on": "2026-12-30"
+ },
+ {
+  "name": "Easypaisa Digital Bank",
+  "country": "Pakistan",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "App unavailable",
+  "source": "https://www.dawn.com/news/2054679/cyberattack-fears-disrupt-banking-services",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Outage; system maintenance, per the bank; no attack confirmed",
+  "excluded_on": "2026-12-30"
  }
 ]

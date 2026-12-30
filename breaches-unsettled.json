@@ -161,7 +161,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "NIBC",
@@ -173,7 +173,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "Ayvens Bank",
@@ -185,7 +185,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
  },
  {
   "name": "Hanseatic Bank",
@@ -193,10 +193,22 @@
   "disclosed": "2026-12-29",
   "records": null,
   "what": "Online banking and app shut; bank confirms a cyber incident affecting some customers' personal data, without saying an outside party accessed it",
-  "source": "https://www.hanseaticbank.de/informationen",
+  "source": "https://www.hanseaticbank.de/services/presse/pressemitteilungen/it-sicherheitsvorfall",
   "bank": true,
   "via": "a supplier",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2026-12-30"
+ },
+ {
+  "name": "livi bank",
+  "country": "Hong Kong",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Fast transfers paused after abnormal activity in the app",
+  "source": "https://www.matt.security/incidents/livi-bank-2026",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30"
  }
 ]
