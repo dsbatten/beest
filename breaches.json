@@ -2188,5 +2188,21 @@
    "by": "the bank, in its notice to MyBroker users, as reported by N1 and 24ur",
    "words": "after a cyberattack on one of its outside service providers, attackers gained unauthorized access to a limited set of MyBroker users' data: identification and contact details, IBAN and securities held; no passwords, no unauthorized transactions"
   }
+ },
+ {
+  "name": "Himachal Pradesh State Co-operative Bank",
+  "country": "India",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Taken from 11 customers' accounts through the bank's app",
+  "source": "https://www.tribuneindia.com/news/himachal/himachal-police-arrest-punjab-man-in-rs-90l-himpesa-scam",
+  "bank": true,
+  "usd": 98000,
+  "no_data": true,
+  "hack": {
+   "basis": "money taken",
+   "by": "Himachal Pradesh police and the bank's complaint, as reported by The Tribune",
+   "words": "funds were stolen: 11 transfers from customers' accounts without consent, by hacking the HimPesa mobile banking app"
+  }
  }
 ]

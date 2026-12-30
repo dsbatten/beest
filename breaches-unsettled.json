@@ -236,5 +236,29 @@
   "no_data": true,
   "unsettled_since": "2026-12-30",
   "last_checked": "2026-12-30"
+ },
+ {
+  "name": "FIMBank",
+  "country": "Malta",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Online services shut after a cybersecurity incident",
+  "source": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30"
+ },
+ {
+  "name": "BAWAG and easybank",
+  "country": "Austria",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Outsiders sent a push message in the bank’s name; apps shut for ~6 hours",
+  "source": "https://www.derstandard.at/story/3000000355703/dubiose-nachrichten-der-easybank-app-waren-folge-von-sicherheitsproblem",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30"
  }
 ]

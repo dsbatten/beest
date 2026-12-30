@@ -10,6 +10,8 @@
 #   An "offline" entry whose last_report is more than 3 days old is shown as uncertain: the build does this by itself.
 #   hours: used in place of the day count when a report gives hours, or 8 when it says only "overnight"
 #   length_unknown: true when no source gives the length; the bank is listed and not counted
+#   hi_to: for an "uncertain" bank, the latest day it can have been off, when a later report says banks of its group are mostly back without naming each one
+#   region: true when "country" names a region (Standard Chartered); it is then left out of the number of countries
 # Counting rule: a bank counts when its service was off for at least 4 hours.
 #   back: whole days between the two dates x 24 (or "hours")      offline: whole days from "since" to today x 24, and counting
 #   uncertain: whole days from "since" to "last_report" x 24, shown as "at least"
@@ -43,16 +45,16 @@ for e in rows:
         e["status"] = "uncertain"
     e["h"] = hours(e)
     # an amber row could still be offline: its high figure runs to today
-    e["hi"] = (today - D(e["since"])).days * 24 if e["status"] == "uncertain" and not e.get("length_unknown") else e["h"]
+    e["hi"] = (min(today, D(e.get("hi_to", today.isoformat()))) - D(e["since"])).days * 24 if e["status"] == "uncertain" and not e.get("length_unknown") else e["h"]
 counted = [e for e in rows if e["h"] is not None and e["h"] >= MIN_HOURS]
 order = {"offline": 0, "uncertain": 1, "back": 2}
 rows.sort(key=lambda e: (order[e["status"]], -(e["h"] or 0)))
 banks = len({e["name"] for e in counted})
-countries = len({e["country"] for e in counted})
+countries = len({e["country"] for e in counted if not e.get("region")})
 total = sum(e["h"] for e in counted)
 total_hi = sum(e["hi"] for e in counted)
 still = len({e["name"] for e in counted if e["status"] == "offline"})
-still_hi = len({e["name"] for e in counted if e["status"] in ("offline", "uncertain")})
+still_hi = len({e["name"] for e in counted if e["status"] in ("offline", "uncertain") and not e.get("hi_to")})
 days = lambda h: f"{round(h / 24):,}"
 
 LABEL = {"offline": "Still offline", "back": "Back online", "uncertain": "Status uncertain"}
@@ -136,6 +138,7 @@ method = f'''<section class="method" id="methodology">
 <p>For a bank that is back online, we count the whole days between the day the service went off and the day it came back. If the length was reported in hours, we use the hours. Some reports say only that a service was off overnight, and we count those as 8 hours. For a bank that is still offline, we count to today, so the figure rises each day.</p>
 <p>Amber banks have a range, because we don’t know whether the service is back. For example, if a service went off 12 days ago and was last confirmed off 5 days ago, we show 7-12 days.</p>
 <p>The totals at the top of the page are ranges for the same reason. The low figure treats every amber bank as back online since its last confirmed day, and the high figure treats it as still offline today. A bank that stopped a service twice is counted as one bank, and the days from both stops are added.</p>
+<p>Bangladesh is a special case. On December 27, the heads of several banks said that most banks there were back online, and they didn’t name each one. For the banks they didn’t name, we count no further than December 27, and we leave them out of the number still offline.</p>
 <h3 id="checks">How each bank is rechecked</h3>
 <p>We check every red and amber bank daily, for up to 60 days after its service went off:</p>
 <ol><li>We look for a new statement from the bank, its supplier or a regulator, and for recent news reports.</li>
@@ -150,7 +153,7 @@ ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "descrip
 def within(n):
     c = today - dt.timedelta(days=n - 1)
     r = [e for e in counted if D(e["since"]) >= c]
-    b, k = len({e["name"] for e in r}), len({e["country"] for e in r})
+    b, k = len({e["name"] for e in r}), len({e["country"] for e in r if not e.get("region")})
     if not r:
         return "None so far." if n == 1 else "No banks."
     return f"{b} bank{'' if b == 1 else 's'} in {k} {'country' if k == 1 else 'countries'}."
