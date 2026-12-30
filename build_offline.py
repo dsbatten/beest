@@ -93,11 +93,21 @@ style = ('<style>.dot{display:inline-block;width:12px;height:12px;border-radius:
 tabs = ('  <p class="tabs"><a href="/banks-hacked">Banks hacked</a><b>Banks offline</b><a href="/kyc-data-breaches">KYC data breaches</a></p>\n')
 stats = [(countries, "countries"), (f"{days(total)}-{days(total_hi)}", "days offline"), (f"{still}-{still_hi}", "banks still offline")]
 # Bitcoin's last interruption ended when the split chain rejoined at block 225454, 2013-03-12 06:19:32 UTC (block timestamp, mempool.space).
-# The figure is written at build time and brought up to the hour in the visitor's browser.
+# The time is written at build time and brought up to date in the visitor's browser.
 BTC_UP = dt.datetime(2013, 3, 12, 6, 19, 32, tzinfo=dt.timezone.utc)
-btc_hours = int((dt.datetime.now(dt.timezone.utc) - BTC_UP).total_seconds() // 3600)
-btcline = (f'  <p class="btcline">Bitcoin network: running continuously for <b id="btc-hours">{btc_hours:,}</b> hours</p>\n'
-           '  <script>(function(){var e=document.getElementById("btc-hours"),s=Date.UTC(2013,2,12,6,19,32);function u(){e.textContent=Math.floor((Date.now()-s)/36e5).toLocaleString("en-US")}u();setInterval(u,60000)})();</script>\n')
+def ago(a, b):
+    """years, months and days from date a to date b"""
+    m = (b.year - a.year) * 12 + b.month - a.month - (b.day < a.day)
+    y, k = divmod(a.month - 1 + m, 12)
+    anchor = dt.date(a.year + y, k + 1, a.day)   # a.day is the 12th, so it exists in every month
+    one = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
+    return f"{one(m // 12, 'year')} {one(m % 12, 'month')} {one((b - anchor).days, 'day')}"
+
+
+btcline = (f'  <p class="btcline">Bitcoin network last outage: <b id="btc-ago">{ago(BTC_UP.date(), dt.datetime.now(dt.timezone.utc).date())}</b> ago</p>\n'
+           '  <script>(function(){var e=document.getElementById("btc-ago"),n=new Date(),Y=n.getUTCFullYear(),M=n.getUTCMonth(),d=n.getUTCDate();'
+           'var m=(Y-2013)*12+M-2-(d<12?1:0),a=Date.UTC(2013,2+m,12),D=Math.floor((Date.UTC(Y,M,d)-a)/864e5);'
+           'function o(x,w){return x+" "+w+(x===1?"":"s")}e.textContent=o(Math.floor(m/12),"year")+" "+o(m%12,"month")+" "+o(D,"day")})();</script>\n')
 header = (style + tabs + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
           + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
           + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
@@ -129,7 +139,7 @@ method = f'''<section class="method" id="methodology">
 {li(["<b>Back online:</b> the whole days between the day the service went off and the day it came back. Where a report gives the length in hours, we use that.",
      "<b>Still offline:</b> the whole days from the day the service went off to today. The figure rises each day.",
      "<b>Status uncertain:</b> a range. The low figure runs to the last day a source confirmed the service was off. The high figure runs to today, in case it is still off.",
-     "<b>The Bitcoin network:</b> the hours since March 12, 2013 at 06:19 UTC, when its last interruption ended. The network has had two interruptions since it began in January 2009: 8 hours 27 minutes in August 2010, and 6 hours 20 minutes in March 2013.",
+     "<b>The Bitcoin network:</b> the time since March 12, 2013, when its last outage ended. The network has had two outages since it began in January 2009: 8 hours 27 minutes in August 2010, and 6 hours 20 minutes in March 2013.",
      "<b>Overnight stops:</b> where a report says only that a service was off overnight, we count 8 hours.",
      "<b>The totals</b> are ranges for the same reason. The low figure counts each amber bank to its last confirmed day and treats it as back. The high figure counts it as still offline today. A bank with two stops is counted once in the number of banks, and both stops count toward the days."])}
 <h3 id="checks">How each bank is rechecked</h3>
