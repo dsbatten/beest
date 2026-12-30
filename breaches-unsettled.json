@@ -224,5 +224,17 @@
   "via": "a supplier",
   "unsettled_since": "2026-12-29",
   "last_checked": "2026-12-30"
+ },
+ {
+  "name": "Nagelmackers",
+  "country": "Belgium",
+  "disclosed": "2026-12-28",
+  "records": null,
+  "what": "Two servers affected by a cyber incident; the bank has not said whether anyone got in",
+  "source": "https://belgiumcloud.com/2026/12/30/nagelmackers-verscherpt-zijn-beveiligingsmaatregelen-en-bereidt-het-geleidelijke-herstel-van-zijn-dienstverlening-voor/",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30"
  }
 ]

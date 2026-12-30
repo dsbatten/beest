@@ -93,7 +93,7 @@
   "service": "Website and app",
   "since": "2026-12-28",
   "since_approx": true,
-  "source": "https://www.lalibre.be/economie/entreprises-startup/2026/12/28/les-banques-face-aux-cyberattaques-cest-une-menace-serieuse-2O6I2YE66NEHZLPKOPG5OBVQ5A/",
+  "source": "https://whtc.com/2026/12/30/belgian-and-dutch-banks-continue-to-limit-services-due-to-cyber-threats/",
   "status": "offline",
   "note": "Precaution; no attack reported",
   "last_report": "2026-12-30"
@@ -319,22 +319,70 @@
  {
   "name": "Ayvens Bank",
   "country": "Netherlands",
-  "service": "Customer logins",
+  "service": "Savings app",
   "since": "2026-12-28",
   "since_approx": false,
-  "source": "https://www.dutchitchannel.nl/news/768431/enkele-banken-digitaal-onbereikbaar-door-cyberincidenten",
-  "status": "uncertain",
-  "last_report": "2026-12-29"
+  "source": "https://financieel-management.nl/artikel/ayvens-bank-heropent-spaaromgeving-na-cyberdreiging/",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Website logins back since Dec 29"
  },
  {
   "name": "Nagelmackers",
   "country": "Belgium",
-  "service": "Website and app",
+  "service": "Online banking, app and website",
   "since": "2026-12-28",
   "since_approx": true,
-  "source": "https://www.lalibre.be/economie/entreprises-startup/2026/12/28/les-banques-face-aux-cyberattaques-cest-une-menace-serieuse-2O6I2YE66NEHZLPKOPG5OBVQ5A/",
-  "status": "uncertain",
-  "last_report": "2026-12-28",
-  "note": "Precaution"
+  "source": "https://belgiumcloud.com/2026/12/30/nagelmackers-verscherpt-zijn-beveiligingsmaatregelen-en-bereidt-het-geleidelijke-herstel-van-zijn-dienstverlening-voor/",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Cyber incident on two servers; bank reports no customer data leak"
+ },
+ {
+  "name": "NIBC",
+  "country": "Netherlands",
+  "service": "Savings accounts online",
+  "since": "2026-12-29",
+  "since_approx": false,
+  "source": "https://whtc.com/2026/12/30/belgian-and-dutch-banks-continue-to-limit-services-due-to-cyber-threats/",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Briefly back on the afternoon of Dec 29"
+ },
+ {
+  "name": "Beobank",
+  "country": "Belgium",
+  "service": "Instant payments",
+  "since": "2026-12-24",
+  "since_approx": false,
+  "source": "https://www.dutchitchannel.nl/news/768476/drie-belgische-banken-beperken-digitale-diensten-door-cyberdreiging",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Second stop announced: Dec 31, 6 pm to Jan 4, 9 am"
+ },
+ {
+  "name": "Bank Delen",
+  "country": "Belgium",
+  "service": "Website and app",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.brusselstimes.com/2464271/belgian-banks-disable-apps-overnight-as-cyber-threat-rises",
+  "status": "back",
+  "back": "2026-12-26",
+  "hours": 8,
+  "hours_basis": "overnight",
+  "note": "Off from 10 pm to 6 am over several nights; one night counted"
+ },
+ {
+  "name": "Bank Van Breda",
+  "country": "Belgium",
+  "service": "Parts of website and app",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.brusselstimes.com/2464271/belgian-banks-disable-apps-overnight-as-cyber-threat-rises",
+  "status": "back",
+  "back": "2026-12-26",
+  "length_unknown": true,
+  "note": "Overnight limits; bank has not said which services or for how long"
  }
 ]
