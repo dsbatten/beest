@@ -378,9 +378,12 @@ def page(kind, entries, today, checked, whole=False):
         def within(n):
             c = (today - dt.timedelta(days=n - 1)).isoformat()
             r = [e for e in flagged if start(e) >= c]
-            return f"{names(r)} {unit} in {places(r)} countries."
-        pairs = [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30, DAYS)]
-        qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(pairs[:2]))
+            if not r:
+                return "None so far." if n == 1 else f"No {unit}."
+            one = unit[:-1] if unit == "banks" else "company"
+            return f"{names(r)} {one if names(r) == 1 else unit} in {places(r)} {'country' if places(r) == 1 else 'countries'}."
+        pairs = [(f"{ask} today?", within(1))] + [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30, DAYS)]   # today, 7 days, 30 days, in that order
+        qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(pairs[:3]))
         faq = {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
         faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
