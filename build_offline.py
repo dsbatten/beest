@@ -90,7 +90,6 @@ url = "https://batcoinz.com/banks-offline"
 style = ('<style>.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}.dot.offline{background:#C0392B}.dot.uncertain{background:#E0A526}.dot.back{background:#2E8B57}'
          '.vh{position:absolute;left:-9999px}td.st{width:22px;text-align:center}.dotkey{margin:10px 0 0;font-size:.92em}.dotkey span.dot{margin:0 6px 0 16px}.dotkey span.dot:first-child{margin-left:0}'
          '</style>\n')
-tabs = B.tabs("offline")
 stats = [(countries, "countries"), (f"{days(total)}-{days(total_hi)}", "days offline"), (f"{still}-{still_hi}", "banks still offline")]
 # Bitcoin's last interruption ended when the split chain rejoined at block 225454, 2013-03-12 06:19:32 UTC (block timestamp, mempool.space).
 # The time is written at build time and brought up to date in the visitor's browser.
@@ -108,7 +107,7 @@ btcline = (f'  <p class="btcline">Bitcoin network last outage: <b id="btc-ago">{
            '  <script>(function(){var e=document.getElementById("btc-ago"),n=new Date(),Y=n.getUTCFullYear(),M=n.getUTCMonth(),d=n.getUTCDate();'
            'var m=(Y-2013)*12+M-2-(d<12?1:0),a=Date.UTC(2013,2+m,12),D=Math.floor((Date.UTC(Y,M,d)-a)/864e5);'
            'function o(x,w){return x+" "+w+(x===1?"":"s")}e.textContent=o(Math.floor(m/12),"year")+" "+o(m%12,"month")+" "+o(D,"day")})();</script>\n')
-header = (style + tabs + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
+header = (style + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
           + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
           + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
           + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n'

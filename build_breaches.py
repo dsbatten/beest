@@ -205,12 +205,6 @@ ARTICLES = {  # the article offered under each table: (address, title, live from
 }
 
 
-def tabs(kind):
-    """The three daily tables, with the one being shown marked. build_offline.py uses it too."""
-    t = [("banks", "/banks-hacked", "Banks hacked"), ("offline", "/banks-offline", "Banks offline"), ("kyc", "/kyc-data-breaches", "KYC data breaches")]
-    return '  <p class="tabs">' + "".join(f"<b>{n}</b>" if k == kind else f'<a href="https://batcoinz.com{u}">{n}</a>' for k, u, n in t) + "</p>\n"
-
-
 def article(kind):
     """The article offered on a table page. The banks page switches to the bank hacks article once it is live."""
     utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
@@ -408,7 +402,7 @@ def page(kind, entries, today, checked, whole=False):
     hacked = (2010, 8, 15)
     years = today.year - hacked[0] - ((today.month, today.day) < hacked[1:])
     btc = (f'  <p class="btcline">Bitcoin network: last hacked <b>{years} years</b> ago</p>\n' if kind == "banks" and not whole else "")
-    header = ("" if whole else tabs(kind)) + f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + btc + related
+    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + source + btc + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
