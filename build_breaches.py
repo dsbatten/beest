@@ -14,6 +14,16 @@ breaches.json, one entry per bank or company per incident:
                         confirmed whether this bank lost money. Shown as "Being verified"; not counted as a bank that had money taken
   The name links to the source. Rows run newest first; within a day, entries with a figure come first.
   group: entries sharing one records figure; it is counted once
+  hack (every bank entry added from December 30, 2026): how the entry passes the banks-table test, written down BEFORE it is added:
+      basis: "records exposed" | "money taken" | "access stated"     by: who says so (the bank, its supplier, a regulator, a court)
+      words: what that source says, in its own terms, put into English
+    The test: someone got into the bank's systems, or a supplier's, without permission. A source that only says "cyber incident",
+    "security incident" or that data was "affected", without saying anyone got in or that data was taken, exposed or accessed,
+    does NOT pass: the entry goes in breaches-unsettled.json. The build refuses a new bank entry without this field.
+  kyc_test (every KYC entry added from December 30, 2026): how the entry passes the KYC-table test:
+      covered: why the company counts (it must identify customers by law, or it runs those checks or holds those files for companies that do)
+      ids: which identifier was exposed with the name (ID number, birth date or ID document)     by: who confirmed it
+    The build refuses a new KYC entry without this field. Reports sent through the form, lists from search engines and trackers are leads only.
 kyc-evidence-checked.txt holds the date of the last monthly search for evidence that KYC prevents crime (log: kyc-evidence-log.md).
 breaches-checked.txt holds the date the news and the outside trackers were last searched.
 """
@@ -70,9 +80,41 @@ def records(rows):
     return total + sum(groups.values())
 
 
+GATE_FROM = "2026-12-30"   # entries first seen from this day must say how they pass the test (see the notes at the top)
+ACCESS_WORDS = ("access", "exposed", "stolen", "stole", "taken", "took", "leak", "download", "copied", "published", "exfiltrat", "extract",
+                "intru", "broke in", "breach", "ransomware", "hack", "withdr", "transferred", "theft", "compromis", "obtained", "viewed")
+
+
+def first_seen(path):
+    try:
+        return json.load(open(path, encoding="utf-8")).get("first_seen", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def gate(e, banks_seen, kyc_seen):
+    """Refuses a new entry that does not say how it passes the definition. Older entries are not checked."""
+    key = f'{e["name"]}|{e["disclosed"]}'
+    if e.get("bank") and banks_seen.get(key, GATE_FROM) >= GATE_FROM:
+        h = e.get("hack") or {}
+        why = ("A new bank entry needs \"hack\": {\"basis\", \"by\", \"words\"}. Hacked means someone got in without permission. "
+               "If the source only says cyber incident, or that data was affected, the entry belongs in breaches-unsettled.json.")
+        assert h.get("basis") in ("records exposed", "money taken", "access stated") and h.get("by") and h.get("words"), f'{e["name"]}: {why}'
+        assert any(w in h["words"].lower() for w in ACCESS_WORDS), f'{e["name"]}: the source words do not say anyone got in or took data. {why}'
+        assert h["basis"] != "money taken" or e.get("usd") or e.get("usd_unknown"), f'{e["name"]}: basis is money taken, so usd or usd_unknown is needed'
+        assert h["basis"] != "records exposed" or not e.get("no_data"), f'{e["name"]}: basis is records exposed, so no_data cannot be true'
+    if e.get("kyc") and kyc_seen.get(key, GATE_FROM) >= GATE_FROM:
+        k = e.get("kyc_test") or {}
+        assert k.get("covered") and k.get("ids") and k.get("by"), (
+            f'{e["name"]}: a new KYC entry needs "kyc_test": {{"covered", "ids", "by"}}: why the company must identify customers '
+            "(or runs those checks), which identifier was exposed with the name, and who confirmed it.")
+
+
 def check(entries):
     seen = set()
+    banks_seen, kyc_seen = first_seen("banks-history.json"), first_seen("kyc-history.json")
     for e in entries:
+        gate(e, banks_seen, kyc_seen)
         assert re.fullmatch(r"20\d\d-\d\d(-\d\d)?", e["disclosed"]), e
         assert e["source"].startswith("https://") or e["source"].startswith("http://"), e
         assert e["records"] is None or (isinstance(e["records"], int) and e["records"] > 0), e

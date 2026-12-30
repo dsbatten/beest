@@ -942,7 +942,14 @@
   "what": "Copies and photos of ID documents",
   "source": "https://www.welingelichtekringen.nl/economie/saxo-bank-waarschuwt-voor-phishing-na-datalek-bij-externe-partij",
   "bank": true,
-  "via": "AU10TIX"
+  "via": "AU10TIX",
+  "kyc": true,
+  "sector": "Bank",
+  "kyc_test": {
+   "covered": "Bank; the files were held by its ID-check supplier AU10TIX",
+   "ids": "copies of ID documents, selfies and Dutch national ID numbers",
+   "by": "Saxo Bank's notice to customers of December 11, 2026, which says they may have been viewed and downloaded"
+  }
  },
  {
   "name": "Andbank",
@@ -2079,5 +2086,52 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank"
+ },
+ {
+  "name": "Singapore Pools",
+  "country": "Singapore",
+  "disclosed": "2026-12-29",
+  "records": 494000,
+  "what": "Names, national ID numbers, birth dates and addresses",
+  "source": "https://mustsharenews.com/singapore-pools-data-breach/",
+  "kyc": true,
+  "sector": "Gambling operator",
+  "kyc_test": {
+   "covered": "Licensed gambling operator; the breached Customer Onboarding Module verifies customers' identities before an account is opened or reactivated",
+   "ids": "identification numbers and dates of birth, plus about 500 supporting documents",
+   "by": "Singapore Pools statement of December 29, 2026, which says it stopped the unauthorised access"
+  }
+ },
+ {
+  "name": "Payoneer",
+  "country": "US",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Copies of ID documents and selfies",
+  "source": "https://frenchbreaches.com/en/blog/payoneer-au10tix-hack-data-breach-identity",
+  "kyc": true,
+  "sector": "Payments",
+  "via": "AU10TIX",
+  "kyc_test": {
+   "covered": "Payments company that must identify its customers; the files were held by its ID-check supplier AU10TIX",
+   "ids": "copies of identity documents and selfies",
+   "by": "Payoneer Europe Limited's notice to customers, as reported by FrenchBreaches and repeated by Biometric Update; the notice itself was not seen"
+  }
+ },
+ {
+  "name": "CoinTrade (Mercury)",
+  "country": "Japan",
+  "disclosed": "2026-12-10",
+  "records": 3553,
+  "what": "Names, birth dates, ID document numbers, wallet addresses",
+  "source": "https://www.tokenpost.com/news/technology/73104",
+  "kyc": true,
+  "sector": "Crypto exchange",
+  "via": "Sygna Gate",
+  "kyc_test": {
+   "covered": "Registered crypto exchange that must identify customers and pass their details on with transfers (Travel Rule); the data was held by its Travel Rule supplier",
+   "ids": "dates of birth and identification-document numbers",
+   "by": "Mercury, the exchange's operator, which said unauthorized access to Sygna Gate exposed the data; the 3,553 people include customers of other exchanges"
+  }
  }
 ]
