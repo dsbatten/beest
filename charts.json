@@ -1,5 +1,26 @@
 [
  {
+  "title": "Price calculator",
+  "file": "https://batcoinz.com/qasom/",
+  "icon": "chart",
+  "section": "Quantum and AI",
+  "description": "Calculate the impact of quantum and AI theft on Bitcoin's price with your own inputs"
+ },
+ {
+  "title": "Banks Hacked",
+  "file": "banks-hacked.html",
+  "icon": "institute",
+  "section": "Banks and KYC",
+  "description": "Banks that disclosed a cyberattack or data breach in the last 60 days"
+ },
+ {
+  "title": "KYC Breaches",
+  "file": "kyc-breaches.html",
+  "icon": "person",
+  "section": "Banks and KYC",
+  "description": "Companies that check customers' IDs and disclosed a data breach in the last 60 days"
+ },
+ {
   "title": "Sustainable",
   "file": "index.html",
   "icon": "leaf",
@@ -34,26 +55,5 @@
   "file": "methodology.html",
   "icon": "doc",
   "description": "Every input, calculation and assumption, with sources"
- },
- {
-  "title": "Banks Hacked",
-  "file": "banks-hacked.html",
-  "icon": "institute",
-  "section": "Bank and KYC security",
-  "description": "Banks that disclosed a cyberattack or data breach in the last 60 days"
- },
- {
-  "title": "KYC Data Breaches",
-  "file": "kyc-breaches.html",
-  "icon": "person",
-  "section": "Bank and KYC security",
-  "description": "Companies that check customers' IDs and disclosed a data breach in the last 60 days"
- },
- {
-  "title": "Price calculator",
-  "file": "https://batcoinz.com/qasom/",
-  "icon": "chart",
-  "section": "Quantum and AI theft",
-  "description": "Calculate the impact of quantum and AI theft on Bitcoin's price with your own inputs"
  }
 ]
