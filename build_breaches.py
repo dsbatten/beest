@@ -374,7 +374,7 @@ def page(kind, entries, today, checked, whole=False):
     qa = faqld = ""
     if not whole:
         unit = "banks" if kind == "banks" else "companies"
-        ask = "How many banks were hacked" if kind == "banks" else "How many KYC data breaches were disclosed"
+        ask = "How many bank hacks were disclosed" if kind == "banks" else "How many KYC data breaches were disclosed"
         def within(n):
             c = (today - dt.timedelta(days=n - 1)).isoformat()
             r = [e for e in flagged if start(e) >= c]
