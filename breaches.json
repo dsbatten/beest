@@ -2220,6 +2220,11 @@
    "basis": "records exposed",
    "by": "the bank, in its press release of December 30 and its letters to customers, as reported by Nacionale, IT Finanzmagazin and Android Digital",
    "words": "a cyberattack through a third-party provider; personal data of a limited number of customers exposed: name, birth date, sex, postal address, phone and email"
+  },
+  "kyc_test": {
+   "covered": "a German bank: must identify customers under the Money Laundering Act (GwG)",
+   "ids": "name with birth date",
+   "by": "the bank, in its letters to customers, as reported by IT Finanzmagazin and Android Digital"
   }
  }
 ]
