@@ -14,15 +14,15 @@
   var here = location.pathname.split("/").pop() || "index.html";
   // On batcoinz.com the two tables sit at the top level (batcoinz.com/kyc-data-breaches, batcoinz.com/banks-hacked), and
   // everything else (the charts, this script, charts.json, builds.json) is in /beest/. On beest.batcoinz.com all of it is in one folder.
-  var SHORT = { "kyc-data-breaches": "kyc-breaches.html", "kyc-breaches": "kyc-breaches.html", "banks-hacked": "banks-hacked.html" };
+  var SHORT = { "kyc-data-breaches": "kyc-breaches.html", "kyc-breaches": "kyc-breaches.html", "banks-hacked": "banks-hacked.html", "banks-offline": "banks-offline.html" };
   if (SHORT[here]) here = SHORT[here];
   var MAIN = location.hostname === "batcoinz.com", BASE = MAIN ? "/beest/" : "";
-  var TOP = { "kyc-breaches.html": "/kyc-data-breaches", "banks-hacked.html": "/banks-hacked" };
+  var TOP = { "kyc-breaches.html": "/kyc-data-breaches", "banks-hacked.html": "/banks-hacked", "banks-offline.html": "/banks-offline" };
   // The two daily tables: make sure the visitor is looking at the current version. batcoinz.com/beest/ sits behind
   // a cache that can hand out an old copy of a page for hours. Each built page carries a short fingerprint in
   // <meta name="beest-build">, and builds.json lists the current fingerprint of each page. If they differ (or the
   // page is too old to carry one), load the current page once, at an address the cache has not stored (?v=...).
-  if (/^(banks-hacked|kyc-breaches)\.html$/.test(here)) {
+  if (/^(banks-hacked|banks-offline|kyc-breaches)\.html$/.test(here)) {
     fetch(BASE + "builds.json?t=" + Math.floor(Date.now() / 60000)).then(function (r) { return r.json(); }).then(function (b) {
       var want = b[here], meta = document.querySelector('meta[name="beest-build"]');
       var seen = new URLSearchParams(location.search).get("v");

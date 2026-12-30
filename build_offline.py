@@ -1,0 +1,176 @@
+# "Banks offline" table, built to the same conventions as banks-hacked.html and kyc-breaches.html.
+# Run after build_breaches.py:  python3 build_offline.py
+# Reads banks-offline.json (beside this script) and breaches-template.html (the shared template), writes banks-offline.html beside this script.
+#
+# banks-offline.json, one entry per bank and incident:
+#   name, country, service: what was shut      source: a page that says so (the bank's name links to it)
+#   since: the day the service went offline (YYYY-MM-DD)      since_approx: true when the source only shows it was off by that day
+#   status: "offline" (confirmed still off within the last 3 days) | "back" (the bank or a report says it is back) | "uncertain"
+#   back: the day it came back (status "back")      last_report: the last day a source confirmed it was off (status "offline" or "uncertain")
+#   An "offline" entry whose last_report is more than 3 days old is shown as uncertain: the build does this by itself.
+#   hours: used in place of the day count when a report gives hours, or 8 when it says only "overnight"
+#   length_unknown: true when no source gives the length; the bank is listed and not counted
+# Counting rule: a bank counts when its service was off for at least 4 hours.
+#   back: whole days between the two dates x 24 (or "hours")      offline: whole days from "since" to today x 24, and counting
+#   uncertain: whole days from "since" to "last_report" x 24, shown as "at least"
+import json, os, sys, datetime as dt, hashlib
+sys.path.insert(0, os.getcwd())
+import build_breaches as B
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+esc, day = B.esc, B.day
+MIN_HOURS = 4
+OG_BG = "#12324A"   # the share image: its own color, so the three tables can be told apart in a feed
+today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6)).date()
+D = dt.date.fromisoformat
+
+
+def hours(e):
+    """(hours counted, still counting?) for one entry; None when the length is not reported"""
+    if e.get("length_unknown"):
+        return None
+    if "hours" in e:
+        return e["hours"]
+    end = {"back": lambda: D(e["back"]), "offline": lambda: today, "uncertain": lambda: D(e["last_report"])}[e["status"]]()
+    return max((end - D(e["since"])).days, 0) * 24
+
+
+data = json.load(open(os.path.join(HERE, "banks-offline.json"), encoding="utf-8"))
+cut = today - dt.timedelta(days=B.DAYS - 1)
+rows = [e for e in data if D(e["since"]) >= cut]
+for e in rows:
+    if e["status"] == "offline" and (today - D(e["last_report"])).days > 3:
+        e["status"] = "uncertain"
+    e["h"] = hours(e)
+    # an amber row could still be offline: its high figure runs to today
+    e["hi"] = (today - D(e["since"])).days * 24 if e["status"] == "uncertain" and not e.get("length_unknown") else e["h"]
+counted = [e for e in rows if e["h"] is not None and e["h"] >= MIN_HOURS]
+order = {"offline": 0, "uncertain": 1, "back": 2}
+rows.sort(key=lambda e: (order[e["status"]], -(e["h"] or 0)))
+banks = len({e["name"] for e in counted})
+countries = len({e["country"] for e in counted})
+total = sum(e["h"] for e in counted)
+total_hi = sum(e["hi"] for e in counted)
+still = len({e["name"] for e in counted if e["status"] == "offline"})
+still_hi = len({e["name"] for e in counted if e["status"] in ("offline", "uncertain")})
+days = lambda h: f"{round(h / 24):,}"
+
+LABEL = {"offline": "Still offline", "back": "Back online", "uncertain": "Status uncertain"}
+
+
+def span(h):
+    """days once a stop reaches a day, hours below that"""
+    return f"{h // 24} day{'s' if h // 24 != 1 else ''}" if h >= 24 else f"{h} hrs"
+
+
+def length(e):
+    if e["status"] == "uncertain" and e["hi"]:
+        lo, hi = (e["h"] or 0) // 24, e["hi"] // 24
+        return f"<b>{lo}-{hi} days</b>" if lo else f"Up to <b>{hi} days</b>"
+    if not e["h"]:
+        return "Not reported"
+    return f"<b>{span(e['h'])}</b>" + (" and counting" if e["status"] == "offline" else "")
+
+
+def row(n, e):
+    since = ("By " if e.get("since_approx") else "") + day(e["since"])
+    back = day(e["back"]) if e["status"] == "back" else ("–" if e["status"] == "offline" else "Not confirmed")
+    cells = [f'<td class="st" data-s="{order[e["status"]]}"><span class="dot {e["status"]}" title="{LABEL[e["status"]]}"></span><span class="vh">{LABEL[e["status"]]}</span></td>',
+             f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a></th>', f'<td>{esc(e["country"])}</td>',
+             f'<td class="d" data-s="{e["since"]}"><time datetime="{e["since"]}">{since}</time></td>',
+             f'<td data-s="{e.get("back", "")}">{back}</td>', f'<td data-s="{-1 if e["h"] is None else e["h"]}">{length(e)}</td>', f'<td>{esc(e["service"])}</td>']
+    return (f'<tr class="more">' if n >= B.SHORT else "<tr>") + "".join(cells) + "</tr>"
+
+
+title = f"Banks offline in 2026: {banks} banks in {countries} countries in the last {B.DAYS} days"
+h1 = f"Banks offline in the last {B.DAYS} days"
+desc = (f"{banks} banks in {countries} countries took online banking, an app or another service offline for at least {MIN_HOURS} hours in the last {B.DAYS} days, "
+        f"after a cyberattack or as a precaution against one. Updated daily, with a source for each bank.")
+url = "https://batcoinz.com/banks-offline"
+style = ('<style>.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}.dot.offline{background:#C0392B}.dot.uncertain{background:#E0A526}.dot.back{background:#2E8B57}'
+         '.vh{position:absolute;left:-9999px}td.st{width:22px;text-align:center}.dotkey{margin:10px 0 0;font-size:.92em}.dotkey span.dot{margin:0 6px 0 16px}.dotkey span.dot:first-child{margin-left:0}'
+         '.tabs{margin:18px 0 10px;font-size:.95em;text-align:center}.tabs a,.tabs b{display:inline-block;padding:5px 12px;border:1px solid #C9D0D5;border-radius:4px;margin-right:6px;text-decoration:none}.tabs b{background:#fff;color:#0B1A33;border-color:#fff}</style>\n')
+tabs = ('  <p class="tabs"><a href="/banks-hacked">Banks hacked</a><b>Banks offline</b><a href="/kyc-data-breaches">KYC data breaches</a></p>\n')
+stats = [(countries, "countries"), (f"{days(total)}-{days(total_hi)}", "days offline"), (f"{still}-{still_hi}", "banks still offline")]
+# Bitcoin's last interruption ended when the split chain rejoined at block 225454, 2013-03-12 06:19:32 UTC (block timestamp, mempool.space).
+# The figure is written at build time and brought up to the hour in the visitor's browser.
+BTC_UP = dt.datetime(2013, 3, 12, 6, 19, 32, tzinfo=dt.timezone.utc)
+btc_hours = int((dt.datetime.now(dt.timezone.utc) - BTC_UP).total_seconds() // 3600)
+btcline = (f'  <p class="btcline">Bitcoin network: running continuously for <b id="btc-hours">{btc_hours:,}</b> hours</p>\n'
+           '  <script>(function(){var e=document.getElementById("btc-hours"),s=Date.UTC(2013,2,12,6,19,32);function u(){e.textContent=Math.floor((Date.now()-s)/36e5).toLocaleString("en-US")}u();setInterval(u,60000)})();</script>\n')
+header = (style + tabs + f'  <div class="big banks"><span class="bigwrap">{banks}</span></div>\n'
+          + '  <div class="stats">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats) + '</div>\n'
+          + '  <div class="source"><a href="#methodology">Methodology</a> <span class="sep">|</span> <b>updated:</b> ' + day(today.isoformat(), True)
+          + ' <span class="sep">|</span> <a href="https://batcoinz.com/">batcoinz.com</a></div>\n'
+          + btcline
+          + '  <p class="dotkey"><span class="dot offline"></span>Still offline<span class="dot uncertain"></span>Status uncertain<span class="dot back"></span>Back online</p>\n')
+head = ["", "Bank", "Country", "Offline since", "Back online", "Time offline", "What was shut"]
+sorts = {"": ' data-num="n"', "Offline since": ' data-num="d"', "Back online": ' data-num="d"', "Time offline": ' data-num="n"'}
+li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+unknown = [e["name"] for e in rows if not e["h"]]
+method = f'''<section class="method" id="methodology">
+<h2>Methodology</h2>
+<p><b>Confirmed by:</b> the bank, its supplier, a regulator or a news report.</p>
+<h3>How the table is built</h3>
+<p>Every day, we search news reports in several languages and notices from banks, their suppliers and regulators. We add a bank when all three of these are true:</p>
+{li(["It took a customer service offline: online banking, an app, a website, cards, transfers or cash machines.",
+     "It did so after a cyberattack, a suspected cyberattack, or as a precaution against one. The bank, its supplier, a regulator or a news report quoting one of them has said so.",
+     f"The service was off for at least {MIN_HOURS} hours."])}
+<h3 id="offline">What we leave out</h3>
+{li(["<b>Outages with no cyber cause given.</b> Maintenance, faults and failed updates aren’t counted unless the bank later says an attack or a precaution was the reason.",
+     f"<b>Stops shorter than {MIN_HOURS} hours</b>, and stops whose length no source reports. " + (f"{len(unknown)} banks are listed with “Not reported” and aren’t in the totals." if unknown else ""),
+     "<b>Stops that have been announced and haven’t started.</b> A bank is added on the day the service goes off.",
+     "<b>A website alone.</b> A bank that takes down only its public website, while customers can still bank online, isn’t counted."])}
+<h3 id="status">What the three colors mean</h3>
+{li(["<b>Red, still offline:</b> a source from the last 3 days says the service is still off.",
+     "<b>Green, back online:</b> the bank or a news report says the service is back.",
+     "<b>Amber, status uncertain:</b> the last source we found says the service was off, that source is more than 3 days old, and we have found no report that it is back."])}
+<h3 id="time">How the time offline is counted</h3>
+{li(["<b>Back online:</b> the whole days between the day the service went off and the day it came back. Where a report gives the length in hours, we use that.",
+     "<b>Still offline:</b> the whole days from the day the service went off to today. The figure rises each day.",
+     "<b>Status uncertain:</b> a range. The low figure runs to the last day a source confirmed the service was off. The high figure runs to today, in case it is still off.",
+     "<b>The Bitcoin network:</b> the hours since March 12, 2013 at 06:19 UTC, when its last interruption ended. The network has had two interruptions since it began in January 2009: 8 hours 27 minutes in August 2010, and 6 hours 20 minutes in March 2013.",
+     "<b>Overnight stops:</b> where a report says only that a service was off overnight, we count 8 hours.",
+     "<b>The totals</b> are ranges for the same reason. The low figure counts each amber bank to its last confirmed day and treats it as back. The high figure counts it as still offline today. A bank with two stops is counted once in the number of banks, and both stops count toward the days."])}
+<h3 id="checks">How each bank is rechecked</h3>
+<ol><li>Every day, we look for a statement from each bank marked red or amber: its own notice, its supplier’s, a regulator’s, or a news report.</li>
+<li>If the bank is back, we record the day and the row turns green. If a new source says it is still off, the row stays or turns red.</li>
+<li>A red row with no new source for 3 days turns amber. An amber row is rechecked daily for 60 days after the service went off.</li>
+<li>A bank on this table that turns out to have been hacked is also added to the <a href="/banks-hacked">banks hacked</a> table. The two tables measure different things, and a bank can be in both.</li></ol>
+</section>'''
+foot = ""
+ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten"}, "dateModified": today.isoformat()}
+def within(n):
+    c = today - dt.timedelta(days=n - 1)
+    r = [e for e in counted if D(e["since"]) >= c]
+    b, k = len({e["name"] for e in r}), len({e["country"] for e in r})
+    if not r:
+        return "None so far." if n == 1 else "No banks."
+    return f"{b} bank{'' if b == 1 else 's'} in {k} {'country' if k == 1 else 'countries'}."
+
+
+ask = "How many banks took a service offline"
+qa_pairs = [(f"{ask} today?", within(1))] + [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30)]   # today, 7 days, 30 days, in that order
+qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(qa_pairs))
+s = open("breaches-template.html", encoding="utf-8").read()
+rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": "",
+       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}", "ALT": esc(title), "NEXT": "",
+       "SHOWALL": (f'<p class="showall"><button type="button">Show all {len(rows)} banks</button></p>' if len(rows) > B.SHORT else ""),
+       "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{sorts.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)),
+       "ROWS": "\n".join(row(n, e) for n, e in enumerate(rows)), "FOOT": foot, "TOP": "", "METHOD": method, "NOTE": "", "KIND": "banks"}
+for k, v in rep.items():
+    s = s.replace("{{" + k + "}}", str(v))
+navv = hashlib.sha1(open("nav.js", "rb").read()).hexdigest()[:10]
+s = s.replace('<script src="nav.js"></script>', f'<script src="{B.BASE}nav.js?v={navv}"></script>')
+# Not offered to search engines until the list has been completed. Delete this line to release the page.
+s = s.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+build = hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
+s = s.replace("{{BUILD}}", build)
+builds = json.load(open("builds.json", encoding="utf-8"))
+builds["banks-offline.html"] = build
+json.dump(builds, open("builds.json", "w", encoding="utf-8"), indent=1, sort_keys=True)
+assert "{{" not in s
+open(os.path.join(HERE, "banks-offline.html"), "w", encoding="utf-8").write(s)
+import preview
+preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG)
+print(title, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| not reported", unknown)
