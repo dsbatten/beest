@@ -2204,5 +2204,22 @@
    "by": "Himachal Pradesh police and the bank's complaint, as reported by The Tribune",
    "words": "funds were stolen: 11 transfers from customers' accounts without consent, by hacking the HimPesa mobile banking app"
   }
+ },
+ {
+  "name": "Hanseatic Bank",
+  "country": "Germany",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Customers' names, birth dates and contact details",
+  "source": "https://www.nacionale.com/de/articles/wurde-hanseatic-bank-gehackt-cyberangriff-kundendaten-was-kunden-tun",
+  "bank": true,
+  "via": "a supplier",
+  "kyc": true,
+  "sector": "Bank",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its press release of December 30 and its letters to customers, as reported by Nacionale, IT Finanzmagazin and Android Digital",
+   "words": "a cyberattack through a third-party provider; personal data of a limited number of customers exposed: name, birth date, sex, postal address, phone and email"
+  }
  }
 ]
