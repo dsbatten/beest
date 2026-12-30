@@ -186,5 +186,17 @@
   "no_data": true,
   "unsettled_since": "2026-12-29",
   "last_checked": "2026-12-29"
+ },
+ {
+  "name": "Hanseatic Bank",
+  "country": "Germany",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Online banking and app shut; bank confirms a cyber incident affecting some customers' personal data, without saying an outside party accessed it",
+  "source": "https://www.hanseaticbank.de/informationen",
+  "bank": true,
+  "via": "a supplier",
+  "unsettled_since": "2026-12-29",
+  "last_checked": "2026-12-29"
  }
 ]

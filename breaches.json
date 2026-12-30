@@ -2079,15 +2079,5 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank"
- },
- {
-  "name": "Hanseatic Bank",
-  "country": "Germany",
-  "disclosed": "2026-12-29",
-  "records": null,
-  "what": "Online banking and app shut; some customers' personal data affected",
-  "source": "https://www.hanseaticbank.de/informationen",
-  "bank": true,
-  "via": "a supplier"
  }
 ]
