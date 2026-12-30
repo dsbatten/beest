@@ -126,26 +126,24 @@ method = f'''<section class="method" id="methodology">
      "It did so after a cyberattack, a suspected cyberattack, or as a precaution against one. The bank, its supplier, a regulator or a news report quoting one of them has said so.",
      f"The service was off for at least {MIN_HOURS} hours."])}
 <h3 id="offline">What we leave out</h3>
-{li(["<b>Outages with no cyber cause given.</b> Maintenance, faults and failed updates aren’t counted unless the bank later says an attack or a precaution was the reason.",
-     f"<b>Stops shorter than {MIN_HOURS} hours</b>, and stops whose length no source reports. " + (f"{len(unknown)} banks are listed with “Not reported” and aren’t in the totals." if unknown else ""),
-     "<b>Stops that have been announced and haven’t started.</b> A bank is added on the day the service goes off.",
-     "<b>A website alone.</b> A bank that takes down only its public website, while customers can still bank online, isn’t counted."])}
+<p>Banks also go offline for maintenance, faults and failed updates. We don’t count those outages unless the bank later says that an attack, or a precaution against one, was the reason. We also leave out a bank that takes down only its public website while customers can still bank online.</p>
+<p>When a bank announces a stop in advance, we add it on the day the service goes off. Stops shorter than {MIN_HOURS} hours aren’t counted.{f" For {len(unknown)} banks, nobody has reported how long the service was off. They are listed as “Not reported” and aren’t in the totals." if unknown else ""}</p>
 <h3 id="status">What the three colors mean</h3>
-{li(["<b>Red, still offline:</b> a source from the last 3 days says the service is still off.",
-     "<b>Green, back online:</b> the bank or a news report says the service is back.",
-     "<b>Amber, status uncertain:</b> the last source we found says the service was off, that source is more than 3 days old, and we have found no report that it is back."])}
+{li(["<b>Red:</b> still offline, confirmed within the last 3 days.",
+     "<b>Green:</b> back online, confirmed by the bank or a news report.",
+     "<b>Amber:</b> uncertain. The service was off when we last found a report, that report is more than 3 days old, and nobody has reported that it is back."])}
 <h3 id="time">How the time offline is counted</h3>
-{li(["<b>Back online:</b> the whole days between the day the service went off and the day it came back. Where a report gives the length in hours, we use that.",
-     "<b>Still offline:</b> the whole days from the day the service went off to today. The figure rises each day.",
-     "<b>Status uncertain:</b> a range. The low figure runs to the last day a source confirmed the service was off. The high figure runs to today, in case it is still off.",
-     "<b>The Bitcoin network:</b> the time since March 12, 2013, when its last outage ended. The network has had two outages since it began in January 2009: 8 hours 27 minutes in August 2010, and 6 hours 20 minutes in March 2013.",
-     "<b>Overnight stops:</b> where a report says only that a service was off overnight, we count 8 hours.",
-     "<b>The totals</b> are ranges for the same reason. The low figure counts each amber bank to its last confirmed day and treats it as back. The high figure counts it as still offline today. A bank with two stops is counted once in the number of banks, and both stops count toward the days."])}
+<p>For a bank that is back online, we count the whole days between the day the service went off and the day it came back. If the length was reported in hours, we use the hours. Some reports say only that a service was off overnight, and we count those as 8 hours. For a bank that is still offline, we count to today, so the figure rises each day.</p>
+<p>Amber banks have a range, because we don’t know whether the service is back. For example, if a service went off 12 days ago and was last confirmed off 5 days ago, we show 7-12 days.</p>
+<p>The totals at the top of the page are ranges for the same reason. The low figure treats every amber bank as back online since its last confirmed day, and the high figure treats it as still offline today. A bank that stopped a service twice is counted as one bank, and the days from both stops are added.</p>
 <h3 id="checks">How each bank is rechecked</h3>
-<ol><li>Every day, we look for a statement from each bank marked red or amber: its own notice, its supplier’s, a regulator’s, or a news report.</li>
-<li>If the bank is back, we record the day and the row turns green. If a new source says it is still off, the row stays or turns red.</li>
-<li>A red row with no new source for 3 days turns amber. An amber row is rechecked daily for 60 days after the service went off.</li>
-<li>A bank on this table that turns out to have been hacked is also added to the <a href="/banks-hacked">banks hacked</a> table. The two tables measure different things, and a bank can be in both.</li></ol>
+<p>We check every red and amber bank daily, for up to 60 days after its service went off:</p>
+<ol><li>We look for a new statement from the bank, its supplier or a regulator, and for recent news reports.</li>
+<li>If the service is back, we record the day and the row turns green. If it is confirmed as still off, the row stays red, or goes from amber back to red.</li>
+<li>If we find nothing new for 3 days, a red row turns amber.</li></ol>
+<p>Some of these banks turn out to have been hacked. When that is confirmed, we add the bank to the <a href="/banks-hacked">banks hacked</a> table as well, and it stays in this one.</p>
+<h3 id="bitcoin">The Bitcoin network</h3>
+<p>The Bitcoin network has had two outages since it began in January 2009. The first lasted 8 hours 27 minutes, in August 2010. The second lasted 6 hours 20 minutes and ended on March 12, 2013. The time at the top of the page is counted from that day.</p>
 </section>'''
 foot = ""
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten"}, "dateModified": today.isoformat()}
