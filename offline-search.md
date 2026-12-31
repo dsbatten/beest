@@ -49,4 +49,5 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - SBI Shinsei Bank (Japan): app off since Dec 18; the bank has not confirmed the link to SBI Neo Banking.
 - Bank Kalsel (Indonesia), Himalayan Bank (Nepal), City Union Bank (India), Caixa Económica da Misericórdia de Angra and Banco BAI Europa (Portugal), Sumeria and BNP Paribas Factor (France), Spot Money (South Africa), Timo (Vietnam), CU*Answers credit unions (US), Janata, Mercantile and NCC banks (Bangladesh): not checked.
 - Kyrgyzstan (Dec 14), Cambodia (Dec 24) and Ghana (late November): the central banks named no banks.
+- ICICI Bank (India): app and online banking down on Dec 31; customers saw a "DDoS attack detected" message; the bank has not given a cause. Found through instatus.com/now/categories/banking, an outage list that gives no causes. Sources: openthemagazine.com, dnaindia.com.
 - November 2026 is only partly searched.
