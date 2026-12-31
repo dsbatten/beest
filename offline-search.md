@@ -31,7 +31,10 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - InsingerGilissen (Netherlands): online payments suspended Dec 29 after "an irregularity" at its outside payment provider (rd.nl/a/insinger-gilissen-schort-onlinebetalingsverkeer-op-uit-voorzorg). No cyber reason given, so test (2) fails for now. Recheck daily.
 - NWB Bank (Netherlands): payment services on working days only since Dec 29, no incident of its own. Shorter hours alone, so out.
 - Beobank (Belgium): instant payments stop again Dec 31, 6 pm to Jan 4, 9 am. Banca Generali and other banks using CSE (Italy): second stop planned Dec 31 to Jan 4. Mizuho (Japan): planned New Year stop, not linked to an attack.
-- MCB Bank (Pakistan): paused access to a service on Dec 30; the State Bank of Pakistan warned the same day of more stops.
+- MCB Bank (Pakistan): paused app and internet banking on Dec 30 as a precaution (techjuice.pk); no hours reported, still off that evening. Add on Dec 31 once 4 hours are confirmed.
+- Pakistan, Dec 28-30: Bank Alfalah, Habib Metro, Easypaisa, JazzCash, UPaisa, Allied Bank: disruptions reported, cyber reason or length not confirmed per bank (pakobserver.net, profit.pakistantoday.com.pk).
+- Banca di Piacenza (Italy): named only as a CSE member. CSE serves 223 banks, so look for more names, and for a second stop from Dec 31.
+- Xchanging Italy break-in (Reuters, Dec 30): about 30 financial firms, most unnamed. Eurizon says fund-holding data was taken. For the hacked and KYC tables.
 - HPB and Erste (Croatia): off around Dec 25-28, "technical difficulties"; no cyber cause confirmed. Also OTP, Agram, Podravska and Addiko.
 - Bank Muamalat (Malaysia): reports differ on whether web banking is off or only open 6 am to 9 pm.
 - Principal Bank (US): group systems off from Dec 3, back Dec 14-15; not confirmed for the bank itself.

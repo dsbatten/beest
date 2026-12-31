@@ -248,5 +248,18 @@
   "no_data": true,
   "unsettled_since": "2026-12-30",
   "last_checked": "2026-12-30"
+ },
+ {
+  "name": "Deutsche Bank (Italy)",
+  "country": "Italy",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Named by two unnamed people as affected by the break-in at supplier Xchanging Italy",
+  "source": "https://www.globalbankingandfinance.com/exclusive-cyberattack-provider-affects-dozens-italian/",
+  "bank": true,
+  "via": "Xchanging Italy",
+  "unsettled_since": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "note": "Reuters, December 30: about 30 financial firms affected; Deutsche Bank declined to comment. Needs a statement from the bank, Xchanging/DXC or a regulator."
  }
 ]

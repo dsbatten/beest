@@ -2226,5 +2226,22 @@
    "ids": "name with birth date",
    "by": "the bank, in its letters to customers, as reported by IT Finanzmagazin and Android Digital"
   }
+ },
+ {
+  "name": "Saxo SIM",
+  "country": "Italy",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Names, birth dates, tax codes and ID document numbers",
+  "source": "https://www.home.saxo/it-it/legal/privacy-policy/notices",
+  "via": "Xchanging Italy",
+  "kyc": true,
+  "kyc_what": "Names, birth dates, tax codes and ID document numbers",
+  "sector": "Broker",
+  "kyc_test": {
+   "covered": "Investment broker; the files were held by its regulatory-reporting supplier Xchanging Italy",
+   "ids": "name with birth date, tax code, and ID document type and number",
+   "by": "Saxo SIM's notice to customers, which says files were copied between September 30 and October 2, 2026 and may contain these details"
+  }
  }
 ]

@@ -1038,5 +1038,89 @@
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
   "cause": "precaution"
+ },
+ {
+  "name": "Cassa di Ravenna",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.blogsicilia.it/oltrelostretto/attacco-hacker-cse-home-banking-bloccato-banche-stop-capodanno-cosa-fare/1353166/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Popolare Pugliese",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-24",
+  "since_approx": false,
+  "source": "https://www.pugliapress.org/2026/12/29/attacco-hacker-banche-natale-popolare-pugliese/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Agricola Popolare di Sicilia",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Popolare del Lazio",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Blu Banca",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Popolare di Puglia e Basilicata",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": true,
+  "source": "https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "cause": "attack"
+ },
+ {
+  "name": "Dubai Islamic Bank Pakistan",
+  "country": "Pakistan",
+  "service": "Instant transfers (Raast) in the app",
+  "since": "2026-12-28",
+  "since_approx": true,
+  "source": "https://salaamgateway.com/story/dubai-islamic-bank-restores-fund-transfers-in-pakistan-raast-services-remain-suspended",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Other transfers back by Dec 28",
+  "cause": "precaution"
  }
 ]
