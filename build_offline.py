@@ -185,8 +185,11 @@ def within(n):
 ask = "How many banks took a service offline"
 qa_pairs = [(f"{ask} today?", within(1))] + [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30)]   # today, 7 days, 30 days, in that order
 qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(qa_pairs))
+# The same questions and answers that are visible on the page, marked up for search engines as on the other two tables
+faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa_pairs]}
+faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>'
 s = open("breaches-template.html", encoding="utf-8").read()
-rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": "",
+rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": faqld,
        "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}", "ALT": esc(title), "NEXT": "",
        "SHOWALL": (f'<p class="showall"><button type="button">Show all banks</button></p>' if len(rows) > B.SHORT else ""),
        "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{sorts.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)),
@@ -195,8 +198,6 @@ for k, v in rep.items():
     s = s.replace("{{" + k + "}}", str(v))
 navv = hashlib.sha1(open("nav.js", "rb").read()).hexdigest()[:10]
 s = s.replace('<script src="nav.js"></script>', f'<script src="{B.BASE}nav.js?v={navv}"></script>')
-# Not offered to search engines until the list has been completed. Delete this line to release the page.
-s = s.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
 build = hashlib.sha1(s.encode("utf-8")).hexdigest()[:10]
 s = s.replace("{{BUILD}}", build)
 builds = json.load(open("builds.json", encoding="utf-8"))
