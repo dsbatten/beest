@@ -261,5 +261,32 @@
   "unsettled_since": "2026-12-30",
   "last_checked": "2026-12-30",
   "note": "Reuters, December 30: about 30 financial firms affected; Deutsche Bank declined to comment. Needs a statement from the bank, Xchanging/DXC or a regulator."
+ },
+ {
+  "name": "Banco de Brasília (BRB)",
+  "country": "Brazil",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Pix shut after a security incident; the bank says accounts, money and data were not affected",
+  "source": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2026-12/brb-suspende-pix-apos-ataque-hacker-e-nao-indica-prazo-de-volta",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "note": "Press reports say attackers reached part of its systems, with no source named. The bank says the incident was confined to its internal environment."
+ },
+ {
+  "name": "Caisse d'Épargne",
+  "country": "France",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Company names and IBANs potentially exposed at its e-invoicing supplier",
+  "source": "https://www.dpo-partage.fr/caisse-epargne-iban-potentiellement-exposes-ipaidthat-decembre-2026/",
+  "bank": true,
+  "no_data": true,
+  "via": "iPaidThat",
+  "unsettled_since": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "note": "The bank's email says potentially exposed; nobody has said that anyone got in."
  }
 ]

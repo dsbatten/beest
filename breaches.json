@@ -2308,5 +2308,136 @@
    "by": "the bank, in its notice of December 16, 2026",
    "words": "a third party gained unauthorized access to the members-only site of its Mirai Juku business club; members' personal information was viewed and leaked; 1,536 people, still being investigated"
   }
+ },
+ {
+  "name": "OTP banka",
+  "country": "Croatia",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Customers' names, email and home addresses, phone numbers",
+  "source": "https://www.index.hr/vijesti/clanak/otp-banka-netko-je-neovlasteno-pristupio-osobnim-podacima-dijela-klijenata/2874613.aspx",
+  "bank": true,
+  "rechecked": "2026-12-31",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its notice to customers, as reported by Index.hr and N1",
+   "words": "unauthorized access on December 29 to a limited part of customers' data: names, email and postal addresses and mobile numbers"
+  }
+ },
+ {
+  "name": "Landwirtschaftliche Rentenbank",
+  "country": "Germany",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Grant applicants' personal data and bank details since 2020",
+  "source": "https://press.news/cs/article/303458-cybervorfall-bei-partnerportal-der-rentenbank",
+  "bank": true,
+  "rechecked": "2026-12-31",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its press release",
+   "words": "unauthorized access to its partner portal on December 24; personal data of grant applicants since 2020 affected, including bank account details"
+  }
+ },
+ {
+  "name": "Holm Bank",
+  "country": "Estonia",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Some customers' data; card payments made without consent",
+  "source": "https://www.err.ee/1610237215/kuberrunnaku-tottu-paasesid-kurjategijad-ligi-holm-panga-kliendiandmetele",
+  "bank": true,
+  "rechecked": "2026-12-31",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank and its chief executive, as reported by ERR",
+   "words": "a cyberattack on December 27 gave attackers access to some customers' data; card transactions were made without customers' consent"
+  }
+ },
+ {
+  "name": "Empower Federal Credit Union",
+  "country": "US",
+  "disclosed": "2026-12-28",
+  "records": 345349,
+  "what": "Social Security, government ID and account numbers",
+  "source": "https://openclassactions.com/news/data-breaches/empower-federal-credit-union-data-breach-2026.php",
+  "kyc": true,
+  "kyc_what": "Social Security, government ID and account numbers",
+  "sector": "Credit union",
+  "rechecked": "2026-12-31",
+  "kyc_test": {
+   "covered": "Credit union",
+   "ids": "names with Social Security numbers and government ID numbers",
+   "by": "the credit union's reports to the Vermont and Texas attorneys general; total also given by CUToday"
+  }
+ },
+ {
+  "name": "Prosperity Home Mortgage",
+  "country": "US",
+  "disclosed": "2026-12-30",
+  "records": 37173,
+  "what": "Names, birth dates and Social Security numbers",
+  "source": "https://straussborrelli.com/2026/12/30/prosperity-home-mortgage-data-breach-investigation/",
+  "kyc": true,
+  "kyc_what": "Names, birth dates and Social Security numbers",
+  "sector": "Mortgage lender",
+  "rechecked": "2026-12-31",
+  "kyc_test": {
+   "covered": "Mortgage lender",
+   "ids": "names with birth dates and Social Security numbers",
+   "by": "the company's report to the Texas attorney general"
+  }
+ },
+ {
+  "name": "Profimo (Prometeusz Finanse)",
+  "country": "Poland",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Names, national ID and ID card numbers, incomes",
+  "source": "https://www.bankier.pl/wiadomosc/cyberatak-na-prometeusz-finanse-pesel-numery-dowodow-i-zarobki-w-rekach-przestepcow-9244513.html",
+  "kyc": true,
+  "kyc_what": "Names, national ID and ID card numbers, incomes",
+  "sector": "Online lender",
+  "rechecked": "2026-12-31",
+  "kyc_test": {
+   "covered": "Consumer lender",
+   "ids": "names with national ID (PESEL) numbers and ID card numbers, for customers and loan applicants",
+   "by": "the company's notice of December 29, 2026"
+  }
+ },
+ {
+  "name": "CommSec",
+  "country": "Australia",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Copies of passports and driver's licenses, and selfies",
+  "source": "https://financefeeds.com/commsec-data-breach-au10tix-passports-selfies/",
+  "kyc": true,
+  "kyc_what": "Copies of passports and driver's licenses, and selfies",
+  "sector": "Broker",
+  "via": "AU10TIX",
+  "rechecked": "2026-12-31",
+  "kyc_test": {
+   "covered": "Broker owned by Commonwealth Bank; the files were held by its ID-check supplier AU10TIX",
+   "ids": "images of passports and driver's licenses, and selfies",
+   "by": "CommSec's notice to customers, which says they were accessed and taken"
+  }
+ },
+ {
+  "name": "Telekom Payments (Payzy)",
+  "country": "Greece",
+  "disclosed": "2026-12-30",
+  "records": 275,
+  "what": "Names and contact details; ID details in some cases",
+  "source": "https://www.ethnos.gr/technology/article/441385/telekompaymentsapokataggeliapelathfanhkehkybernoepitheshtistoixeiadierreysankaiposmphkan",
+  "kyc": true,
+  "kyc_what": "Names and contact details; ID details in some cases",
+  "sector": "Payments",
+  "rechecked": "2026-12-31",
+  "kyc_test": {
+   "covered": "Electronic money institution",
+   "ids": "names with identity document details, in a limited number of cases",
+   "by": "the company, as reported by Ethnos and ERT"
+  }
  }
 ]

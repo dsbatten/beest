@@ -1171,5 +1171,29 @@
   "last_report": "2026-12-31",
   "note": "No return date",
   "cause": "precaution"
+ },
+ {
+  "name": "Banco de Brasília (BRB)",
+  "country": "Brazil",
+  "service": "Instant payments (Pix)",
+  "since": "2026-12-30",
+  "since_approx": false,
+  "source": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2026-12/brb-suspende-pix-apos-ataque-hacker-e-nao-indica-prazo-de-volta",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "No return date",
+  "cause": "attack"
+ },
+ {
+  "name": "Holm Bank",
+  "country": "Estonia",
+  "service": "Credit cards",
+  "since": "2026-12-27",
+  "since_approx": false,
+  "source": "https://www.err.ee/1610237215/kuberrunnaku-tottu-paasesid-kurjategijad-ligi-holm-panga-kliendiandmetele",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Cards being replaced; online banking back since the evening of Dec 27",
+  "cause": "hacked"
  }
 ]

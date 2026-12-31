@@ -48,3 +48,9 @@ Leads from December 31 (start here on the next run):
 - KYC: Nanairo Life (Japan, Dec 28; 4 people, names and birth dates; the company PDF was refused, lifepf.net/action/consulting/cyber-attack/51951/ quotes it), National Auto Loan Network (US, 61,604; not clear that it must identify customers), Korea Federation of Banks (59,000 loan agents, not customers), Credit Saison (Japan, names and birth dates of 4, encrypted), Accel Factor (Japan, 28,434), Daiju Life (Japan, Dec 25), CIM Finance (Mauritius: opened, no ID number or birth date stated).
 - Searched for a figure on December 31, nothing opened, so not marked as rechecked: Hargreaves Lansdown, Kutxabank, Cajamar, Andbank, Creand, MoraBanc.
 - J&T Banka: Czech news agency reports give damage of about CZK 32 million but do not say who gave the figure, so the amount stays "Not disclosed".
+
+December 31, daytime session: finished most of part 2 for December 28 to 31. Opened matt.security/bank-hacks, investin.news (first quarter), bankincidents.org and databreach.watch; 3 banks and 5 KYC breaches added that the overnight run missed. breaches-checked.txt set to 2026-12-31. Still not opened: nigelwalsh.com, hacked.com, cyberbreaches.org, cyberoutages.com, frenchbreaches.com, hellobanker.in.
+Leads:
+- Banks: State Bank of India (4,280 customers, per a minister's reply on December 28; the exposure dates from October, so check whether it first became public inside the 60 days and whether anyone got in).
+- KYC: Plus500US (3,559 per matt.security; ID numbers, names not stated), Bits of Gold (Israel, via AU10TIX; "identification document details", fields not stated), Equifax Australia (credit files opened with a lender's login; fields not stated), Croatia osiguranje (names and national ID numbers; check whether the life business is covered), Endowus (reports differ on ID numbers), National Auto Loan Network.
+- Offline: OTP banka (Croatia) limited some services on December 29; length not checked.
