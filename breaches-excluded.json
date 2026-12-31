@@ -144,5 +144,17 @@
     "bank": true,
     "excluded": "Old leak posted again: same 57,694 lines and nearly the same fields as a post of May 30, 2024 (odibolivia.org/2024/06/21/fuga-datos-bcp-peru-2024/)",
     "excluded_on": "2026-12-30"
+  },
+  {
+    "name": "BPI Direct BanKo",
+    "country": "Philippines",
+    "disclosed": "2026-12-10",
+    "records": null,
+    "what": "Unauthorized transfers from customers' accounts; balances restored",
+    "source": "https://fintechnews.ph/74797/banking/bpi-banko-unauthorised-transactions-balances-restored/",
+    "bank": true,
+    "no_data": true,
+    "excluded": "Cause of the transfers not disclosed by the bank or the central bank",
+    "excluded_on": "2026-12-31"
   }
 ]

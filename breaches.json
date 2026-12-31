@@ -88,7 +88,7 @@
   "what": "Taken from 51 customers' accounts; personal data accessed",
   "source": "https://denikn.cz/minuta/2535222",
   "bank": true,
-  "rechecked": "2026-12-30",
+  "rechecked": "2026-12-31",
   "usd_unknown": true
  },
  {
@@ -878,7 +878,8 @@
   "source": "https://www.sec.gov/Archives/edgar/data/0000315709/000110465926135614/iboc-20261202x8k.htm",
   "bank": true,
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "rechecked": "2026-12-31"
  },
  {
   "name": "NHN Payco",
@@ -1450,7 +1451,7 @@
   "source": "https://britbrief.co.uk/crime/cybercrime/fidelity-uk-confirms-data-breach-affecting-17m-customers.html",
   "kyc": true,
   "sector": "Investments",
-  "rechecked": "2026-12-28"
+  "rechecked": "2026-12-31"
  },
  {
   "name": "Fio banka",
@@ -1687,7 +1688,7 @@
   "what": "Online transfers shut; some customers' logins at risk",
   "source": "https://www.insurancejournal.com/news/international/2026/12/28/897128.htm",
   "bank": true,
-  "rechecked": "2026-12-29"
+  "rechecked": "2026-12-31"
  },
  {
   "name": "CSB Bank",
@@ -2020,7 +2021,8 @@
   "records": null,
   "what": "Online banking shut; basic customer information accessed",
   "source": "https://gozo.news/129724/bov-data-breach-confidentiality-of-certain-customer-information-has-been-affected",
-  "bank": true
+  "bank": true,
+  "rechecked": "2026-12-31"
  },
  {
   "name": "TD Bank",
@@ -2225,7 +2227,8 @@
    "covered": "a German bank: must identify customers under the Money Laundering Act (GwG)",
    "ids": "name with birth date",
    "by": "the bank, in its letters to customers, as reported by IT Finanzmagazin and Android Digital"
-  }
+  },
+  "rechecked": "2026-12-31"
  },
  {
   "name": "Saxo SIM",
@@ -2242,6 +2245,68 @@
    "covered": "Investment broker; the files were held by its regulatory-reporting supplier Xchanging Italy",
    "ids": "name with birth date, tax code, and ID document type and number",
    "by": "Saxo SIM's notice to customers, which says files were copied between September 30 and October 2, 2026 and may contain these details"
+  }
+ },
+ {
+  "name": "K Bank",
+  "country": "South Korea",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Card numbers of some customers",
+  "source": "https://www.fnnews.com/news/202612301621026399",
+  "bank": true,
+  "via": "Korea Credit Card Payment (KOCES)",
+  "rechecked": "2026-12-31",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank's own statement and financial-industry sources, as reported by Financial News (fnnews)",
+   "words": "some customers' card numbers leaked in the hack of the payment company Korea Credit Card Payment; the bank is monitoring the cards whose information leaked and advises customers to stop and replace them; its own systems were not hacked"
+  }
+ },
+ {
+  "name": "Bank of India",
+  "country": "India",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Taken from 67 customers' accounts in 175 transfers",
+  "source": "https://inc42.com/buzz/bank-of-india-reports-%E2%82%B95-2-cr-cyber-fraud-involving-67-customers/",
+  "bank": true,
+  "usd": 567000,
+  "no_data": true,
+  "hack": {
+   "basis": "money taken",
+   "by": "the bank, in its complaint to the Maharashtra Nodal Cyber Police, as reported by Inc42 and Gujarat Samachar",
+   "words": "over Rs 5.2 crore (Rs 5.22 crore) stolen from customers' accounts through 175 unauthorised transactions, by bypassing multi-factor authentication; police have registered a case"
+  }
+ },
+ {
+  "name": "Privredna banka Zagreb (PBZ)",
+  "country": "Croatia",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Customers' national ID numbers and email addresses",
+  "source": "https://www.index.hr/vijesti/clanak/pbz-upozorio-klijente-netko-je-neovlasteno-pristupio-vasim-oibima-i-emailovima/2874080.aspx",
+  "bank": true,
+  "via": "a supplier",
+  "rechecked": "2026-12-31",
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank and PBZ Card, in their notice to clients, as reported by Index.hr",
+   "words": "unauthorized access was established to a smaller part of the data in the logs of a supplier's contact-centre software, including clients' OIB (ID) numbers and email addresses; money and financial data not affected"
+  }
+ },
+ {
+  "name": "Hamamatsu Iwata Shinkin Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-16",
+  "records": 1536,
+  "what": "Business club members' names, photos and contact details",
+  "source": "https://hamamatsu-iwata.jp/notice/docs/20261216.pdf",
+  "bank": true,
+  "hack": {
+   "basis": "records exposed",
+   "by": "the bank, in its notice of December 16, 2026",
+   "words": "a third party gained unauthorized access to the members-only site of its Mirai Juku business club; members' personal information was viewed and leaked; 1,536 people, still being investigated"
   }
  }
 ]

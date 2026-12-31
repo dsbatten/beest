@@ -65,10 +65,10 @@
   "service": "Online banking",
   "since": "2026-12-27",
   "since_approx": false,
-  "source": "https://theshiftnews.com/2026/12/28/bov-suspends-online-banking-for-third-time-in-five-days/",
+  "source": "https://theshiftnews.com/2026/12/31/bov-restores-payment-systems-but-online-banking-remains-suspended/",
   "status": "offline",
   "note": "Third stop since Dec 23",
-  "last_report": "2026-12-30",
+  "last_report": "2026-12-31",
   "cause": "hacked"
  },
  {
@@ -79,7 +79,7 @@
   "since_approx": false,
   "source": "https://www.24ur.com/novice/slovenija/dezelna-banka-po-kibernetskem-incidentu-znova-odpira-poslovalnice.html",
   "status": "offline",
-  "note": "Due back \"in the coming days\"; branches reopened Dec 30",
+  "note": "Due back in a few days; branches reopened Dec 30",
   "last_report": "2026-12-30",
   "cause": "attack"
  },
@@ -227,7 +227,7 @@
   "source": "https://en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking",
   "status": "uncertain",
   "last_report": "2026-12-21",
-  "note": "23 days if still offline",
+  "note": "App back since Dec 22; web banking not confirmed",
   "cause": "hacked"
  },
  {
@@ -316,7 +316,7 @@
   "since_approx": false,
   "source": "https://news24online.com/india/saraswat-bank-cyber-incident-digital-banking-restoration/966595/",
   "status": "offline",
-  "last_report": "2026-12-29",
+  "last_report": "2026-12-30",
   "note": "Bank expected to restore Dec 28 evening",
   "cause": "attack"
  },
@@ -489,7 +489,7 @@
   "since_approx": true,
   "source": "https://www.lowyat.net/2026/412276/maybank-singapore-hit-by-cyberattack/",
   "status": "offline",
-  "last_report": "2026-12-28",
+  "last_report": "2026-12-30",
   "cause": "precaution"
  },
  {
@@ -522,7 +522,7 @@
   "since_approx": true,
   "source": "https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security",
   "status": "offline",
-  "last_report": "2026-12-28",
+  "last_report": "2026-12-30",
   "note": "Expected back Jan 4",
   "cause": "precaution"
  },
@@ -545,8 +545,9 @@
   "since_approx": false,
   "source": "https://www.arecenze.cz/clanky/ceske-banky-jsou-pod-utokem-2026-jt-banka-vypnula-bankovnictvi-fio-vratila-klientum-asi-500-000-eur/",
   "status": "offline",
-  "last_report": "2026-12-29",
-  "cause": "hacked"
+  "last_report": "2026-12-30",
+  "cause": "hacked",
+  "note": "Expected back in the next few days; payments through a banker since Dec 30"
  },
  {
   "name": "Hranilnica LON",
@@ -554,10 +555,10 @@
   "service": "Online and mobile banking",
   "since": "2026-12-28",
   "since_approx": true,
-  "source": "https://n1info.si/novice/slovenija/kibernetski-varnostni-incident-v-dezelni-banki-slovenije-in-hranilnici-lon/",
-  "status": "offline",
-  "last_report": "2026-12-29",
-  "cause": "attack"
+  "source": "https://www.rtvslo.si/gospodarstvo/spletna-in-mobilna-banka-hranilnice-lon-znova-delujeta-dbs-odprl-poslovalnice-in-zagnal-bankomate/804720",
+  "status": "back",
+  "cause": "attack",
+  "back": "2026-12-30"
  },
  {
   "name": "FIMBank",
@@ -1119,8 +1120,56 @@
   "since_approx": true,
   "source": "https://salaamgateway.com/story/dubai-islamic-bank-restores-fund-transfers-in-pakistan-raast-services-remain-suspended",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2026-12-31",
   "note": "Other transfers back by Dec 28",
+  "cause": "precaution"
+ },
+ {
+  "name": "Bank Muamalat",
+  "country": "Malaysia",
+  "service": "Web banking",
+  "since": "2026-12-30",
+  "since_approx": true,
+  "source": "https://adamlobo.tv/online-banking-hours-malaysia-new-year",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "No return date; app open 6 am to 9 pm",
+  "cause": "precaution"
+ },
+ {
+  "name": "MBSB Bank",
+  "country": "Malaysia",
+  "service": "Web banking",
+  "since": "2026-12-30",
+  "since_approx": true,
+  "source": "https://adamlobo.tv/online-banking-hours-malaysia-new-year",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "No return date",
+  "cause": "precaution"
+ },
+ {
+  "name": "Bank Simpanan Nasional (BSN)",
+  "country": "Malaysia",
+  "service": "Web banking",
+  "since": "2026-12-30",
+  "since_approx": true,
+  "source": "https://adamlobo.tv/online-banking-hours-malaysia-new-year",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Until Jan 4",
+  "cause": "precaution"
+ },
+ {
+  "name": "MCB Bank",
+  "country": "Pakistan",
+  "service": "App and internet banking",
+  "since": "2026-12-30",
+  "since_approx": false,
+  "source": "https://pakera.pk/bank-apps-down-pakistan-status/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "No return date",
   "cause": "precaution"
  }
 ]
