@@ -79,8 +79,8 @@
   "since_approx": false,
   "source": "https://www.24ur.com/novice/slovenija/dezelna-banka-po-kibernetskem-incidentu-znova-odpira-poslovalnice.html",
   "status": "offline",
-  "note": "Due back in a few days; branches reopened Dec 30",
-  "last_report": "2026-12-30",
+  "note": "Branches reopened Dec 30; no date for online banking",
+  "last_report": "2027-01-01",
   "cause": "attack"
  },
  {
@@ -568,7 +568,7 @@
   "since_approx": true,
   "source": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2027-01-01",
   "cause": "attack"
  },
  {
@@ -592,7 +592,7 @@
   "status": "back",
   "back": "2026-12-21",
   "hours": 6,
-  "cause": "attack"
+  "cause": "hacked"
  },
  {
   "name": "BRED Banque Populaire",
@@ -1373,5 +1373,16 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "cause": "precaution"
+ },
+ {
+  "name": "livi bank",
+  "country": "Hong Kong",
+  "service": "Fast transfers (FPS) in the app",
+  "since": "2026-12-26",
+  "since_approx": false,
+  "source": "https://www.wepro180.com/livi-bank-fps-unusual-activity-2026-12-29/",
+  "status": "back",
+  "back": "2026-12-28",
+  "cause": "attack"
  }
 ]

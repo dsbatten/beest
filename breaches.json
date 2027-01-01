@@ -2523,5 +2523,54 @@
    "ids": "driver's license and government ID numbers (Texas law requires a report when such numbers are exposed with names)",
    "by": "the company's report to the Texas attorney general"
   }
+ },
+ {
+  "name": "BAWAG and easybank",
+  "country": "Austria",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Intruders sent a push message from the bank's app",
+  "source": "https://www.news.at/wirtschaft/externe-dritte-fur-vorfall-bei-easybank-verantwortlich",
+  "bank": true,
+  "no_data": true,
+  "hack": {
+   "basis": "access stated",
+   "by": "the bank, in its notice to customers, per the news agency APA (December 23)",
+   "words": "the cause was unauthorized access by external third parties, who sent the unusual push message; accounts and payment functions were not affected"
+  }
+ },
+ {
+  "name": "HyperJar",
+  "country": "UK",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Names, addresses, birth dates and account numbers",
+  "source": "https://skintdad.co.uk/hyperjar-data-breach/",
+  "kyc": true,
+  "kyc_what": "Names, addresses, birth dates and account numbers",
+  "sector": "Payments",
+  "rechecked": "2027-01-01",
+  "kyc_test": {
+   "covered": "Payment account and card app, which must identify its customers",
+   "ids": "birth dates, with names and home addresses",
+   "by": "the company, in its email to customers of December 31 (no total given)"
+  }
+ },
+ {
+  "name": "Westport Federal Credit Union",
+  "country": "US",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Social Security, driver's license and account numbers",
+  "source": "https://thecudaily.com/new-yorks-empower-fcu-latest-to-announce-data-breach-exposing-member-information/",
+  "kyc": true,
+  "kyc_what": "Social Security, driver's license and account numbers",
+  "sector": "Credit union",
+  "rechecked": "2027-01-01",
+  "kyc_test": {
+   "covered": "Credit union",
+   "ids": "Social Security and driver's license numbers",
+   "by": "its letter filed with Massachusetts regulators (65 residents of the state; no total given)"
+  }
  }
 ]

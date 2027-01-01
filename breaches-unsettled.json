@@ -61,7 +61,8 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01",
+  "note": "January 1: Observador (December 21) writes of an unauthorized login and possible viewing of customer data, with no source named. The bank says it found no sign that customers' data or accounts were compromised."
  },
  {
   "name": "Belize Bank",
@@ -88,7 +89,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Deželna banka Slovenije",
@@ -173,7 +174,8 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01",
+  "note": "January 1: fast transfers back December 28; the bank found no unauthorized transfers. It has not said whether customer data was accessed (wepro180.com, December 29)."
  },
  {
   "name": "Banca Generali",
@@ -199,7 +201,8 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01",
+  "note": "January 1: the bank reports two servers affected, and so far no customer data leak, no unauthorized access to digital banking and no fraud (itdaily.com, December 30). It has not said whether anyone got into the servers."
  },
  {
   "name": "FIMBank",
@@ -211,19 +214,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-30"
- },
- {
-  "name": "BAWAG and easybank",
-  "country": "Austria",
-  "disclosed": "2026-12-22",
-  "records": null,
-  "what": "Outsiders sent a push message in the bank’s name; apps shut for ~6 hours",
-  "source": "https://www.derstandard.at/story/3000000355703/dubiose-nachrichten-der-easybank-app-waren-folge-von-sicherheitsproblem",
-  "bank": true,
-  "no_data": true,
-  "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Deutsche Bank (Italy)",
@@ -235,7 +226,7 @@
   "bank": true,
   "via": "Xchanging Italy",
   "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-30",
+  "last_checked": "2027-01-01",
   "note": "Reuters, December 30: about 30 financial firms affected; Deutsche Bank declined to comment. Needs a statement from the bank, Xchanging/DXC or a regulator."
  },
  {

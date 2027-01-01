@@ -180,5 +180,17 @@
   "no_data": true,
   "excluded": "Attack blocked, no damage to the system, per the regulator and the bank",
   "excluded_on": "2027-01-01"
+ },
+ {
+  "name": "PrivatBank",
+  "country": "Ukraine",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "App failed for over three hours",
+  "source": "https://bankincidents.org/incidents/ua-2026-07-privatbank/",
+  "bank": true,
+  "no_data": true,
+  "excluded": "DDoS attack, per the bank",
+  "excluded_on": "2027-01-01"
  }
 ]
