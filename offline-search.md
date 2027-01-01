@@ -16,7 +16,7 @@ Every entry needs "cause". "hacked": someone got into the bank or its supplier, 
 4. hellobanker.in/list-of-cyber-attacks-on-banks-in-26-27/ (India).
 5. secondtalent.com/tools/bank-cyber-attack-tracker/, crowswatch.io/breach-watch and cyberoutages.com (the last often shows no list to a page fetch; skip it if so).
 6. matt.security/bank-hacks: the "Services affected" line.
-6b. banksdown.com ("BanksDown", search "banksdown bank outage tracker"): lists outages of every kind, so most of its names are ordinary faults; look only at entries marked "Cyber attack", "Service disruption" or "Data breach". A page fetch may show only "Loading incidents"; if so, skip it. Added January 1, 2027.
+6b. https://banksdown.com - read it only on the nights when the "offline" group is due (`search_status.py tonight`), never nightly. Look only at incidents whose own text gives a cyberattack, a suspected attack or a precaution as the reason; ignore every other incident and do not save it as a lead. On January 1, 2027, 6 of its 34 unmatched names passed that filter.
 7. News searches, newest results: "bank suspends online banking precaution", "bank app unavailable cyber", "banks limit services cyber threats", and the same idea in Spanish, Portuguese, French, German, Dutch, Italian, Japanese, Korean, Chinese, Czech and Slovak, Slovenian and Croatian, Russian, Vietnamese, Malay and Indonesian. Split them over two days if needed.
 8. SUPPLIERS AND GROUPS. When one supplier or one country shuts services for many banks, find the bank-by-bank list. One such report brought 13 banks in Japan and more than 25 in Bangladesh.
 
