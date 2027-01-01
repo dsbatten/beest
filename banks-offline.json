@@ -1159,7 +1159,7 @@
   "source": "https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/",
   "status": "back",
   "back": "2026-12-28",
-  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "note": "Via supplier CSE; second stop since Dec 31 listed separately",
   "cause": "attack"
  },
  {
@@ -1579,6 +1579,32 @@
   "last_report": "2026-12-31",
   "note": "To secure its systems; planned to end Jan 4, morning",
   "cause": "precaution",
+  "rechecked": "2027-01-01"
+ },
+ {
+  "name": "Banca Popolare del Lazio",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.liberoquotidiano.it/news/italia/bonifici-online-bloccati-per-tre-giorni-ecco-chi-non-potra-farli/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack",
+  "rechecked": "2027-01-01"
+ },
+ {
+  "name": "Banca Finnat",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.liberoquotidiano.it/news/italia/bonifici-online-bloccati-per-tre-giorni-ecco-chi-non-potra-farli/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack",
   "rechecked": "2027-01-01"
  }
 ]

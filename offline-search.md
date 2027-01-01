@@ -42,7 +42,7 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 ## Leads not added yet, January 1, 2027
 - InsingerGilissen (Netherlands): online payments suspended Dec 29 after "an irregularity" at its outside payment provider (rd.nl/a/insinger-gilissen-schort-onlinebetalingsverkeer-op-uit-voorzorg). No cyber reason given, so test (2) fails for now. Recheck daily.
 - NWB Bank (Netherlands): payment services on working days only since Dec 29, no incident of its own. Shorter hours alone, so out.
-- CSE second stop (Italy), added January 1 for eleven banks, plus Banca Ifis (its own stop): planned to end January 4, 7 am. Recheck each that morning. Banca Agricola Popolare di Sicilia, Banca Popolare del Lazio and Blu Banca: not confirmed for the second stop.
+- CSE second stop (Italy), added January 1 for thirteen banks, plus Banca Ifis (its own stop): planned to end January 4, 7 am. Recheck each that morning. Banca Agricola Popolare di Sicilia and Blu Banca: not confirmed for the second stop.
 - Ends announced: Mizuho Bank January 3, 8 am; Beobank January 4, 9 am; Affin Bank January 4, 6 am (yappatyih.com); J&T Banka early in the week of January 4; Deželna banka Slovenije after New Year, no date.
 - Helios (France, payment app of Younited, no bank licence seen): app and web access cut December 21 after unusual login attempts, as a precaution (dpo-partage.fr); length not known.
 - CU*Answers credit unions (US, December 18 to 23): Quest, Notre Dame and MEMBERS1st named on bankincidents.org/united-states, each with its own page; open a notice before adding.
@@ -54,7 +54,8 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - BNG Bank, NIBC, Ayvens, Nagelmackers, Degroof Petercam: rechecked December 31, but rd.nl, vrt.be and ictmagazine.nl cannot be opened from here. Use other sources.
 - 13 Japanese banks on the SBI Neo Banking app: search results on December 31 say not before late January 2027; no page opened, so last_report was left alone.
 - Pakistan, Dec 28-30: Bank Alfalah, Habib Metro, Easypaisa, JazzCash, UPaisa, Allied Bank: disruptions reported, cyber reason or length not confirmed per bank (pakobserver.net, profit.pakistantoday.com.pk).
-- CSE (Italy) serves 223 banks: look for more names, for both stops.
+- Mediobanca Premier (Italy): instant transfers stopped until January 4, 8 am; reason not checked.
+- CSE (Italy) serves 223 banks (its whole network; nobody has published how many lost service): look for more names, for both stops.
 - Xchanging Italy break-in (Reuters, Dec 30): about 30 financial firms, most unnamed. Eurizon says fund-holding data was taken. For the hacked and KYC tables.
 - HPB and Erste (Croatia): off around Dec 25-28, "technical difficulties"; no cyber cause confirmed. Also OTP, Agram, Podravska and Addiko.
 - Principal Bank (US): group systems off from Dec 3, back Dec 14-15; not confirmed for the bank itself.
