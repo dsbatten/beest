@@ -14,7 +14,12 @@ import datetime as dt
 import json
 import sys
 
+# True once the scheduled task "Breach follow-up and check" exists (it does not yet, January 1, 2027). While it is False, the first
+# search also does the holding bay and the missing figures, and sends every alert itself: see the top of backfill-notes.md.
+SECOND_SEARCH = False
 PARTS = {"first": ["trackers", "news", "kyc", "rest", "offline"], "second": ["leftovers", "holding_bay", "figures", "leads"]}
+if not SECOND_SEARCH:
+    PARTS["first"] += ["holding_bay", "figures"]
 TRACKERS = ["matt.security", "databreach.watch", "investin.news", "bankincidents.org"]
 
 
@@ -36,10 +41,11 @@ def problems(run, status, unsettled, checked, today):
     # The first search also reports a second search that never ran the night before. The second reports on both.
     if run == "second":
         out += section(status, "second", today)
+    if run == "second" or not SECOND_SEARCH:
         late = [e["name"] for e in unsettled if (dt.date.fromisoformat(today) - dt.date.fromisoformat(e.get("last_checked", "2026-01-01"))).days > 2]
         if late:
             out.append("Holding bay banks not rechecked for more than 2 days: " + ", ".join(late))
-    elif (status.get("second") or {}).get("date", "") not in (yesterday, today):
+    if run == "first" and SECOND_SEARCH and (status.get("second") or {}).get("date", "") not in (yesterday, today):
         out.append(f"The second search did not finish on {yesterday}")
     if checked != today:
         out.append(f'The "updated" date on the pages is still {checked}')
