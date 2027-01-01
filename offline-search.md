@@ -64,5 +64,11 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - Kyrgyzstan (Dec 14), Cambodia (Dec 24) and Ghana (late November): the central banks named no banks.
 - November 2026 is only partly searched.
 
-## Names on banksdown.com not in our files (read January 1, 2027; no source opened; most may be ordinary faults)
-NMB Bank, Globus, India Post Payments, Regions Bank, HDFC, Česká spořitelna, Polaris, IDBI, Amonatb, African Bank, Hrvatska po, Maybank Indonesia, Maybank Malaysia, RHB, GTBank, Absa, Westpac, FirstBank, PayCenter, UnionDigital, Desjardins, Saqu, Public Service Credit, Baroda, BDO, Security Bank, China Bank, Philippine National, GCash, UnionBank, Reserve Bank of New, Mooney, Bison, Amar Bank.
+## banksdown.com, all 34 unmatched names checked (January 1, 2027)
+Added: Maybank Indonesia, Public Service Credit Union, TruNorth (found on the way). Unsettled: Bison Bank. Excluded: Banco BPI (found on the way).
+Open leads:
+- UnionDigital Bank (Philippines): app off since December 22 or 23 "for maintenance"; on December 21 the central bank said some of the country's disruptions came from cybersecurity issues and named no bank. Add if the bank or the central bank gives a cyber reason.
+- Mooney (Italy, payments; KYC lead): confirmed on December 5 that data was stolen. Only the hackers' samples show IBANs and ID documents. Add to the KYC table if Mooney says names were taken with ID numbers, birth dates or ID documents.
+- African Bank (South Africa): instant payments off from December 27 because of a spike in attempted fraudulent payments. Fraud, no cyber reason given.
+- Amonatbonk (Tajikistan): app disrupted December 28, no reason given. MEMBERS1st, Notre Dame and Quest credit unions (US): also hit through CU*Answers; the day each one came back is not confirmed.
+Out: ordinary faults or maintenance with no cyber reason (NMB, Globus, Polaris, FirstBank, IDBI, India Post Payments, Bank of Baroda, HDFC, Regions, Ceska sporitelna, RHB, GTBank Ghana, Absa Uganda, Westpac NZ, Amar Bank, Bank Saqu, HPB, and BDO, Security Bank, Chinabank, PNB, UnionBank and GCash on December 15); share trading only (Absa South Africa); a website only (Reserve Bank of New Zealand); cash shortage (Desjardins); not a bank (PayCenter, GCash). Maybank Malaysia was already listed as "Maybank (Malaysia)".

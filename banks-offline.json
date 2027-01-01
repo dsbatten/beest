@@ -1518,5 +1518,41 @@
   "note": "Planned to end Jan 4, 8:30 am",
   "cause": "precaution",
   "rechecked": "2027-01-01"
+ },
+ {
+  "name": "Maybank Indonesia",
+  "country": "Indonesia",
+  "service": "Web banking",
+  "since": "2026-12-25",
+  "since_approx": false,
+  "source": "https://finance.detik.com/moneter/d-8816631/kena-serangan-siber-di-singapura-maybank-di-ri-nonaktifkan-internet-banking",
+  "status": "offline",
+  "last_report": "2026-12-29",
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
+ },
+ {
+  "name": "Public Service Credit Union",
+  "country": "US",
+  "service": "Mobile app",
+  "since": "2026-12-18",
+  "since_approx": false,
+  "source": "https://www.mypscu.com/mobile-banking-down/",
+  "status": "back",
+  "back": "2026-12-23",
+  "cause": "attack",
+  "note": "Security issue at its digital banking supplier"
+ },
+ {
+  "name": "TruNorth Federal Credit Union",
+  "country": "US",
+  "service": "Online banking",
+  "since": "2026-12-18",
+  "since_approx": false,
+  "source": "https://dysruptionhub.com/cu-answers-credit-union-cyberattack/",
+  "status": "back",
+  "back": "2026-12-21",
+  "cause": "attack",
+  "note": "Via supplier CU*Answers"
  }
 ]

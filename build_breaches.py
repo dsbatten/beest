@@ -208,16 +208,17 @@ ARTICLES = {  # the article offered under each table: (address, title, live from
 def article(kind):
     """The article offered on a table page. The banks page switches to the bank hacks article once it is live."""
     utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
-    return ARTICLES["bankhacks"] if kind == "banks" and utc >= ARTICLES["bankhacks"][2] else ARTICLES["cbdc"]
+    return ARTICLES["bankhacks"] if kind in ("banks", "offline") and utc >= ARTICLES["bankhacks"][2] else ARTICLES["cbdc"]
 
 
 def read_next(kind):
-    """Three links and a newsletter button, shown straight after the table so a reader on a phone meets them before the methodology.
+    """The other two tables, two more links and a newsletter button, shown straight after the table so a reader on a phone meets them before the methodology.
     Each link is a whole block, so it is easy to tap."""
     art = article(kind)
-    other = ((TOP["kyc-breaches.html"], "KYC data breaches in the last 60 days", "Companies that check customers’ IDs and had those details exposed.") if kind == "banks"
-             else (TOP["banks-hacked.html"], "Banks hacked in the last 60 days", "Every bank that has disclosed an attack, updated daily."))
-    cards = [other, (art[0], art[1], art[3]), ("https://batcoinz.com/start-here/", "Start here", "Bitcoin and energy in five articles, for readers new to both.")]
+    tables = {"banks": (TOP["banks-hacked.html"], "Banks hacked in the last 60 days", "Every bank with a confirmed hack, updated daily."),
+              "offline": ("https://batcoinz.com/banks-offline", "Banks offline in the last 60 days", "Banks that shut a service after a cyber attack or as a precaution."),
+              "kyc": (TOP["kyc-breaches.html"], "KYC data breaches in the last 60 days", "Companies that check customers’ IDs and had those details exposed.")}
+    cards = [v for k, v in tables.items() if k != kind] + [(art[0], art[1], art[3]), ("https://batcoinz.com/start-here/", "Start here", "Bitcoin and energy in five articles, for readers new to both.")]
     card = lambda u, t, d: f'<li><a href="{u}"><b>{t}</b>{"<span>" + d + "</span>" if d else ""}</a></li>'
     return f"""<section class="method next" id="read-next">
 <h2>Read next</h2>
@@ -250,7 +251,8 @@ def page(kind, entries, today, checked, whole=False):
         file, h1 = "banks-hacked.html", f"Banks hacked in the last {DAYS} days"
         banks_first_seen(allrows, today)
         big, biglabel = names(rows), ""  # shown on a line of its own under the heading
-        title = f"Banks hacked in {year}: {names(rows)} banks in {places(rows)} countries in the last {DAYS} days"
+        # The search titles use the words people type most (Google Trends, January 1, 2027). The heading on the page stays as it is.
+        title = f"Bank cyber attacks: {names(rows)} banks hacked in the last {DAYS} days"
         taken = sum(e.get("usd", 0) for e in rows)
         told = len({e["name"] for e in rows if e.get("usd")})                           # banks that disclosed the amount taken
         stolen = len({e["name"] for e in rows if e.get("usd") or e.get("usd_unknown")})  # banks that had money taken
@@ -263,19 +265,19 @@ def page(kind, entries, today, checked, whole=False):
         head = ["Bank", "Country", "Disclosed", "Records", "Money taken", "What happened"]
         note = ("These are the incidents we’ve found, so the real totals are higher. A bank is counted when someone got into its systems, or a supplier’s, without permission. "
                 "DDoS attacks and attacks that the bank stopped aren’t counted.")
-        desc = f"{names(rows)} banks in {places(rows)} countries were hacked in the {DAYS} days to {day(today.isoformat(), True)}. Every entry is confirmed by the bank, a regulator, a court or a stock exchange filing, and links to its source."
+        desc = f"Which banks have been hacked? {names(rows)} banks in {places(rows)} countries had a confirmed hack or data breach in the {DAYS} days to {day(today.isoformat(), True)}. Each one links to its source."
     else:
         foot = ""
         file, h1 = "kyc-breaches.html", f"KYC data breaches in the last {DAYS} days"
         big, biglabel = short(records(rows)), "records exposed"  # the total on a line of its own, its label straight after
-        title = f"KYC data breaches in {year}: {short(records(rows))} records exposed in the last {DAYS} days"
+        title = f"Customer data breaches: {short(records(rows))} records exposed in the last {DAYS} days"
         new = added_today(allrows, today)   # records added to the list today
         stats = [(names(rows), "companies"), (places(rows), "countries"), (short(new), "records added today")]
         longer = f"Since {day(SINCE, True)}: {names(allrows)} companies and {short(records(allrows))} records exposed."
         head = ["Company", "Country", "Sector", "Disclosed", "Records", "What was exposed"]
         note = ("These are the breaches we’ve found, so the real totals are higher. A company is listed when it has to check its customers’ identity by law (Know Your Customer rules, or KYC), "
                 "or handles those checks for others, and customers’ identity details were exposed.")
-        desc = f"{names(rows)} companies that check customers' IDs had a data breach in the {DAYS} days to {day(today.isoformat(), True)}, exposing {short(records(rows))} records. Every entry is confirmed by the company, a regulator, a court or a stock exchange filing, and links to its source."
+        desc = f"Which companies had a data breach? {names(rows)} that check customers' IDs, in the {DAYS} days to {day(today.isoformat(), True)}. Includes the identity theft risk from KYC data, and a source for each breach."
     # The line under the figures is only a link to the all-incidents page, once that page exists.
     # (The totals since the first day repeat the figures above, so they are not shown.)
     longer = ""

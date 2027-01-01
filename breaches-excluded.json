@@ -192,5 +192,17 @@
   "no_data": true,
   "excluded": "DDoS attack, per the bank",
   "excluded_on": "2027-01-01"
+ },
+ {
+  "name": "Banco BPI",
+  "country": "Portugal",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Attempts to get into some business accounts",
+  "source": "https://jornaleconomico.sapo.pt/noticias/bpi-deteta-ataque-e-bloqueia-acesso-ao-servico-net-empresas/",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Attempts failed, per the bank",
+  "excluded_on": "2027-01-01"
  }
 ]

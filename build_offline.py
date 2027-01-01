@@ -96,10 +96,10 @@ def row(n, e):
     return (f'<tr class="more">' if n >= B.SHORT else "<tr>") + "".join(cells) + "</tr>"
 
 
-title = f"Banks offline in 2026: {banks} banks in {countries} countries in the last {B.DAYS} days"
+title = f"Bank outages: {banks} banks down over cyber threats in the last {B.DAYS} days"   # the words people search for; the heading on the page stays as it is
 h1 = f"Banks offline in the last {B.DAYS} days"
-desc = (f"{banks} banks in {countries} countries took online banking, an app or another service offline for at least {MIN_HOURS} hours in the last {B.DAYS} days, "
-        f"after a cyberattack or as a precaution against one. Updated daily, with a source for each bank.")
+desc = (f"Which banks are down? {banks} banks in {countries} countries shut online banking, an app or another service for at least {MIN_HOURS} hours "
+        f"after a cyber attack, or as a precaution against one. Updated daily.")
 url = "https://batcoinz.com/banks-offline"
 style = ('<style>.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}.dot.offline{background:#C0392B}.dot.uncertain{background:#E0A526}.dot.back{background:#2E8B57}'
          '.vh{position:absolute;left:-9999px}td.st{width:22px;text-align:center}.dotkey{margin:10px 0 0;font-size:.92em}.dotkey span.dot{margin:0 6px 0 16px}.dotkey span.dot:first-child{margin-left:0}'
@@ -193,7 +193,7 @@ faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@t
 faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>'
 s = open("breaches-template.html", encoding="utf-8").read()
 rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": faqld,
-       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}", "ALT": esc(title), "NEXT": "",
+       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}", "ALT": esc(title), "NEXT": B.read_next("offline"),
        "SHOWALL": (f'<p class="showall"><button type="button">Show all banks</button></p>' if len(rows) > B.SHORT else ""),
        "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{sorts.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)),
        "ROWS": "\n".join(row(n, e) for n, e in enumerate(rows)), "FOOT": foot, "TOP": "", "METHOD": method, "NOTE": "", "KIND": "banks"}

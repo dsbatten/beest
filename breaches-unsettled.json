@@ -324,5 +324,18 @@
   "unsettled_since": "2027-01-01",
   "last_checked": "2027-01-01",
   "note": "The bank says personal data sent through contact forms could have been exposed; not confirmed."
+ },
+ {
+  "name": "Bison Bank",
+  "country": "Portugal",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Attacked in December; no customer account entered, per the bank",
+  "source": "https://www.publico.pt/2026/12/29/economia/noticia/banco-portugues-capital-chines-alvo-ciberataque-mes-2199619",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "The bank has not said whether anyone got into its systems."
  }
 ]
