@@ -74,6 +74,12 @@ if __name__ == "__main__":
         status = {}
     bad, carry = check(status, load("breaches-unsettled.json"), load("breaches.json"), load("banks-offline.json"),
                        open("breaches-checked.txt").read().strip(), now)
+    import cross_check as x
+    lists = {k: x.load(k) for k in x.FILES}
+    bad += x.problems(lists, now)
+    waiting = x.due(lists, now)
+    if waiting:
+        carry.append("supplier bank lists to search: " + ", ".join(waiting))
     print("PROBLEM" if bad else "OK")
     for b in bad:
         print("- " + b)

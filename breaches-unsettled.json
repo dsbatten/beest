@@ -244,7 +244,8 @@
   "via": "Xchanging Italy",
   "unsettled_since": "2026-12-30",
   "last_checked": "2027-01-01",
-  "note": "Reuters, December 30: about 30 financial firms affected; Deutsche Bank declined to comment. Needs a statement from the bank, Xchanging/DXC or a regulator."
+  "note": "Reuters, December 30: about 30 financial firms affected; Deutsche Bank declined to comment. Needs a statement from the bank, Xchanging/DXC or a regulator.",
+  "bank_unconfirmed": true
  },
  {
   "name": "Banco de Brasília (BRB)",
@@ -271,7 +272,8 @@
   "via": "iPaidThat",
   "unsettled_since": "2027-01-01",
   "last_checked": "2027-01-01",
-  "note": "Same supplier incident as Caisse d'Épargne (December 25). The bank's email says potentially exposed; it is not known whether data was taken."
+  "note": "Same supplier incident as Caisse d'Épargne (December 25). The bank's email says potentially exposed; it is not known whether data was taken.",
+  "bank_unconfirmed": true
  },
  {
   "name": "Banco Nación",

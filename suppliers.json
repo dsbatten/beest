@@ -1,0 +1,149 @@
+[
+ {
+  "name": "CSE",
+  "country": "Italy",
+  "break_in": "unconfirmed",
+  "since": "2026-12-24",
+  "serves": 223,
+  "last_expanded": "2027-01-01",
+  "note": "Serves 223 banks and lenders; no list published."
+ },
+ {
+  "name": "CU*Answers",
+  "country": "US",
+  "break_in": "unconfirmed",
+  "since": "2026-12-18",
+  "serves": 222,
+  "last_expanded": "2027-01-01",
+  "note": "Serves 222 credit unions. Separate eDOC break-in is confirmed: find which credit unions."
+ },
+ {
+  "name": "Rokinren Bank",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-12-15",
+  "serves": 13,
+  "last_expanded": "2027-01-01",
+  "note": "Runs the loan system shared by 13 labour banks. Still to check: Chuo, Niigata, Hokuriku, Tokai, Chugoku, Shikoku."
+ },
+ {
+  "name": "Basware",
+  "country": "Belgium",
+  "break_in": "confirmed",
+  "since": "2026-12-24"
+ },
+ {
+  "name": "SMBC Consumer Finance",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-05"
+ },
+ {
+  "name": "LENDY",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-06"
+ },
+ {
+  "name": "KARTE",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-18"
+ },
+ {
+  "name": "NTT Data",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-09"
+ },
+ {
+  "name": "AU10TIX",
+  "country": "Denmark",
+  "break_in": "confirmed",
+  "since": "2026-12-11"
+ },
+ {
+  "name": "Redsys",
+  "country": "Andorra",
+  "break_in": "confirmed",
+  "since": "2026-12-12"
+ },
+ {
+  "name": "Generic Solution",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-12-16"
+ },
+ {
+  "name": "Simpology",
+  "country": "Australia",
+  "break_in": "confirmed",
+  "since": "2026-12-18"
+ },
+ {
+  "name": "Scala Communications",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-12-23"
+ },
+ {
+  "name": "MetaM",
+  "country": "South Korea",
+  "break_in": "confirmed",
+  "since": "2026-11-15"
+ },
+ {
+  "name": "NS Solutions",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-27"
+ },
+ {
+  "name": "Arara",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-11-05"
+ },
+ {
+  "name": "LiveCall",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-12-23"
+ },
+ {
+  "name": "Abrigo",
+  "country": "US",
+  "break_in": "confirmed",
+  "since": "2026-12-16"
+ },
+ {
+  "name": "Sygna Gate",
+  "country": "Japan",
+  "break_in": "confirmed",
+  "since": "2026-12-10"
+ },
+ {
+  "name": "Xchanging Italy",
+  "country": "Italy",
+  "break_in": "confirmed",
+  "since": "2026-12-21"
+ },
+ {
+  "name": "Korea Credit Card Payment (KOCES)",
+  "country": "South Korea",
+  "break_in": "confirmed",
+  "since": "2026-12-30"
+ },
+ {
+  "name": "iPaidThat",
+  "country": "France",
+  "break_in": "confirmed",
+  "since": "2026-12-30"
+ },
+ {
+  "name": "Prisma",
+  "country": "Argentina",
+  "break_in": "unconfirmed",
+  "since": "2026-12-31"
+ }
+]
