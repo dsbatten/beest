@@ -413,7 +413,17 @@ def page(kind, entries, today, checked, whole=False):
     hacked = (2010, 8, 15)
     years = today.year - hacked[0] - ((today.month, today.day) < hacked[1:])
     btc = (f'  <p class="btcline">Bitcoin network: last hacked <a href="#bitcoin"><b>{years} years</b></a> ago</p>\n' if kind == "banks" and not whole else "")
-    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + figures + btc + source + related
+    # Banks that shut a service over an attack or suspected attack while no one has confirmed a break-in (Daniel approved the line on January 1, 2027)
+    notcounted = ""
+    if kind == "banks" and not whole:
+        first = (today - dt.timedelta(days=DAYS - 1)).isoformat()
+        load = lambda f: json.load(open(f, encoding="utf-8"))
+        waiting = {n for e in load("breaches-unsettled.json") for n in [e["name"], *e.get("covers", [])]} - {e["name"] for e in rows}
+        n = len(waiting & {e["name"] for e in load("banks-offline.json") if e["cause"] == "attack" and e["since"] >= first})
+        if n:
+            notcounted = (f'  <p class="notcounted">Not counted: <a href="https://batcoinz.com/banks-offline">{n} more bank{"" if n == 1 else "s"}</a> that shut services over an attack or suspected attack, '
+                          "where no one has confirmed a break-in.</p>\n")
+    header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + notcounted + figures + btc + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
