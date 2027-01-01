@@ -7,8 +7,8 @@
   "since_approx": false,
   "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
   "status": "offline",
-  "note": "Supplier SBI NeoBank stopped the apps of 13 institutions; restart expected mid-January or later",
-  "last_report": "2026-12-30",
+  "note": "Via supplier SBI NeoBank; online banking also off over New Year",
+  "last_report": "2026-12-31",
   "cause": "hacked"
  },
  {
@@ -19,8 +19,8 @@
   "since_approx": false,
   "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
   "status": "offline",
-  "note": "Same supplier stop",
-  "last_report": "2026-12-30",
+  "note": "Via supplier SBI NeoBank; online banking also off over New Year",
+  "last_report": "2026-12-31",
   "cause": "hacked"
  },
  {
@@ -56,7 +56,7 @@
   "source": "https://www.ad-hoc-news.de/wissenschaft/hanseatic-bank-cybervorfall-legt-app-und-kundenportal-seit-21-dezember-lahm/70711404",
   "status": "offline",
   "note": "One report gives Dec 19 as the start",
-  "last_report": "2026-12-30",
+  "last_report": "2026-12-31",
   "cause": "hacked"
  },
  {
@@ -283,8 +283,9 @@
   "since_approx": true,
   "source": "https://www.linformatique.org/cegid-cyberattaque-plateformes-crb-csb-qonto-themis-banque/",
   "status": "uncertain",
-  "last_report": "2026-12-23",
-  "cause": "hacked"
+  "last_report": "2026-12-25",
+  "cause": "hacked",
+  "note": "Bank's letter of Dec 24: off until the first days of January"
  },
  {
   "name": "Bank of India",
@@ -352,8 +353,8 @@
   "since_approx": false,
   "source": "https://whtc.com/2026/12/30/belgian-and-dutch-banks-continue-to-limit-services-due-to-cyber-threats/",
   "status": "offline",
-  "last_report": "2026-12-30",
-  "note": "Briefly back on the afternoon of Dec 29",
+  "last_report": "2027-01-01",
+  "note": "Website also taken offline",
   "cause": "precaution"
  },
  {
@@ -489,7 +490,7 @@
   "since_approx": true,
   "source": "https://www.lowyat.net/2026/412276/maybank-singapore-hit-by-cyberattack/",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2027-01-01",
   "cause": "precaution"
  },
  {
@@ -522,7 +523,7 @@
   "since_approx": true,
   "source": "https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2027-01-01",
   "note": "Expected back Jan 4",
   "cause": "precaution"
  },
@@ -1144,7 +1145,7 @@
   "since_approx": true,
   "source": "https://adamlobo.tv/online-banking-hours-malaysia-new-year",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2027-01-01",
   "note": "No return date",
   "cause": "precaution"
  },
@@ -1384,5 +1385,41 @@
   "status": "back",
   "back": "2026-12-28",
   "cause": "attack"
+ },
+ {
+  "name": "Taiko Bank",
+  "country": "Japan",
+  "service": "Banking app",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.ithome.com.tw/news/181853",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Planned to end Jan 4, 6 am",
+  "cause": "precaution"
+ },
+ {
+  "name": "Docomo SMTB",
+  "country": "Japan",
+  "service": "Transfers",
+  "since": "2027-01-01",
+  "since_approx": false,
+  "source": "https://www.ithome.com.tw/news/181853",
+  "status": "offline",
+  "last_report": "2027-01-01",
+  "note": "Planned to end Jan 4, midnight",
+  "cause": "precaution"
+ },
+ {
+  "name": "SBJ Bank",
+  "country": "Japan",
+  "service": "Transfers to other banks",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.ithome.com.tw/news/181853",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Planned to end Jan 4, 8:30 am",
+  "cause": "precaution"
  }
 ]

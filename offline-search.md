@@ -27,6 +27,17 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - Karur Vysya Bank (India), app, Dec 26, back the same day. One outlet says ~3 hours (wellstrack.com), which would rule it out.
 - Bank Van Breda (Belgium), parts of website and app, nights up to Dec 25-26. The bank has not said which services or for how long (brusselstimes.com/2464271).
 
+## Leads from the January 1, 2027 daytime search (start here)
+- Ends announced: Taiko Bank January 4, 6 am; Docomo SMTB January 4, midnight; SBJ Bank January 4, 8:30 am (ithome.com.tw/news/181853). Kirayaka and Sendai: online banking off over New Year, end not stated.
+- Tenge Bank (Uzbekistan): app stopped because of cyberattacks, December 29 and 30, per a headline (the-tenge.kz/articles/20261230-175154); page not opened.
+- BNU Timor (Timor-Leste): online banking and app off after a cybersecurity alert, December 28 (cyberoutages.com); no notice opened.
+- Caixa Agrícola de Bombarral (Portugal, back by January 1) and Jodhpur Central Co-operative Bank (India, December 28), per investin.news; no notice opened.
+- CRDB Bank (Tanzania), Frost Bank (US), TSB (UK) and Raiffeisen Bank (Russia): outages on cyberoutages.com, no cyber reason seen.
+- BNG Bank: off until at least January 4 and reported to police, per investin.news; find the bank's notice.
+- Bank of Cyprus hacked-table case still unsettled; the central bank of Cyprus named no banks on January 1.
+- Rabobank (Netherlands) and ASN Bank: new accounts only, so out.
+- Not rechecked on January 1: Bank of India, Himachal Pradesh and Rajasthan co-operative banks, Japan Post Bank, Penta Bank, BAI Europa, Mafra, Holm Bank, Bank of India in Kenya and Uganda, Cathay United Bank, BPI VYBE, Degroof Petercam, and the 14 Bangladeshi banks. Saraswat, Bank of India and Tamil Nadu Grama Bank: one search, nothing newer found.
+
 ## Leads not added yet, January 1, 2027
 - InsingerGilissen (Netherlands): online payments suspended Dec 29 after "an irregularity" at its outside payment provider (rd.nl/a/insinger-gilissen-schort-onlinebetalingsverkeer-op-uit-voorzorg). No cyber reason given, so test (2) fails for now. Recheck daily.
 - NWB Bank (Netherlands): payment services on working days only since Dec 29, no incident of its own. Shorter hours alone, so out.
@@ -46,7 +57,7 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - Xchanging Italy break-in (Reuters, Dec 30): about 30 financial firms, most unnamed. Eurizon says fund-holding data was taken. For the hacked and KYC tables.
 - HPB and Erste (Croatia): off around Dec 25-28, "technical difficulties"; no cyber cause confirmed. Also OTP, Agram, Podravska and Addiko.
 - Principal Bank (US): group systems off from Dec 3, back Dec 14-15; not confirmed for the bank itself.
-- Banco do Nordeste (Brazil), Nov 23-24; CSB Bank (India), Dec 24; livi bank (Hong Kong), Dec 26; Shinhan Bank Vietnam's second stop on Dec 23: lengths not reported.
+- Banco do Nordeste (Brazil), Nov 23-24; CSB Bank (India), Dec 24; Shinhan Bank Vietnam's second stop on Dec 23: lengths not reported.
 - SBI Shinsei Bank (Japan): app off since Dec 18; the bank has not confirmed the link to SBI Neo Banking.
 - Bank Kalsel (Indonesia), Himalayan Bank (Nepal), City Union Bank (India), Caixa Económica da Misericórdia de Angra and Banco BAI Europa (Portugal), Sumeria and BNP Paribas Factor (France), Spot Money (South Africa), Timo (Vietnam), CU*Answers credit unions (US), Janata, Mercantile and NCC banks (Bangladesh): not checked.
 - Kyrgyzstan (Dec 14), Cambodia (Dec 24) and Ghana (late November): the central banks named no banks.

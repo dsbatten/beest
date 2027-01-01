@@ -1,0 +1,31 @@
+{
+ "first": {
+  "date": "2027-01-01",
+  "used": 100,
+  "parts": {
+   "trackers": "all four opened, but 9 names on them were not searched",
+   "news": "done",
+   "kyc": "done",
+   "rest": "three more trackers read; only one extra regional news search",
+   "offline": "about 25 older entries not rechecked; new leads not opened",
+   "holding_bay": "done",
+   "figures": "done"
+  },
+  "trackers_opened": [
+   "matt.security",
+   "databreach.watch",
+   "investin.news",
+   "bankincidents.org"
+  ],
+  "refused": [
+   {
+    "url": "https://technewsreel.com/cybersecurity/westport-federal-credit-union-breach-exposes-ssns-and-financial-data",
+    "covered": true
+   },
+   {
+    "url": "https://actueel365.nl/cyberaanvallen-nederlandse-banken-update-1-januari-2027",
+    "covered": true
+   }
+  ]
+ }
+}

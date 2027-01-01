@@ -204,7 +204,8 @@
   "what": "Loan applicants' personal details",
   "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
   "bank": true,
-  "via": "SMBC Consumer Finance"
+  "via": "SMBC Consumer Finance",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Dai-Shi Hokuetsu Bank",
@@ -260,11 +261,12 @@
   "name": "Hiroshima Bank",
   "country": "Japan",
   "disclosed": "2026-11-05",
-  "records": null,
+  "records": 747,
   "what": "Loan applicant details",
-  "source": "https://www.hirogin.co.jp/information/info261105/info261105.pdf",
+  "source": "https://iraw.rcc.jp/topics/articles/37724",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Hokuyo Bank",
@@ -274,7 +276,8 @@
   "what": "Loan applicants' personal details",
   "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
   "bank": true,
-  "via": "SMBC Consumer Finance"
+  "via": "SMBC Consumer Finance",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Juhachi Shinwa Bank",
@@ -304,7 +307,8 @@
   "what": "Possible: loan applicant details",
   "source": "https://jouhourouei.clipmaster.jp/sectors/bank",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Kumamoto Bank",
@@ -573,7 +577,8 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank",
-  "kyc_what": "ID or passport numbers, card numbers"
+  "kyc_what": "ID or passport numbers, card numbers",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Kagoshima Bank",
@@ -583,7 +588,8 @@
   "what": "Payment app data",
   "source": "https://www.kagin.co.jp/important/20261120_094.html",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Minami-Nippon Bank",
@@ -593,7 +599,8 @@
   "what": "Payment app data",
   "source": "https://nangin.jp/information/contents/RELEASE_20261120_paydon_service_suspended.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Sumitomo Mitsui Banking Corporation",
@@ -739,7 +746,8 @@
   "records": null,
   "what": "Archived client and staff data",
   "source": "https://www.maerki-baumann.ch/en",
-  "bank": true
+  "bank": true,
+  "rechecked": "2027-01-01"
  },
  {
   "name": "BRED Banque Populaire",
@@ -909,7 +917,8 @@
   "records": null,
   "what": "Customer data reached through an employee's computer",
   "source": "https://playciso.com/breach-index/lcnb",
-  "bank": true
+  "bank": true,
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank Kalsel",
@@ -931,7 +940,8 @@
   "source": "https://bytewire.news/first-national-bank-of-hartford-discloses-september-network-intrusion-affecting-ssns-financial-data/",
   "bank": true,
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Regional Australia Bank",
@@ -958,7 +968,8 @@
    "covered": "Bank; the files were held by its ID-check supplier AU10TIX",
    "ids": "copies of ID documents, selfies and Dutch national ID numbers",
    "by": "Saxo Bank's notice to customers of December 11, 2026, which says they may have been viewed and downloaded"
-  }
+  },
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Andbank",
@@ -968,7 +979,8 @@
   "what": "Card numbers and security codes (~3% of the country's cards)",
   "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
   "bank": true,
-  "via": "Redsys"
+  "via": "Redsys",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Creand",
@@ -978,7 +990,8 @@
   "what": "Card numbers and security codes (~3% of the country's cards)",
   "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
   "bank": true,
-  "via": "Redsys"
+  "via": "Redsys",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "MoraBanc",
@@ -988,7 +1001,8 @@
   "what": "Card numbers and security codes (~3% of the country's cards)",
   "source": "https://www.diariandorra.ad/nacional/261212/filtracio-dades-afecta-banca-torna-posar-pais-alerta_210871.html",
   "bank": true,
-  "via": "Redsys"
+  "via": "Redsys",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Artea",
@@ -1096,7 +1110,8 @@
   "records": null,
   "what": "Loyalty-point service at cash machines; still being checked",
   "source": "https://www.lawsonbank.jp/emergency/pdf/20261217_01_news.pdf",
-  "bank": true
+  "bank": true,
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Loop / Starpay",
@@ -2073,7 +2088,8 @@
   "records": null,
   "what": "E-wallet app shut; customer data may be affected",
   "source": "https://newsbytes.ph/2026/12/20/bpi-takes-vybe-app-offline-after-possible-customer-data-breach/",
-  "bank": true
+  "bank": true,
+  "rechecked": "2027-01-01"
  },
  {
   "name": "SCU Credit Union",
@@ -2126,7 +2142,8 @@
    "covered": "Payments company that must identify its customers; the files were held by its ID-check supplier AU10TIX",
    "ids": "copies of identity documents and selfies",
    "by": "Payoneer Europe Limited's notice to customers, as reported by FrenchBreaches and repeated by Biometric Update; the notice itself was not seen"
-  }
+  },
+  "rechecked": "2027-01-01"
  },
  {
   "name": "CoinTrade (Mercury)",
@@ -2189,7 +2206,8 @@
    "basis": "records exposed",
    "by": "the bank, in its notice to MyBroker users, as reported by N1 and 24ur",
    "words": "after a cyberattack on one of its outside service providers, attackers gained unauthorized access to a limited set of MyBroker users' data: identification and contact details, IBAN and securities held; no passwords, no unauthorized transactions"
-  }
+  },
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Himachal Pradesh State Co-operative Bank",
