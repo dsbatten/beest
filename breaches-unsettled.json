@@ -411,5 +411,19 @@
   "covers": [
    "TruNorth Federal Credit Union"
   ]
+ },
+ {
+  "name": "Westport Federal Credit Union",
+  "country": "US",
+  "disclosed": "2026-12-21",
+  "records": null,
+  "what": "Personal information may have been accessed",
+  "source": "https://www.cutoday.info/Fresh-Today/Westport-FCU-Reports-Data-Breach-Social-Security-Card-Numbers-Potentially-Exposed",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "not_kyc": "Already on the KYC table",
+  "note": "Its letter of December 21 gives no cause and does not say anyone got in."
  }
 ]

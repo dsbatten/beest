@@ -2629,12 +2629,7 @@
    "ids": "Social Security and driver's license numbers",
    "by": "its letter filed with Massachusetts regulators (65 residents of the state; no total given)"
   },
-  "bank": true,
-  "hack": {
-   "basis": "records exposed",
-   "by": "its letter filed with Massachusetts regulators",
-   "words": "personal information may have been accessed without authorization; data breach notice sent to members"
-  }
+  "not_hacked": "Letter says only that information may have been accessed; in the unsettled file"
  },
  {
   "name": "Kinki Labour Bank",
