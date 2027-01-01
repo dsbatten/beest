@@ -1723,5 +1723,18 @@
   "note": "Emergency stop from 8:40 pm; no return date",
   "cause": "precaution",
   "rechecked": "2027-01-01"
+ },
+ {
+  "name": "Banco do Nordeste",
+  "country": "Brazil",
+  "service": "Some digital channels",
+  "since": "2026-11-23",
+  "since_approx": false,
+  "source": "https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-adota-medidas-de-seguran%C3%A7a-para-os-seus-canais-digitais/44540",
+  "status": "back",
+  "back": "2026-11-24",
+  "back_approx": true,
+  "cause": "attack",
+  "note": "Access restored gradually"
  }
 ]
