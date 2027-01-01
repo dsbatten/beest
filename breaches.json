@@ -88,7 +88,7 @@
   "what": "Taken from 51 customers' accounts; personal data accessed",
   "source": "https://denikn.cz/minuta/2535222",
   "bank": true,
-  "rechecked": "2026-12-31",
+  "rechecked": "2027-01-01",
   "usd_unknown": true
  },
  {
@@ -2022,7 +2022,7 @@
   "what": "Online banking shut; basic customer information accessed",
   "source": "https://gozo.news/129724/bov-data-breach-confidentiality-of-certain-customer-information-has-been-affected",
   "bank": true,
-  "rechecked": "2026-12-31"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "TD Bank",
@@ -2228,7 +2228,7 @@
    "ids": "name with birth date",
    "by": "the bank, in its letters to customers, as reported by IT Finanzmagazin and Android Digital"
   },
-  "rechecked": "2026-12-31"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Saxo SIM",
@@ -2438,6 +2438,22 @@
    "covered": "Electronic money institution",
    "ids": "names with identity document details, in a limited number of cases",
    "by": "the company, as reported by Ethnos and ERT"
+  }
+ },
+ {
+  "name": "Nanairo Life",
+  "country": "Japan",
+  "disclosed": "2026-12-28",
+  "records": 4,
+  "what": "Names, birth dates and medical history; still being investigated",
+  "source": "https://www.nanairolife.co.jp/app2/wp-content/uploads/2026/12/20261228.pdf",
+  "kyc": true,
+  "sector": "Life insurer",
+  "rechecked": "2027-01-01",
+  "kyc_test": {
+   "covered": "Life insurer",
+   "ids": "names with birth dates, from application and health disclosure forms",
+   "by": "the company's first notice of December 28, 2026, which says 4 customers are confirmed so far and more may follow"
   }
  }
 ]

@@ -91,8 +91,8 @@
   "since_approx": false,
   "source": "https://www.rd.nl/a/meerdere-banken-offline-door-veiligheidsincident-oorzaak-lijkt-breder-dan-een-softwarebedrijf",
   "status": "offline",
-  "note": "No recovery expected Dec 30",
-  "last_report": "2026-12-30",
+  "note": "Portal not expected back before Dec 31",
+  "last_report": "2026-12-31",
   "cause": "attack"
  },
  {
@@ -128,7 +128,7 @@
   "source": "https://www.cybersecurity360.it/nuove-minacce/attacco-a-cse-che-cosa-si-sa-del-blocco-su-milioni-di-conti-correnti/",
   "status": "back",
   "back": "2026-12-28",
-  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "note": "Via supplier CSE; second stop since Dec 31 listed separately",
   "cause": "attack"
  },
  {
@@ -365,7 +365,7 @@
   "source": "https://www.dutchitchannel.nl/news/768476/drie-belgische-banken-beperken-digitale-diensten-door-cyberdreiging",
   "status": "back",
   "back": "2026-12-28",
-  "note": "Second stop announced: Dec 31, 6 pm to Jan 4, 9 am",
+  "note": "Second stop since Dec 31 listed separately",
   "cause": "precaution"
  },
  {
@@ -543,11 +543,11 @@
   "service": "Internet and mobile banking",
   "since": "2026-12-25",
   "since_approx": false,
-  "source": "https://www.arecenze.cz/clanky/ceske-banky-jsou-pod-utokem-2026-jt-banka-vypnula-bankovnictvi-fio-vratila-klientum-asi-500-000-eur/",
+  "source": "https://www.ceskenoviny.cz/zpravy/2920731",
   "status": "offline",
-  "last_report": "2026-12-30",
+  "last_report": "2026-12-31",
   "cause": "hacked",
-  "note": "Expected back in the next few days; payments through a banker since Dec 30"
+  "note": "Bank plans to restart both early in the week of Jan 4"
  },
  {
   "name": "Hranilnica LON",
@@ -1049,7 +1049,7 @@
   "source": "https://www.blogsicilia.it/oltrelostretto/attacco-hacker-cse-home-banking-bloccato-banche-stop-capodanno-cosa-fare/1353166/",
   "status": "back",
   "back": "2026-12-28",
-  "note": "Via supplier CSE, which plans another stop Dec 31 to Jan 4",
+  "note": "Via supplier CSE; second stop since Dec 31 listed separately",
   "cause": "attack"
  },
  {
@@ -1195,5 +1195,161 @@
   "last_report": "2026-12-30",
   "note": "Cards being replaced; online banking back since the evening of Dec 27",
   "cause": "hacked"
+ },
+ {
+  "name": "Banca Generali",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Cassa di Ravenna",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Popolare Pugliese",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca di Piacenza",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca di Imola",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Banco di Lucca e del Tirreno",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Imprebanca",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Tyche Bank",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "Banca Più",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "SANFELICE 1893 Banca Popolare",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
+  "cause": "attack"
+ },
+ {
+  "name": "SANFELICE 1893 Banca Popolare",
+  "country": "Italy",
+  "service": "App and online banking",
+  "since": "2026-12-25",
+  "since_approx": false,
+  "source": "https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722",
+  "status": "back",
+  "back": "2026-12-28",
+  "note": "Via supplier CSE; second stop since Dec 31 listed separately",
+  "cause": "attack"
+ },
+ {
+  "name": "Beobank",
+  "country": "Belgium",
+  "service": "Instant payments",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://techpulse.be/nieuws/509634/beobank-zet-instantbetalingen-opnieuw-uit-tot-en-met-4-januari-vanwege-cyberaanvallen/",
+  "status": "offline",
+  "last_report": "2026-12-31",
+  "note": "From 6 pm; planned to end Jan 4, 9 am",
+  "cause": "precaution"
+ },
+ {
+  "name": "Mizuho Bank",
+  "country": "Japan",
+  "service": "Online banking, app and phone banking",
+  "since": "2027-01-01",
+  "since_approx": false,
+  "source": "https://finance.yahoo.com/technology/articles/japans-mizuho-bank-halt-online-013619877.html",
+  "status": "offline",
+  "last_report": "2027-01-01",
+  "note": "From 2 am; planned to end Jan 3, 8 am",
+  "cause": "precaution"
  }
 ]

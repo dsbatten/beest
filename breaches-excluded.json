@@ -156,5 +156,17 @@
     "no_data": true,
     "excluded": "Cause of the transfers not disclosed by the bank or the central bank",
     "excluded_on": "2026-12-31"
+  },
+  {
+    "name": "ICICI Bank",
+    "country": "India",
+    "disclosed": "2026-12-31",
+    "records": null,
+    "what": "App and internet banking down for hours",
+    "source": "https://dailypioneer.com/business/icici-bank-digital-banking-services-restored-after-outage",
+    "bank": true,
+    "no_data": true,
+    "excluded": "Outage; internal technical issue, per the bank, which denied any cyber breach",
+    "excluded_on": "2027-01-01"
   }
 ]

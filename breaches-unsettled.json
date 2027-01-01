@@ -99,7 +99,8 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01",
+  "note": "January 1: the bank says it found unauthorized activity directed at its digital banking platform; nobody has said whether anyone got in (breakingbelizenews.com, December 29)."
  },
  {
   "name": "Bank of Cyprus",
@@ -125,7 +126,7 @@
   "rechecked": "2026-12-29",
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-31"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "International Bank of Tajikistan",
@@ -161,7 +162,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "NIBC",
@@ -173,7 +174,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Ayvens Bank",
@@ -185,7 +186,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-30"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "livi bank",
@@ -210,7 +211,7 @@
   "no_data": true,
   "via": "CSE",
   "unsettled_since": "2026-12-30",
-  "last_checked": "2026-12-31",
+  "last_checked": "2027-01-01",
   "note": "CSE (IT supplier to 223 Italian banks and lenders) says a hacker attack from December 24 was neutralized with no data or money taken, and that it shut apps and online banking itself as a precaution. It has not said whether anyone got into its systems, or what kind of attack it was. No statement found from the Bank of Italy, the police or the national cybersecurity agency. Also named in press reports: Cassa di Ravenna, Banca Popolare Pugliese. Reported by a reader on December 30."
  },
  {
@@ -272,8 +273,8 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-31",
-  "last_checked": "2026-12-31",
-  "note": "Press reports say attackers reached part of its systems, with no source named. The bank says the incident was confined to its internal environment."
+  "last_checked": "2027-01-01",
+  "note": "Press reports say attackers reached part of its systems, with no source named. The bank says the incident was confined to its internal environment. January 1: two Brazilian outlets write that the attackers reached an intermediate layer of the Pix system, but neither quotes the bank saying so; the bank's words are a security incident restricted to its internal environment."
  },
  {
   "name": "Caisse d'Épargne",
@@ -288,5 +289,19 @@
   "unsettled_since": "2026-12-31",
   "last_checked": "2026-12-31",
   "note": "The bank's email says potentially exposed; nobody has said that anyone got in."
+ },
+ {
+  "name": "Banque Populaire",
+  "country": "France",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Company names and IBANs potentially exposed at its e-invoicing supplier",
+  "source": "https://www.dpo-partage.fr/banque-populaire-ipaidthat-incident-securite-clients-professionnels-verifications/",
+  "bank": true,
+  "no_data": true,
+  "via": "iPaidThat",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Same supplier incident as Caisse d'Épargne (December 25). The bank's email says potentially exposed; it is not known whether data was taken."
  }
 ]
