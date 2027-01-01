@@ -9,7 +9,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "BAI Europa",
@@ -22,7 +22,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Banco de la Nación",
@@ -35,19 +35,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
- },
- {
-  "name": "Cathay United Bank",
-  "country": "Taiwan",
-  "disclosed": "2026-12-20",
-  "records": null,
-  "what": "Services shut after an attack",
-  "source": "https://www.cna.com.tw/news/afe/202612210200.aspx",
-  "bank": true,
-  "no_data": true,
-  "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Caixa Agrícola de Mafra",
@@ -60,7 +48,7 @@
   "no_data": true,
   "rechecked": "2026-12-29",
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Caixa Geral de Depósitos",
@@ -125,7 +113,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "Kotak Mahindra Bank",
@@ -137,7 +125,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-29"
+  "last_checked": "2027-01-01"
  },
  {
   "name": "BNG Bank",
