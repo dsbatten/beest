@@ -214,11 +214,23 @@ hacked_list = {e["name"] for e in json.load(open("breaches.json", encoding="utf-
 print("Check the cause: on the hacked table, not marked hacked here:", [e["name"] for e in rows if e["name"] in hacked_list and e["cause"] != "hacked"])
 print(title, "| causes", num, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)
 
-# Every bank shut by an attack must also have been judged for the hacked table: on it, waiting (by name or under "covers"), or excluded.
-_judged = set()
-for _f in ("breaches.json", "breaches-unsettled.json", "breaches-excluded.json"):
-    for _e in json.load(open(_f, encoding="utf-8")):
-        _judged |= {_e["name"], *_e.get("covers", [])}
-_todo = sorted({e["name"] for e in json.load(open("banks-offline.json", encoding="utf-8")) if e["cause"] in ("attack", "hacked")} - _judged)
-if _todo:
-    print("NOT YET JUDGED for the hacked table (add each to breaches.json, breaches-unsettled.json or breaches-excluded.json):", _todo)
+# ALL THREE TABLES, BOTH WAYS (Daniel, January 1, 2027): a fact added to one table is tested against the other two in the same run.
+# Each name printed below needs an entry in the table named, or its reason in a not_hacked, not_offline or not_kyc field.
+import re
+def _l(f): return json.load(open(f, encoding="utf-8"))
+_b, _u, _x, _o = _l("breaches.json"), _l("breaches-unsettled.json"), _l("breaches-excluded.json"), _l("banks-offline.json")
+_judged = {n for e in _u + _x + [e for e in _b if e.get("bank")] for n in [e["name"], *e.get("covers", [])]}
+_on = {e["name"] for e in _o}
+_recent = [e for e in _b if e["disclosed"] >= (today - dt.timedelta(days=B.DAYS - 1)).isoformat()]
+_id = r"social security|\bID\b|passport|licen[sc]e|identity|birth"
+_off = r"shut|stopp|offline|\bdown\b|unavailable|suspend|outage|halt"
+_todo = {
+    "Banks Hacked (or unsettled, or excluded)": {e["name"] for e in _o if e["cause"] in ("attack", "hacked") and e["name"] not in _judged}
+        | {e["name"] for e in _recent if e.get("kyc") and not e.get("bank") and not e.get("not_hacked") and re.search("bank|credit union", e["name"] + " " + (e.get("sector") or ""), re.I)},
+    "Banks Offline": {e["name"] for e in [e for e in _recent if e.get("bank")] + _u + _x if re.search(_off, e["what"], re.I) and not e.get("not_offline")
+        and e["name"] not in _on and not any(n.startswith(e["name"]) for n in _on)},
+    "KYC Breaches": {e["name"] for e in _recent if e.get("bank") and not e.get("kyc") and not e.get("not_kyc") and re.search(_id, e["what"], re.I)},
+}
+for _t, _n in _todo.items():
+    if _n:
+        print(f"NOT YET TESTED for {_t}:", sorted(_n))

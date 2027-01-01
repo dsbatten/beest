@@ -530,7 +530,8 @@
   "what": "Internal customer numbers and birth dates",
   "source": "https://www.higobank.co.jp/article/newsrelease/files/8fd2efd2f36acf7ffc3528883ab8c68ad28e69d4.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "not_kyc": "Birth dates with internal customer numbers, no names"
  },
  {
   "name": "MUFG Bank",
@@ -617,7 +618,8 @@
   "what": "Birth dates and gender, not linked to names",
   "source": "https://security-karte.jp/incidents/smbc-karte-2026/",
   "bank": true,
-  "via": "KARTE"
+  "via": "KARTE",
+  "not_kyc": "Birth dates not linked to names"
  },
  {
   "name": "Banque Delubac & Cie",
@@ -745,7 +747,8 @@
   "what": "Social Security and account numbers, taken by a former employee",
   "source": "https://oag.ca.gov/system/files/CIBC_Individual%20Notification%20Sample.pdf",
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "not_hacked": "Taken by a former employee"
  },
  {
   "name": "Maerki Baumann",
@@ -1098,7 +1101,13 @@
   "what": "Social Security and account numbers",
   "source": "https://allaboutlawyer.com/north-dallas-bank-trust-data-breach/",
   "kyc": true,
-  "sector": "Bank"
+  "sector": "Bank",
+  "bank": true,
+  "hack": {
+   "basis": "records exposed",
+   "by": "its report to the Texas Attorney General",
+   "words": "data breach from October 10 to 30 exposing names, Social Security numbers and account numbers of 347 people"
+  }
  },
  {
   "name": "Burgan Bank",
@@ -1171,7 +1180,8 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2027-01-01"
+  "rechecked": "2027-01-01",
+  "not_kyc": "Exposure only possible, not confirmed"
  },
  {
   "name": "Miyazaki Bank",
@@ -1192,7 +1202,8 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2027-01-01"
+  "rechecked": "2027-01-01",
+  "not_kyc": "Exposure only possible, not confirmed"
  },
  {
   "name": "SC First Bank",
@@ -1230,7 +1241,8 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2027-01-01"
+  "rechecked": "2027-01-01",
+  "not_kyc": "Exposure only possible, not confirmed"
  },
  {
   "name": "AMP Bank",
@@ -1347,7 +1359,8 @@
   "what": "Social Security and account numbers",
   "source": "https://mallory.ai/stories/01a29959-f225-7bba-8f71-38aaa15f8546",
   "kyc": true,
-  "sector": "Bank software"
+  "sector": "Bank software",
+  "not_hacked": "Software supplier, not a bank"
  },
  {
   "name": "Cidel Bank & Trust",
@@ -1566,7 +1579,8 @@
   "what": "Tax ID and account numbers",
   "source": "https://gazetadopovo.com.br/economia/bc-comunica-segundo-maior-vazamento-de-dados-da-historia-do-pix",
   "kyc": true,
-  "sector": "Digital bank"
+  "sector": "Digital bank",
+  "not_hacked": "Payment company; the central bank blames a fault in its systems"
  },
  {
   "name": "ONE Bank",
@@ -2110,7 +2124,13 @@
   "kyc": true,
   "sector": "Credit union",
   "via": "Abrigo",
-  "rechecked": "2027-01-01"
+  "rechecked": "2027-01-01",
+  "bank": true,
+  "hack": {
+   "basis": "records exposed",
+   "by": "its filing with Massachusetts regulators, as reported by Credit Union Daily",
+   "words": "someone gained unauthorized access to supplier Abrigo's platform"
+  }
  },
  {
   "name": "Sallie Mae Bank",
@@ -2201,7 +2221,8 @@
    "basis": "access stated",
    "by": "the bank (central bank of Japan's labour banks), as reported by Security Measures Lab",
    "words": "traces of unauthorized access from outside were found in the loan application system; no leak of customer data confirmed as of December 22"
-  }
+  },
+  "not_offline": "Its member banks are listed"
  },
  {
   "name": "BKS Bank",
@@ -2322,7 +2343,8 @@
    "basis": "records exposed",
    "by": "the bank and PBZ Card, in their notice to clients, as reported by Index.hr",
    "words": "unauthorized access was established to a smaller part of the data in the logs of a supplier's contact-centre software, including clients' OIB (ID) numbers and email addresses; money and financial data not affected"
-  }
+  },
+  "not_kyc": "ID numbers and emails without names"
  },
  {
   "name": "Hamamatsu Iwata Shinkin Bank",
@@ -2398,6 +2420,12 @@
    "covered": "Credit union",
    "ids": "names with Social Security numbers and government ID numbers",
    "by": "the credit union's reports to the Vermont and Texas attorneys general; total also given by CUToday"
+  },
+  "bank": true,
+  "hack": {
+   "basis": "records exposed",
+   "by": "its reports to the Texas and Vermont attorneys general",
+   "words": "data breach exposing names, Social Security numbers, government ID and account numbers of 345,349 people"
   }
  },
  {
@@ -2600,6 +2628,131 @@
    "covered": "Credit union",
    "ids": "Social Security and driver's license numbers",
    "by": "its letter filed with Massachusetts regulators (65 residents of the state; no total given)"
+  },
+  "bank": true,
+  "hack": {
+   "basis": "records exposed",
+   "by": "its letter filed with Massachusetts regulators",
+   "words": "personal information may have been accessed without authorization; data breach notice sent to members"
+  }
+ },
+ {
+  "name": "Kinki Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://atsoho.com/blog/rokin-loan-system-unauthorized-access",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Tohoku Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://www.tohoku-rokin.or.jp/media/files/whatsnew/2026/20261223.pdf",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Okinawa Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://www.okinawa-rokin.or.jp/userfiles/files/autoupload/20261223ro-nuketuke.pdf",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Kyushu Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://kyusyu-rokin.com/article_source/data/important/files/important_20261223.pdf",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Nagano Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://www.nagano-rokin.co.jp/storage/upload/news/7DkiYGkVULuisc5JUBR8rybvz8yDbvRd7uVa7VPj.pdf",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Hokkaido Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://atsoho.com/blog/rokin-loan-system-unauthorized-access",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "Shizuoka Labour Bank",
+  "country": "Japan",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Shared loan system shut; no leak confirmed",
+  "source": "https://rocket-boys.co.jp/security-measures-lab/rokin-loan-application-system-unauthorized-access-20261222/",
+  "bank": true,
+  "via": "Rokinren Bank",
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "Rokinren Bank, which runs the system the labour banks share",
+   "words": "traces of unauthorized access from outside were found in the shared loan application system"
   }
  }
 ]
