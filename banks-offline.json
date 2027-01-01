@@ -7,9 +7,11 @@
   "since_approx": false,
   "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
   "status": "offline",
-  "note": "Via supplier SBI NeoBank; online banking also off over New Year",
+  "note": "Supplier: not back before late January",
   "last_report": "2026-12-31",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21"
  },
  {
   "name": "Sendai Bank",
@@ -19,9 +21,11 @@
   "since_approx": false,
   "source": "https://www.kirayaka.co.jp/release/pdf/20261222.pdf",
   "status": "offline",
-  "note": "Via supplier SBI NeoBank; online banking also off over New Year",
+  "note": "Supplier: not back before late January",
   "last_report": "2026-12-31",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21"
  },
  {
   "name": "Chikuho Bank",
@@ -33,7 +37,8 @@
   "status": "offline",
   "note": "Same supplier stop; last confirmed off Dec 21",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Towa Bank",
@@ -45,7 +50,8 @@
   "status": "offline",
   "note": "Same supplier stop; last confirmed off Dec 21",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Hanseatic Bank",
@@ -57,7 +63,8 @@
   "status": "offline",
   "note": "One report gives Dec 19 as the start",
   "last_report": "2026-12-31",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of Valletta",
@@ -69,7 +76,8 @@
   "status": "offline",
   "note": "Third stop since Dec 23",
   "last_report": "2026-12-31",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Deželna banka Slovenije",
@@ -81,7 +89,8 @@
   "status": "offline",
   "note": "Branches reopened Dec 30; no date for online banking",
   "last_report": "2027-01-01",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "BNG Bank",
@@ -93,7 +102,8 @@
   "status": "offline",
   "note": "Portal not expected back before Dec 31",
   "last_report": "2026-12-31",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Degroof Petercam",
@@ -105,7 +115,8 @@
   "status": "offline",
   "note": "Precaution; no attack reported",
   "last_report": "2026-12-30",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Caixa Geral de Depósitos",
@@ -228,7 +239,8 @@
   "status": "uncertain",
   "last_report": "2026-12-21",
   "note": "App back since Dec 22; web banking not confirmed",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "BAI Europa",
@@ -236,11 +248,14 @@
   "service": "Digital channels",
   "since": "2026-12-11",
   "since_approx": false,
-  "source": "https://www.secnews.gr/en/760990/caixa-geral-deposits-kyvernoepithesi/",
-  "status": "uncertain",
-  "last_report": "2026-12-22",
-  "note": "19 days if still offline",
-  "cause": "attack"
+  "source": "https://www.bancobaieuropa.pt/pt/empresas/",
+  "status": "back",
+  "note": "Off until at least Dec 24",
+  "cause": "attack",
+  "rechecked": "2027-01-01",
+  "back": "2027-01-01",
+  "back_approx": true,
+  "hours": 312
  },
  {
   "name": "Bank of the Philippine Islands (VYBE)",
@@ -251,7 +266,8 @@
   "source": "https://bitpinas.com/fintech/bpi-vybe-app-remains-offline/",
   "status": "uncertain",
   "last_report": "2026-12-22",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Belize Bank",
@@ -267,13 +283,15 @@
  {
   "name": "Caixa Agrícola de Mafra",
   "country": "Portugal",
-  "service": "Online banking",
+  "service": "Online banking for businesses",
   "since": "2026-12-21",
   "since_approx": true,
-  "source": "https://www.secnews.gr/en/760990/caixa-geral-deposits-kyvernoepithesi/",
+  "source": "https://www.ciberseguranca.pt/quatro-bancos-portugueses-ciberataques-dezembro-2026-o-que-fazer/",
   "status": "uncertain",
-  "last_report": "2026-12-22",
-  "cause": "attack"
+  "last_report": "2026-12-24",
+  "cause": "attack",
+  "rechecked": "2027-01-01",
+  "note": "Personal customers back by Dec 23"
  },
  {
   "name": "Thémis Banque",
@@ -285,7 +303,8 @@
   "status": "uncertain",
   "last_report": "2026-12-25",
   "cause": "hacked",
-  "note": "Bank's letter of Dec 24: off until the first days of January"
+  "note": "Bank's letter of Dec 24: off until the first days of January",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of India",
@@ -296,7 +315,8 @@
   "source": "https://www.thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Taipei Star Bank",
@@ -319,7 +339,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Bank expected to restore Dec 28 evening",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Ayvens Bank",
@@ -331,7 +352,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Website logins back since Dec 29",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Nagelmackers",
@@ -343,7 +365,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Suspected break-in on two servers; bank reports no customer data leak",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "NIBC",
@@ -355,7 +378,8 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "Website also taken offline",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Beobank",
@@ -392,7 +416,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Nanto Bank",
@@ -403,7 +430,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Yamaguchi Bank",
@@ -414,7 +444,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Momiji Bank",
@@ -425,7 +458,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Kitakyushu Bank",
@@ -436,7 +472,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Ehime Bank",
@@ -447,7 +486,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Tomato Bank",
@@ -458,7 +500,10 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01",
+  "announced_until": "2027-01-21",
+  "note": "Supplier: not back before late January"
  },
  {
   "name": "Tsukuba Bank",
@@ -469,7 +514,8 @@
   "source": "https://teleport.jp/dataiscity/news-bank-apps-20261220-live/",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Japan Post Bank",
@@ -480,7 +526,8 @@
   "source": "https://www.gizmotimes.com/news/japan-post-bank-international-remittance-customer-data-leak-december-2026/61545",
   "status": "offline",
   "last_report": "2026-12-29",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Maybank (Malaysia)",
@@ -491,7 +538,8 @@
   "source": "https://www.lowyat.net/2026/412276/maybank-singapore-hit-by-cyberattack/",
   "status": "offline",
   "last_report": "2027-01-01",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Maybank Singapore",
@@ -502,7 +550,8 @@
   "source": "https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page",
   "status": "offline",
   "last_report": "2026-12-30",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank Islam",
@@ -513,7 +562,8 @@
   "source": "https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security",
   "status": "offline",
   "last_report": "2026-12-30",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Affin Bank",
@@ -525,7 +575,8 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "Expected back Jan 4",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Penta Bank",
@@ -535,8 +586,9 @@
   "since_approx": false,
   "source": "https://www.zive.cz/clanky/dve-ceske-banky-jsou-mimo-provoz-jednu-odstavil-kyberutok-a-unikla-ji-data/sc-3-a-245233/default.aspx",
   "status": "offline",
-  "last_report": "2026-12-28",
-  "cause": "precaution"
+  "last_report": "2026-12-29",
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "J&T Banka",
@@ -548,7 +600,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "cause": "hacked",
-  "note": "Bank plans to restart both early in the week of Jan 4"
+  "note": "Bank plans to restart both early in the week of Jan 4",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Hranilnica LON",
@@ -570,7 +623,8 @@
   "source": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta",
   "status": "offline",
   "last_report": "2027-01-01",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "BGL BNP Paribas",
@@ -705,7 +759,8 @@
   "source": "https://www.indiancooperative.com/co-op-news-snippets/himachal-stcb-hit-by-rs-90-lakh-cyber-fraud-one-arrested/",
   "status": "offline",
   "last_report": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Rajasthan State Co-operative Bank (Apex)",
@@ -717,7 +772,8 @@
   "status": "offline",
   "last_report": "2026-12-28",
   "note": "Shared gateway of 29 co-operative banks shut",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of India (Kenya)",
@@ -728,7 +784,8 @@
   "source": "https://techtrendske.co.ke/2026/12/22/bank-of-india-kenya-mobile-banking-suspension/",
   "status": "uncertain",
   "last_report": "2026-12-22",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of India (Uganda)",
@@ -739,7 +796,8 @@
   "source": "https://www.ceo.co.ug/cyber-hit-and-run-bank-of-india-suspends-mobile-banking-in-uganda-two-days-after-disclosing-attempted-hack-in-kenya/",
   "status": "uncertain",
   "last_report": "2026-12-24",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Cathay United Bank",
@@ -750,7 +808,8 @@
   "source": "https://www.cna.com.tw/news/afe/202612210020.aspx",
   "status": "uncertain",
   "last_report": "2026-12-21",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Sonali Bank",
@@ -883,7 +942,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Prime Bank",
@@ -895,7 +955,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Madhumati Bank",
@@ -907,7 +968,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "ONE Bank",
@@ -919,7 +981,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Standard Islami Bank",
@@ -931,7 +994,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Shahjalal Islami Bank",
@@ -943,7 +1007,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Agrani Bank",
@@ -955,7 +1020,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Trust Bank",
@@ -967,7 +1033,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Shimanto Bank",
@@ -979,7 +1046,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "NRBC Bank",
@@ -991,7 +1059,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "NRB Bank",
@@ -1003,7 +1072,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "National Bank",
@@ -1015,7 +1085,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Uttara Bank",
@@ -1027,7 +1098,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "AB Bank",
@@ -1039,7 +1111,8 @@
   "status": "uncertain",
   "last_report": "2026-12-22",
   "hi_to": "2026-12-27",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Cassa di Ravenna",
@@ -1123,7 +1196,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Other transfers back by Dec 28",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank Muamalat",
@@ -1135,7 +1209,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "No return date; app open 6 am to 9 pm",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "MBSB Bank",
@@ -1147,7 +1222,8 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "No return date",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank Simpanan Nasional (BSN)",
@@ -1159,7 +1235,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Until Jan 4",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "MCB Bank",
@@ -1171,7 +1248,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "No return date",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banco de Brasília (BRB)",
@@ -1183,7 +1261,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "No return date",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Holm Bank",
@@ -1195,7 +1274,8 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Cards being replaced; online banking back since the evening of Dec 27",
-  "cause": "hacked"
+  "cause": "hacked",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banca Generali",
@@ -1207,7 +1287,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Cassa di Ravenna",
@@ -1219,7 +1300,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banca Popolare Pugliese",
@@ -1231,7 +1313,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banca di Piacenza",
@@ -1243,7 +1326,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banca di Imola",
@@ -1255,7 +1339,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banco di Lucca e del Tirreno",
@@ -1267,7 +1352,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Imprebanca",
@@ -1279,7 +1365,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tyche Bank",
@@ -1291,7 +1378,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banca Più",
@@ -1303,7 +1391,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "SANFELICE 1893 Banca Popolare",
@@ -1315,7 +1404,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Via supplier CSE, from 6 pm; planned to end Jan 4, 7 am",
-  "cause": "attack"
+  "cause": "attack",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "SANFELICE 1893 Banca Popolare",
@@ -1339,7 +1429,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "From 6 pm; planned to end Jan 4, 9 am",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Mizuho Bank",
@@ -1351,7 +1442,8 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "From 2 am; planned to end Jan 3, 8 am",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Izola Bank",
@@ -1362,7 +1454,8 @@
   "source": "https://www.maltanewsagency.com/2027/01/malta-cyber-attack-alert-on-banks-online-services-still-limited/",
   "status": "offline",
   "last_report": "2027-01-01",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tamil Nadu Grama Bank",
@@ -1373,7 +1466,8 @@
   "source": "https://theheadandtale.com/fintech-news/tamil-nadu-grama-bank-temporarily-suspends-mobile-banking-app-amid-cyber-threat/",
   "status": "offline",
   "last_report": "2026-12-30",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "livi bank",
@@ -1396,7 +1490,8 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Planned to end Jan 4, 6 am",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Docomo SMTB",
@@ -1408,7 +1503,8 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "Planned to end Jan 4, midnight",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "SBJ Bank",
@@ -1420,6 +1516,7 @@
   "status": "offline",
   "last_report": "2026-12-31",
   "note": "Planned to end Jan 4, 8:30 am",
-  "cause": "precaution"
+  "cause": "precaution",
+  "rechecked": "2027-01-01"
  }
 ]

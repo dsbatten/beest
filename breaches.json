@@ -235,7 +235,8 @@
   "what": "Loan applicant details; app data and access tokens",
   "source": "https://www.himegin.co.jp/new_csr/pdf/20261217_1.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Fukui Bank",
@@ -338,7 +339,8 @@
   "what": "Loan applicant details",
   "source": "https://www.okb.co.jp/archive/2026/20261105-03.html",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Resona Bank",
@@ -368,7 +370,8 @@
   "what": "Loan applicant details",
   "source": "https://www.shonai.co.jp/cms_source/data/shonai/info/files/info20261105_2.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tomato Bank",
@@ -378,7 +381,8 @@
   "what": "Loan applicant details",
   "source": "https://rocket-boys.co.jp/security-measures-lab/smbc_cf_guarantee_bank_affected_14_institutions_roundup_20261106_updated/",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tsukuba Bank",
@@ -428,7 +432,8 @@
   "what": "Loan applicant details",
   "source": "https://www.surugabank.co.jp/surugabank/kojin/topics/261113.html",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tajima Bank",
@@ -438,7 +443,8 @@
   "what": "Loan applicant details",
   "source": "https://www.tajimabank.co.jp/news/important/data_leak_SMBCCF.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Tottori Bank",
@@ -458,7 +464,8 @@
   "what": "Loan applicant details",
   "source": "https://www.toyamabank.co.jp/pages/oshirase/2026/20261106.pdf",
   "bank": true,
-  "via": "supplier"
+  "via": "supplier",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Seven Bank",
@@ -502,7 +509,7 @@
   "kyc": true,
   "sector": "Bank",
   "kyc_what": "Names, tax ID numbers, some account numbers",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Herring Bank",
@@ -619,7 +626,8 @@
   "records": null,
   "what": "Some customer data; attempted transfers failed",
   "source": "https://www.cyberattaque.org/banque-delubac-des-pirates-echouent-a-voler-de-largent-mais-derobent-des-donnees-clients/",
-  "bank": true
+  "bank": true,
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Banpara (Banco do Estado do Para)",
@@ -662,7 +670,7 @@
   "what": "Personal identification data",
   "source": "https://bitlifemedia.com/2026/11/un-ciberataque-a-renta-4-banco-expone-datos-personales-de-sus-clientes/",
   "bank": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Barclays US",
@@ -717,7 +725,7 @@
   "what": "Account numbers and account passwords",
   "source": "https://news2day.co.kr/article/20261218500167",
   "bank": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Azalea",
@@ -803,7 +811,7 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Hokkoku Bank",
@@ -908,7 +916,7 @@
   "source": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649",
   "kyc": true,
   "sector": "Investments",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "LCNB National Bank",
@@ -951,7 +959,7 @@
   "what": "Contact, account and transaction details may be affected",
   "source": "https://www.bankingday.com/regional-australia-bank-is-investigating-a-cyber-security-incident-and-potential-data-breach",
   "bank": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Saxo Bank",
@@ -1045,7 +1053,7 @@
   "bank": true,
   "kyc": true,
   "sector": "Bank",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "CaixaBank",
@@ -1163,7 +1171,7 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Miyazaki Bank",
@@ -1184,7 +1192,7 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "SC First Bank",
@@ -1222,7 +1230,7 @@
   "source": "https://www.yamaguchibank.co.jp/portal/news/assets_news/news_20261217.pdf",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "AMP Bank",
@@ -1287,7 +1295,7 @@
   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
   "kyc": true,
   "sector": "Online lender",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Towa Bank",
@@ -1385,7 +1393,7 @@
   "source": "https://roams.es/actualidad/finanzas/kutxabank-avisa-afectados-acceso-no-autorizado-formularios-datos-personales/",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Sumitomo Mitsui Trust Bank",
@@ -1431,7 +1439,7 @@
   "what": "Some personal data may be affected",
   "source": "https://www.zonamovilidad.es/cajamar-kutxabank-sufren-ciberataques-comprometen-datos-personales-clientes",
   "bank": true,
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Citizens Bank",
@@ -1512,7 +1520,7 @@
   "source": "https://www.rp.pl/bezpieczenstwo/art45680851-cyberatak-na-krajowa-izbe-rozliczeniowa-zagrozone-dane-osobowe-klientow",
   "kyc": true,
   "sector": "Clearing house",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Kirayaka Bank",
@@ -1671,7 +1679,7 @@
   "source": "https://rocket-boys.co.jp/security-measures-lab/sbi-neobanking-volt-mx-data-breach-banks-roundup/",
   "bank": true,
   "via": "a supplier",
-  "rechecked": "2026-12-29"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Phillip Capital Securities",
@@ -1693,7 +1701,7 @@
   "source": "https://www.cyberattaque.org/bitstack-les-iban-et-soldes-de-comptes-de-ses-clients-menaces-apres-un-incident-chez-xpollens/",
   "kyc": true,
   "sector": "Payments",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of India",
@@ -1802,7 +1810,7 @@
   "kyc": true,
   "sector": "Crypto exchange",
   "via": "MetaM",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Rakuten Securities",
@@ -1952,7 +1960,7 @@
   "source": "https://tvn24.pl/biznes/z-kraju/atak-na-ubezpieczyciela-vienna-life-wyciekly-numery-pesel-i-dowodow-osobistych-czesci-klientow-st9390013",
   "kyc": true,
   "sector": "Life insurer",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Secta9ine",
@@ -1963,7 +1971,7 @@
   "source": "https://www.segye.com/newsView/20261222518623",
   "kyc": true,
   "sector": "Payments",
-  "rechecked": "2026-12-28"
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Onbe",
@@ -2079,7 +2087,8 @@
   "what": "Names, tax numbers and bank account numbers",
   "source": "https://crisismonitor.gr/en/2026/12/23/reports-data-leak-dias-interbank-payments-system/",
   "kyc": true,
-  "sector": "Clearing house"
+  "sector": "Clearing house",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Bank of the Philippine Islands (VYBE)",
@@ -2100,7 +2109,8 @@
   "source": "https://www.claimdepot.com/investigations/scu-credit-union-data-breach-2026",
   "kyc": true,
   "sector": "Credit union",
-  "via": "Abrigo"
+  "via": "Abrigo",
+  "rechecked": "2027-01-01"
  },
  {
   "name": "Sallie Mae Bank",
@@ -2263,7 +2273,8 @@
    "covered": "Investment broker; the files were held by its regulatory-reporting supplier Xchanging Italy",
    "ids": "name with birth date, tax code, and ID document type and number",
    "by": "Saxo SIM's notice to customers, which says files were copied between September 30 and October 2, 2026 and may contain these details"
-  }
+  },
+  "rechecked": "2027-01-01"
  },
  {
   "name": "K Bank",

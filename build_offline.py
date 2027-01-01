@@ -8,6 +8,9 @@
 #   status: "offline" (confirmed still off within the last 3 days) | "back" (the bank or a report says it is back) | "uncertain"
 #   back: the day it came back (status "back")      last_report: the last day a source confirmed it was off (status "offline" or "uncertain")
 #   An "offline" entry whose last_report is more than 3 days old is shown as uncertain: the build does this by itself.
+#   announced_until: the bank or its supplier has said the service stays off until at least this day. Until then the entry stays "offline" (red).
+#   back_approx: true when the source only shows that it was back by the "back" day; give the confirmed length in hours as well
+#   rechecked: the last day someone searched for its status, whether or not anything was found
 #   hours: used in place of the day count when a report gives hours, or 8 when it says only "overnight"
 #   length_unknown: true when no source gives the length; the bank is left out of the table; keep it under "Waiting" in offline-search.md instead
 #   hi_to: for an "uncertain" bank, the latest day it can have been off, when a later report says banks of its group are mostly back without naming each one
@@ -44,7 +47,7 @@ cut = today - dt.timedelta(days=B.DAYS - 1)
 rows = [e for e in data if D(e["since"]) >= cut]
 for e in rows:
     assert e.get("cause") in ("hacked", "attack", "precaution"), f'{e["name"]}: cause must be hacked, attack or precaution'
-    if e["status"] == "offline" and (today - D(e["last_report"])).days > 3:
+    if e["status"] == "offline" and (today - D(e["last_report"])).days > 3 and today > D(e.get("announced_until", e["last_report"])):
         e["status"] = "uncertain"
     e["h"] = hours(e)
     # an amber row could still be offline: its high figure runs to today
@@ -85,7 +88,7 @@ CORDER = {"hacked": 0, "attack": 1, "precaution": 2}
 
 def row(n, e):
     since = ("By " if e.get("since_approx") else "") + day(e["since"])
-    back = day(e["back"]) if e["status"] == "back" else ("–" if e["status"] == "offline" else "Not confirmed")
+    back = ("By " if e.get("back_approx") else "") + day(e["back"]) if e["status"] == "back" else ("–" if e["status"] == "offline" else "Not confirmed")
     cells = [f'<td class="st" data-s="{order[e["status"]]}"><span class="dot {e["status"]}" title="{LABEL[e["status"]]}"></span><span class="vh">{LABEL[e["status"]]}</span></td>',
              f'<th scope="row"><a href="{esc(e["source"])}" target="_blank" rel="noopener">{esc(e["name"])}</a></th>', f'<td>{esc(e["country"])}</td>',
              f'<td class="d" data-s="{e["since"]}"><time datetime="{e["since"]}">{since}</time></td>',
@@ -165,7 +168,7 @@ method = f'''<section class="method" id="methodology">
 <p>The totals at the top of the page are ranges for the same reason. The low figure treats every amber bank as back online since its last confirmed day, and the high figure treats it as still offline today. A bank that stopped a service twice is counted as one bank, and the days from both stops are added.</p>
 <p>Bangladesh is a special case. On December 27, the heads of several banks said that most banks there were back online, and they didn’t name each one. For the banks they didn’t name, we count no further than December 27, and we leave them out of the number still offline.</p>
 <h3 id="checks">How each bank is rechecked</h3>
-<p>We check every red and amber bank daily, for up to 60 days after its service went off:</p>
+<p>We check every red and amber bank at least every three days, for up to 60 days after its service went off:</p>
 <ol><li>We look for a new statement from the bank, its supplier or a regulator, and for recent news reports.</li>
 <li>If the service is back, we record the day and the row turns green. If it is confirmed as still off, the row stays red, or goes from amber back to red.</li>
 <li>If we find nothing new for 3 days, a red row turns amber.</li></ol>

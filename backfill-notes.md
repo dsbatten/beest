@@ -1,10 +1,16 @@
-# READ FIRST: there is ONE nightly search (Daniel, January 1, 2027)
-The task's instructions mention a second search at 4:17 am, "Breach follow-up and check". It does not exist and will not: Daniel does not want to spend the tokens. Leave nothing to it. These rules replace what the instructions say about it:
-- HOLDING BAY (10 of the 100, reserved, never skipped), straight after part 1: every entry in breaches-unsettled.json last checked 2 or more days ago, longest wait first. Search for a later statement from the bank, its supplier, a regulator, a court, a prosecutor or a stock-exchange filing. Confirmed access, exposed records or stolen money: move it to breaches.json with its "hack" field, keeping the disclosed date. DDoS or blocked: move it to breaches-excluded.json with the reason. Nothing new: set last_checked to today. 60 days without confirmation: exclude it as "Not confirmed after 60 days".
-- MISSING FIGURES (15 of the 100), next: entries of the last 60 days with records null and no no_data, or usd_unknown, or usd_checking. Those with no "rechecked" date first, then the longest wait. Fill in a figure given by the company or an authority, with its source, and set rechecked to today on every entry checked. Done when 15 searches are used or nothing is left.
-- BANKS OFFLINE: recheck the longest wait first, not the newest: entries with no "rechecked" date, then the oldest. One search can cover several banks in a country. Set "rechecked" to today (YYYY-MM-DD) on every entry searched for, whether or not anything was found. Set last_report only when a report says the service was still off.
-- LEFTOVERS: names on the trackers that were not searched go in these notes and come first the next night, straight after the four trackers.
-- STATUS: write all seven parts in the "first" section of search-status.json, then run python3 search_status.py (no argument). Put its answer at the top of the final message, with every page that would not open. Send no PushNotification: GitHub checks the same file at 5:07 am and emails Daniel if there is a problem.
+# READ FIRST: one nightly search, in two halves (Daniel, January 1, 2027)
+The task's instructions mention a second search at 4:17 am, "Breach follow-up and check". It does not exist and will not. Leave nothing to it. Where these rules and the instructions differ, these rules are newer and win.
+
+EVERY NIGHT, never skipped: new bank hacks, new KYC breaches and newly offline banks (parts 1a, 1b and 1c of the instructions, and the news searches for banks that have just gone offline). First the tracker names left over from the night before, listed below.
+
+EVERY THIRD NIGHT, one group of open cases a night, straight after part 1. Run python3 search_status.py tonight to see which one is due, and search only for that group. This replaces "recheck every entry" in part 2a of the instructions. Use up to 35 searches, longest wait first; one search can cover several banks with the same supplier, country or attack.
+- offline: every entry in banks-offline.json with status "offline" or "uncertain". Set "rechecked" to today on every entry searched for. Set last_report only when a report says the service was still off on that day. Skip an entry whose "announced_until" has not passed: the bank has already said it stays off.
+- holding_bay: every entry in breaches-unsettled.json. Search for a later statement from the bank, its supplier, a regulator, a court, a prosecutor or a stock-exchange filing. Confirmed access, exposed records or stolen money: move it to breaches.json with its "hack" field, keeping the disclosed date. DDoS or blocked: move it to breaches-excluded.json with the reason. Nothing new: set last_checked to today. 60 days without confirmation: exclude it as "Not confirmed after 60 days".
+- figures: entries of the last 60 days in breaches.json with records null and no no_data, or usd_unknown, or usd_checking. Fill in a figure given by the company or an authority, with its source, and set "rechecked" to today on every entry searched for.
+When a news search happens to answer an open case from another group, update that case too.
+Any searches left go to part 3. There is no need to use all 100: stop when the work above is done.
+
+STATUS: write trackers, news, kyc, rest and all three groups in the "first" section of search-status.json ("not due" for the two groups that are not due), then run python3 search_status.py. Put its answer at the top of the final message, with every page that would not open. Send no PushNotification: GitHub checks the same file at 5:07 am and emails Daniel if there is a problem.
 
 # Filling in October 28 to November 30, 2026
 
