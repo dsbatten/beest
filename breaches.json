@@ -2455,5 +2455,73 @@
    "ids": "names with birth dates, from application and health disclosure forms",
    "by": "the company's first notice of December 28, 2026, which says 4 customers are confirmed so far and more may follow"
   }
+ },
+ {
+  "name": "Saraswat Co-operative Bank",
+  "country": "India",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Seven transfers from the bank's own ledger account",
+  "source": "https://www.freepressjournal.in/mumbai/navi-mumbai-saraswat-banks-systems-breached-in-suspected-ai-powered-cyberattack-6-lakh-diverted-customer-deposits-unaffected",
+  "bank": true,
+  "no_data": true,
+  "rechecked": "2027-01-01",
+  "usd": 6514,
+  "hack": {
+   "basis": "money taken",
+   "by": "the bank, in its complaint to Navi Mumbai cyber police",
+   "words": "the attackers managed to access the bank's systems and divert money (INR 600,003) from the general ledger account on December 24"
+  }
+ },
+ {
+  "name": "Caisse d'Épargne",
+  "country": "France",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Business customers' company names and IBANs",
+  "source": "https://www.tomsguide.fr/des-iban-exposes-apres-une-cyberattaque-la-caisse-depargne-alerte-ses-clients/",
+  "bank": true,
+  "via": "iPaidThat",
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "records exposed",
+   "by": "its parent group BPCE, to Tom's Guide (December 31)",
+   "words": "after investigation, certain customer data was exposed: company names and IBANs, at the e-invoicing supplier iPaidThat"
+  }
+ },
+ {
+  "name": "Interactive Brokers",
+  "country": "US",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Driver's license data, at its ID-check supplier",
+  "source": "https://www.gizmotimes.com/news/interactive-brokers-au10tix-data-breach-massachusetts/61766",
+  "kyc": true,
+  "kyc_what": "Driver's license data, at its ID-check supplier",
+  "sector": "Broker",
+  "via": "AU10TIX",
+  "rechecked": "2027-01-01",
+  "kyc_test": {
+   "covered": "Broker",
+   "ids": "customers' driver's license data held by the company that checks their ID",
+   "by": "the broker's filing with Massachusetts (174 residents; no total given)"
+  }
+ },
+ {
+  "name": "Plus500US",
+  "country": "US",
+  "disclosed": "2026-12-30",
+  "records": 3559,
+  "what": "Driver's license and other government ID numbers",
+  "source": "https://breachrecord.com/state/texas/2026/",
+  "kyc": true,
+  "kyc_what": "Driver's license and other government ID numbers",
+  "sector": "Broker",
+  "rechecked": "2027-01-01",
+  "kyc_test": {
+   "covered": "Futures broker",
+   "ids": "driver's license and government ID numbers (Texas law requires a report when such numbers are exposed with names)",
+   "by": "the company's report to the Texas attorney general"
+  }
  }
 ]

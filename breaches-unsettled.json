@@ -1,18 +1,5 @@
 [
  {
-  "name": "Saraswat Co-operative Bank",
-  "country": "India",
-  "disclosed": "2026-12-27",
-  "records": null,
-  "what": "Mobile and internet banking and website shut after an attack",
-  "source": "https://www.businesstoday.in/industry/banks/story/no-customer-account-is-impacted-mumbai-based-saraswat-bank-suspends-digital-services-after-cyber-incident-575804-2026-12-27",
-  "bank": true,
-  "no_data": true,
-  "rechecked": "2026-12-29",
-  "unsettled_since": "2026-12-29",
-  "last_checked": "2026-12-31"
- },
- {
   "name": "GMO Aozora Net Bank",
   "country": "Japan",
   "disclosed": "2026-11-10",
@@ -277,20 +264,6 @@
   "note": "Press reports say attackers reached part of its systems, with no source named. The bank says the incident was confined to its internal environment. January 1: two Brazilian outlets write that the attackers reached an intermediate layer of the Pix system, but neither quotes the bank saying so; the bank's words are a security incident restricted to its internal environment."
  },
  {
-  "name": "Caisse d'Épargne",
-  "country": "France",
-  "disclosed": "2026-12-30",
-  "records": null,
-  "what": "Company names and IBANs potentially exposed at its e-invoicing supplier",
-  "source": "https://www.dpo-partage.fr/caisse-epargne-iban-potentiellement-exposes-ipaidthat-decembre-2026/",
-  "bank": true,
-  "no_data": true,
-  "via": "iPaidThat",
-  "unsettled_since": "2026-12-31",
-  "last_checked": "2026-12-31",
-  "note": "The bank's email says potentially exposed; nobody has said that anyone got in."
- },
- {
   "name": "Banque Populaire",
   "country": "France",
   "disclosed": "2026-12-31",
@@ -303,5 +276,74 @@
   "unsettled_since": "2027-01-01",
   "last_checked": "2027-01-01",
   "note": "Same supplier incident as Caisse d'Épargne (December 25). The bank's email says potentially exposed; it is not known whether data was taken."
+ },
+ {
+  "name": "Banco Nación",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at the card processor Prisma",
+  "source": "https://www.perfil.com/sociedad/hackearon-a-prisma-y-bloquearon-las-compras-online-con-miles-de-tarjetas-avMiL0t47kGp",
+  "bank": true,
+  "no_data": true,
+  "via": "Prisma",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Prisma acknowledged unauthorized access that compromised some card data. Customers of this bank received notices, but the bank itself has not been quoted saying its customers' data was exposed. Add once it does."
+ },
+ {
+  "name": "Santander Argentina",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at the card processor Prisma",
+  "source": "https://www.perfil.com/sociedad/hackearon-a-prisma-y-bloquearon-las-compras-online-con-miles-de-tarjetas-avMiL0t47kGp",
+  "bank": true,
+  "no_data": true,
+  "via": "Prisma",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Prisma acknowledged unauthorized access that compromised some card data. Customers of this bank received notices, but the bank itself has not been quoted saying its customers' data was exposed. Add once it does."
+ },
+ {
+  "name": "Banco Provincia",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at the card processor Prisma",
+  "source": "https://www.perfil.com/sociedad/hackearon-a-prisma-y-bloquearon-las-compras-online-con-miles-de-tarjetas-avMiL0t47kGp",
+  "bank": true,
+  "no_data": true,
+  "via": "Prisma",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Prisma acknowledged unauthorized access that compromised some card data. Customers of this bank received notices, but the bank itself has not been quoted saying its customers' data was exposed. Add once it does."
+ },
+ {
+  "name": "ICBC Argentina",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at the card processor Prisma",
+  "source": "https://www.perfil.com/sociedad/hackearon-a-prisma-y-bloquearon-las-compras-online-con-miles-de-tarjetas-avMiL0t47kGp",
+  "bank": true,
+  "no_data": true,
+  "via": "Prisma",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Prisma acknowledged unauthorized access that compromised some card data. Customers of this bank received notices, but the bank itself has not been quoted saying its customers' data was exposed. Add once it does."
+ },
+ {
+  "name": "Spuerkeess",
+  "country": "Luxembourg",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Suspicious activity on its website; contact-form data may be exposed",
+  "source": "https://paperjam.lu/article/cyberattaques-le-luxembourg-termine-lannee-sous-pression",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "The bank says personal data sent through contact forms could have been exposed; not confirmed."
  }
 ]

@@ -318,7 +318,7 @@
   "status": "offline",
   "last_report": "2026-12-30",
   "note": "Bank expected to restore Dec 28 evening",
-  "cause": "attack"
+  "cause": "hacked"
  },
  {
   "name": "Ayvens Bank",
@@ -1350,6 +1350,28 @@
   "status": "offline",
   "last_report": "2027-01-01",
   "note": "From 2 am; planned to end Jan 3, 8 am",
+  "cause": "precaution"
+ },
+ {
+  "name": "Izola Bank",
+  "country": "Malta",
+  "service": "Online and mobile banking",
+  "since": "2026-12-30",
+  "since_approx": true,
+  "source": "https://www.maltanewsagency.com/2027/01/malta-cyber-attack-alert-on-banks-online-services-still-limited/",
+  "status": "offline",
+  "last_report": "2027-01-01",
+  "cause": "precaution"
+ },
+ {
+  "name": "Tamil Nadu Grama Bank",
+  "country": "India",
+  "service": "Mobile banking app",
+  "since": "2026-12-25",
+  "since_approx": false,
+  "source": "https://theheadandtale.com/fintech-news/tamil-nadu-grama-bank-temporarily-suspends-mobile-banking-app-amid-cyber-threat/",
+  "status": "offline",
+  "last_report": "2026-12-30",
   "cause": "precaution"
  }
 ]
