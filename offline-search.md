@@ -42,7 +42,7 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 ## Leads not added yet, January 1, 2027
 - InsingerGilissen (Netherlands): online payments suspended Dec 29 after "an irregularity" at its outside payment provider (rd.nl/a/insinger-gilissen-schort-onlinebetalingsverkeer-op-uit-voorzorg). No cyber reason given, so test (2) fails for now. Recheck daily.
 - NWB Bank (Netherlands): payment services on working days only since Dec 29, no incident of its own. Shorter hours alone, so out.
-- CSE second stop (Italy), added January 1 for ten banks: planned to end January 4, 7 am. Recheck each that morning. Banca Agricola Popolare di Sicilia, Banca Popolare del Lazio, Blu Banca and Banca Popolare di Puglia e Basilicata: not confirmed for the second stop.
+- CSE second stop (Italy), added January 1 for eleven banks, plus Banca Ifis (its own stop): planned to end January 4, 7 am. Recheck each that morning. Banca Agricola Popolare di Sicilia, Banca Popolare del Lazio and Blu Banca: not confirmed for the second stop.
 - Ends announced: Mizuho Bank January 3, 8 am; Beobank January 4, 9 am; Affin Bank January 4, 6 am (yappatyih.com); J&T Banka early in the week of January 4; Deželna banka Slovenije after New Year, no date.
 - Helios (France, payment app of Younited, no bank licence seen): app and web access cut December 21 after unusual login attempts, as a precaution (dpo-partage.fr); length not known.
 - CU*Answers credit unions (US, December 18 to 23): Quest, Notre Dame and MEMBERS1st named on bankincidents.org/united-states, each with its own page; open a notice before adding.
