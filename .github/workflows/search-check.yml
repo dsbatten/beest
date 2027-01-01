@@ -33,5 +33,8 @@ jobs:
           if grep -q '^OK' out.md && ! grep -q '^PROBLEM' out.md; then
             [ -z "$n" ] || gh issue close "$n" -R "$R" --comment "Last night's search was complete."
           elif [ -n "$n" ]; then gh issue comment "$n" -R "$R" --body-file out.md
-          else gh issue create -R "$R" --title "Nightly breach search problem" --body-file out.md --assignee dsbatten
+          else
+            # The email about being assigned does not show the text of the notice; the email about a comment does.
+            url=$(gh issue create -R "$R" --title "Nightly breach search problem" --body "The details are in the comment below." --assignee dsbatten)
+            sleep 5; gh issue comment "$url" --body-file out.md
           fi
