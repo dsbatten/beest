@@ -78,6 +78,9 @@ if __name__ == "__main__":
     lists = {k: x.load(k) for k in x.FILES}
     bad += x.problems(lists, now)
     waiting = x.due(lists, now)
+    old = [s["name"] for s in lists["suppliers"] if s["name"] in waiting and (dt.date.fromisoformat(now) - dt.date.fromisoformat(s.get("last_expanded", START))).days > 10]
+    if old:
+        bad.append("Supplier bank lists not searched for more than 10 days: " + ", ".join(old))
     if waiting:
         carry.append("supplier bank lists to search: " + ", ".join(waiting))
     print("PROBLEM" if bad else "OK")
