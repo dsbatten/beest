@@ -213,3 +213,12 @@ preview.draw("og/banks-offline.jpg", h1, str(banks), "", stats, bg=OG_BG)
 hacked_list = {e["name"] for e in json.load(open("breaches.json", encoding="utf-8")) if e.get("bank")}
 print("Check the cause: on the hacked table, not marked hacked here:", [e["name"] for e in rows if e["name"] in hacked_list and e["cause"] != "hacked"])
 print(title, "| causes", num, "| days", days(total), days(total_hi), "| still", still, still_hi, "| still offline", still, "| rows", len(rows), "| counted", len(counted), "| left out", unknown)
+
+# Every bank shut by an attack must also have been judged for the hacked table: on it, waiting (by name or under "covers"), or excluded.
+_judged = set()
+for _f in ("breaches.json", "breaches-unsettled.json", "breaches-excluded.json"):
+    for _e in json.load(open(_f, encoding="utf-8")):
+        _judged |= {_e["name"], *_e.get("covers", [])}
+_todo = sorted({e["name"] for e in json.load(open("banks-offline.json", encoding="utf-8")) if e["cause"] in ("attack", "hacked")} - _judged)
+if _todo:
+    print("NOT YET JUDGED for the hacked table (add each to breaches.json, breaches-unsettled.json or breaches-excluded.json):", _todo)

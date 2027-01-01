@@ -33,7 +33,11 @@
   "bank": true,
   "no_data": true,
   "excluded": "Unauthorized access attempt, per the bank",
-  "excluded_on": "2026-12-29"
+  "excluded_on": "2026-12-29",
+  "covers": [
+   "Bank of India (Kenya)",
+   "Bank of India (Uganda)"
+  ]
  },
  {
   "name": "Interbank",
@@ -203,6 +207,18 @@
   "bank": true,
   "no_data": true,
   "excluded": "Attempts failed, per the bank",
+  "excluded_on": "2027-01-01"
+ },
+ {
+  "name": "Shinhan Bank Vietnam",
+  "country": "Vietnam",
+  "disclosed": "2026-11-27",
+  "records": null,
+  "what": "Internet banking halted after an attempted intrusion",
+  "source": "https://en.nocutnews.co.kr/news/6614827",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Attempted access, no leak or theft, per the bank",
   "excluded_on": "2027-01-01"
  }
 ]

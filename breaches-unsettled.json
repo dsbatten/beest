@@ -189,7 +189,23 @@
   "via": "CSE",
   "unsettled_since": "2026-12-30",
   "last_checked": "2027-01-01",
-  "note": "CSE (IT supplier to 223 Italian banks and lenders) says a hacker attack from December 24 was neutralized with no data or money taken, and that it shut apps and online banking itself as a precaution. It has not said whether anyone got into its systems, or what kind of attack it was. No statement found from the Bank of Italy, the police or the national cybersecurity agency. Also named in press reports: Cassa di Ravenna, Banca Popolare Pugliese. Reported by a reader on December 30."
+  "note": "CSE (IT supplier to 223 Italian banks and lenders) says a hacker attack from December 24 was neutralized with no data or money taken, and that it shut apps and online banking itself as a precaution. It has not said whether anyone got into its systems, or what kind of attack it was. No statement found from the Bank of Italy, the police or the national cybersecurity agency. Also named in press reports: Cassa di Ravenna, Banca Popolare Pugliese. Reported by a reader on December 30. January 1: CSE still says the attack was intercepted and neutralized; one press report says \"intrusion\" without naming a source. If CSE or an authority confirms someone got in, move Banca Generali and every bank in \"covers\" to breaches.json together.",
+  "covers": [
+   "Banca Agricola Popolare di Sicilia",
+   "Banca Finnat",
+   "Banca Più",
+   "Banca Popolare Pugliese",
+   "Banca Popolare del Lazio",
+   "Banca Popolare di Puglia e Basilicata",
+   "Banca di Imola",
+   "Banca di Piacenza",
+   "Banco di Lucca e del Tirreno",
+   "Blu Banca",
+   "Cassa di Ravenna",
+   "Imprebanca",
+   "SANFELICE 1893 Banca Popolare",
+   "Tyche Bank"
+  ]
  },
  {
   "name": "Nagelmackers",
@@ -337,5 +353,60 @@
   "unsettled_since": "2027-01-01",
   "last_checked": "2027-01-01",
   "note": "The bank has not said whether anyone got into its systems."
+ },
+ {
+  "name": "Banestes",
+  "country": "Brazil",
+  "disclosed": "2026-12-27",
+  "records": null,
+  "what": "Unauthorized transfers from some customers' accounts",
+  "source": "https://painelpolitico.com/banestes-clientes-relatam-pix-mais-100-mil-sem-autorizacao-atividades-atipicas",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "The bank confirms atypical activity in its systems and isolated improper transactions, but has not said whether the cause was a hack, fraud or a fault."
+ },
+ {
+  "name": "BGL BNP Paribas",
+  "country": "Luxembourg",
+  "disclosed": "2026-12-22",
+  "records": null,
+  "what": "Online banking shut after unusual logins",
+  "source": "https://delano.lu/article/a-tense-christmas-at-bgl-bnp-paribas",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "The bank has not confirmed a cyberattack. Down again for part of December 29, cause not given."
+ },
+ {
+  "name": "Rajasthan State Co-operative Bank (Apex)",
+  "country": "India",
+  "disclosed": "2026-12-26",
+  "records": null,
+  "what": "Shared gateway of 29 co-operative banks shut",
+  "source": "https://the420.in/rajasthan-cooperative-banks-cyberattack-farmers-affected/",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "One report says three district central co-operative banks were breached and does not name them; officials say the attack was stopped."
+ },
+ {
+  "name": "Public Service Credit Union",
+  "country": "US",
+  "disclosed": "2026-12-18",
+  "records": null,
+  "what": "Mobile app shut after a security issue at its supplier",
+  "source": "https://www.mypscu.com/mobile-banking-down/",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "Supplier CU*Answers has not said whether anyone got in on December 18. Its separate eDOC incident did let an intruder see member documents: look for the names of those credit unions.",
+  "covers": [
+   "TruNorth Federal Credit Union"
+  ]
  }
 ]
