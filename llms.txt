@@ -2,7 +2,7 @@
 
 > Charts, daily tables and articles about Bitcoin by Daniel Batten, an investor, advisor to boards and CEOs, and Bitcoin analyst. Covers bank hacks and identity data breaches, illicit finance, quantum risk, and Bitcoin mining's energy use, emissions and social impact. Every table links each entry to its source, and every chart has a published methodology.
 
-To cite: Daniel Batten, page title, page address. The tables change daily, so please give the date you read them.
+The tables and their CSV files are free to use with credit to Daniel Batten, batcoinz.com. To cite: Daniel Batten, page title, page address. The tables change daily, so please give the date you read them.
 
 ## Live data
 - [Banks hacked in the last 60 days](https://batcoinz.com/banks-hacked): Updated daily. Each bank with its country, date, records exposed, money taken and source. Only confirmed break-ins. [CSV](https://beest.batcoinz.com/data/banks-hacked.csv)

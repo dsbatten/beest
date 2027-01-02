@@ -5,6 +5,7 @@ Only what the page itself shows goes in: never the unsettled or excluded cases. 
 import csv, os
 
 BASE = "https://beest.batcoinz.com/data/"
+TERMS = "Free to use with credit to Daniel Batten, batcoinz.com"   # Daniel, January 2, 2027
 
 
 def write(name, rows, columns):

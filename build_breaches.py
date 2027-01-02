@@ -377,7 +377,7 @@ def page(kind, entries, today, checked, whole=False):
                                    if kind == "banks" else
                                    "A company is listed only when the company itself, a regulator, a court, a government body or a stock exchange filing has disclosed a breach that exposed customers' identity records. Each entry links to its source."),
           "keywords": ["bank hacks", "bank cyberattacks", "bank data breaches", "banks hacked 2026", "banks hacked 2027"] if kind == "banks" else ["KYC data breaches", "customer data breaches", "identity data", "Know Your Customer"],
-          "creditText": datafiles.credit(h1, url),
+          "conditionsOfAccess": datafiles.TERMS, "creditText": datafiles.credit(h1, url),
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
     csvname = "banks-hacked" if kind == "banks" else "kyc-data-breaches"
     if not whole:

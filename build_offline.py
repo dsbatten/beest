@@ -179,7 +179,7 @@ foot = ""
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://batcoinz.com/"},
       "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"}, "isAccessibleForFree": True, "temporalCoverage": f"{cut.isoformat()}/{today.isoformat()}", "dateModified": today.isoformat(),
       "measurementTechnique": "A bank is listed when it, its supplier, a regulator or a news report says that it took a customer service offline for at least four hours because of a cyberattack, a suspected attack or as a precaution. Each entry links to its source.",
-      "keywords": ["banks offline", "bank outages", "online banking outage", "bank cyberattacks"], "creditText": datafiles.credit(h1, url),
+      "keywords": ["banks offline", "bank outages", "online banking outage", "bank cyberattacks"], "conditionsOfAccess": datafiles.TERMS, "creditText": datafiles.credit(h1, url),
       "distribution": [datafiles.write("banks-offline", rows, {"bank": lambda e: e["name"], "country": lambda e: e["country"], "service": lambda e: e.get("service"), "offline_since": lambda e: e["since"],
           "back_online": lambda e: e.get("back"), "status": lambda e: {"back": "back online", "offline": "still offline", "uncertain": "status uncertain"}[e["status"]],
           "days_offline": lambda e: round(e["h"] / 24, 2), "cause": lambda e: {"hacked": "hacked", "attack": "cyberattack", "precaution": "precaution"}[e["cause"]], "source": lambda e: e["source"]})]}
