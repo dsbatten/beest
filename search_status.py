@@ -31,6 +31,34 @@ def due(today):
     return GROUPS[dt.date.fromisoformat(today).toordinal() % 3]
 
 
+NIGHTLY = {"kyc": 10, "banks": 5}  # leads to settle each night, or all of them when fewer are open
+RULES_FROM = "2027-01-03"          # first night with leads.json and a fixed share of searches for KYC
+
+
+def leads_left(leads, today):
+    """Which leads must still be settled tonight before any open case is rechecked. Without this lock the KYC leads waited from December 28 to January 2."""
+    out = []
+    for table, quota in NIGHTLY.items():
+        mine = sorted((l for l in leads if l["table"] == table and not l.get("settled")), key=lambda l: l["seen"])
+        left = quota - sum(l["table"] == table and l.get("settled") == today for l in leads)
+        out += [f"{table}: {l['name']}" for l in mine[:max(left, 0)]]
+    return out
+
+
+def lead_problems(leads, s, today):
+    now, bad = dt.date.fromisoformat(today), []
+    if today >= RULES_FROM and s.get("date") == today:
+        if (s.get("calls") or {}).get("kyc", 0) < 20:
+            bad.append(f"KYC got {(s.get('calls') or {}).get('kyc', 0)} searches. It should get about 35, and never under 20")
+        short = leads_left(leads, today)
+        if short:
+            bad.append("Leads that should have been settled: " + "; ".join(short))
+    late = [l["name"] for l in leads if not l.get("settled") and (now - dt.date.fromisoformat(max(l["seen"], "2027-01-02"))).days > 3]
+    if late:
+        bad.append("Leads waiting more than 3 days: " + "; ".join(late))
+    return bad
+
+
 def check(status, unsettled, breaches, offline, checked, today):
     """Returns (problems, carried over)."""
     now = dt.date.fromisoformat(today)
@@ -65,8 +93,9 @@ def check(status, unsettled, breaches, offline, checked, today):
 if __name__ == "__main__":
     now = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6)).date().isoformat()
     if sys.argv[1:] == ["tonight"]:
-        print(due(now))
-        sys.exit()
+        short = leads_left(json.load(open("leads.json")), now)
+        print("NOT YET. Settle these leads first, then run this again:\n- " + "\n- ".join(short) if short else due(now))
+        sys.exit(1 if short else 0)
     load = lambda f: json.load(open(f))
     try:
         status = load("search-status.json")
@@ -78,11 +107,7 @@ if __name__ == "__main__":
     lists = {k: x.load(k) for k in x.FILES}
     bad += x.problems(lists, now)
     waiting = x.due(lists, now)
-    # kyc-leads.json: every KYC lead seen and not yet decided. Leads sat unnoticed from December 28 to January 2; now a wait of more than 3 days is emailed.
-    leads = load("kyc-leads.json")
-    stale = [l["name"] for l in leads if (dt.date.fromisoformat(now) - dt.date.fromisoformat(max(l["seen"], "2027-01-02"))).days > 3]
-    if stale:
-        bad.append("KYC leads waiting more than 3 days: " + "; ".join(stale))
+    bad += lead_problems(load("leads.json"), status.get("first") or {}, now)
     old = [s["name"] for s in lists["suppliers"] if s["name"] in waiting and (dt.date.fromisoformat(now) - dt.date.fromisoformat(s.get("last_expanded", START))).days > 10]
     if old:
         bad.append("Supplier bank lists not searched for more than 10 days: " + ", ".join(old))

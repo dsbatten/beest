@@ -1,0 +1,116 @@
+[
+ {
+  "name": "Equifax Australia",
+  "seen": "2026-12-31",
+  "note": "credit files opened with a lender's login; does any statement say birth dates or licence numbers?",
+  "table": "kyc"
+ },
+ {
+  "name": "Abu Dhabi National Takaful",
+  "seen": "2026-12-29",
+  "note": "ID documents 'potentially'; has it confirmed anyone got in?",
+  "table": "kyc"
+ },
+ {
+  "name": "Allianz Spain",
+  "seen": "2027-01-01",
+  "note": "ID numbers; are life customers included?",
+  "table": "kyc"
+ },
+ {
+  "name": "National Auto Loan Network",
+  "seen": "2026-12-31",
+  "note": "61,604 people; must it identify customers?",
+  "table": "kyc"
+ },
+ {
+  "name": "Booster (New Zealand)",
+  "seen": "2027-01-01",
+  "note": "from cyberoutages.com",
+  "table": "kyc"
+ },
+ {
+  "name": "TA Securities (Malaysia)",
+  "seen": "2027-01-01",
+  "note": "from cyberoutages.com",
+  "table": "kyc"
+ },
+ {
+  "name": "Ripio",
+  "seen": "2027-01-01",
+  "note": "from cyberoutages.com",
+  "table": "kyc"
+ },
+ {
+  "name": "Home Credit Bank (Kazakhstan)",
+  "seen": "2027-01-01",
+  "note": "from cyberoutages.com",
+  "table": "kyc"
+ },
+ {
+  "name": "Magnolia (France)",
+  "seen": "2027-01-01",
+  "note": "loan insurance documents",
+  "table": "kyc"
+ },
+ {
+  "name": "Massachusetts letters: Webull, SoFi, Payabli, St. Mary's CU, Webster Five, Capital One, Bank of America, Eastern Bank",
+  "seen": "2026-12-31",
+  "note": "state filings, not opened",
+  "table": "kyc"
+ },
+ {
+  "name": "Waton Securities (Hong Kong)",
+  "seen": "2026-12-31",
+  "note": "customer data still being checked",
+  "table": "kyc"
+ },
+ {
+  "name": "Bell small-amount insurer (Japan)",
+  "seen": "2026-12-31",
+  "note": "about 96,000; is it covered?",
+  "table": "kyc"
+ },
+ {
+  "name": "RelyComply clients: Bidvest Bank, EasyEquities, Satrix, SA Home Loans, Alexforbes",
+  "seen": "2026-12-28",
+  "note": "ID checks supplier, South Africa",
+  "table": "kyc"
+ },
+ {
+  "name": "KB Capital (South Korea)",
+  "seen": "2026-12-30",
+  "note": "1,811; which details?",
+  "table": "kyc"
+ },
+ {
+  "name": "Shin Kong Life (Taiwan)",
+  "seen": "2026-12-28",
+  "note": "546 people; which details?",
+  "table": "kyc"
+ },
+ {
+  "name": "PT Bank KEB Hana Indonesia",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "outside access was only suspected; any later statement?"
+ },
+ {
+  "name": "Bandhan Bank (India)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "customer says Rs 8.13 crore left its account December 29-30; has the bank or police linked it to the December 28 incident?"
+ },
+ {
+  "name": "eDOC Innovations credit unions (US)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "break-in confirmed; has any credit union named itself? also KYC"
+ },
+ {
+  "name": "Names left over from the trackers on January 1",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "listed in backfill-notes.md under January 1; split into one lead each"
+ }
+]
