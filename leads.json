@@ -172,5 +172,11 @@
   "table": "banks",
   "seen": "2027-01-02",
   "note": "ransomware confirmed in December; already on a table under another name?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "Tatra banka, Slovenska sporitelna, CSOB, MONETA and Fio banka (Slovakia, Czechia)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "API services for other apps paused as a precaution (kosicak.sk/clanky/15635, January 2); does that count as a customer service for Banks Offline?"
  }
 ]
