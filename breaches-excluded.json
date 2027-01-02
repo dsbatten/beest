@@ -224,5 +224,17 @@
   "no_data": true,
   "excluded": "Attempted access, no leak or theft, per the bank",
   "excluded_on": "2027-01-01"
+ },
+ {
+  "name": "TJSB Sahakari Bank",
+  "country": "India",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Transfers, app and internet banking shut after an attempt",
+  "source": "https://www.etvbharat.com/en/state/cyberattack-attempt-on-tjsb-sahakari-bank-4-digital-services-suspended-bank-claims-vigilant-security-systems-prevented-major-incident-enn27010106846",
+  "bank": true,
+  "no_data": true,
+  "excluded": "Attempt blocked, per the bank",
+  "excluded_on": "2027-01-02"
  }
 ]

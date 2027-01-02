@@ -1736,5 +1736,31 @@
   "back_approx": true,
   "cause": "attack",
   "note": "Access restored gradually"
+ },
+ {
+  "name": "TJSB Sahakari Bank",
+  "country": "India",
+  "service": "App, internet banking and transfers",
+  "since": "2026-12-31",
+  "since_approx": false,
+  "source": "https://www.etvbharat.com/en/state/cyberattack-attempt-on-tjsb-sahakari-bank-4-digital-services-suspended-bank-claims-vigilant-security-systems-prevented-major-incident-enn27010106846",
+  "status": "offline",
+  "last_report": "2027-01-01",
+  "note": "Off until a security review is finished, per the bank",
+  "cause": "attack",
+  "rechecked": "2027-01-02"
+ },
+ {
+  "name": "Tenge Bank",
+  "country": "Uzbekistan",
+  "service": "Banking app",
+  "since": "2026-12-25",
+  "since_approx": false,
+  "source": "https://the-tenge.kz/articles/20261230-175154",
+  "status": "offline",
+  "last_report": "2026-12-30",
+  "note": "Bank: access restricted to protect funds and client data, amid cyber threats",
+  "cause": "precaution",
+  "rechecked": "2027-01-02"
  }
 ]

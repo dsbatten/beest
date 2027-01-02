@@ -2797,5 +2797,148 @@
    "ids": "ID number and birth date, with the name",
    "by": "Creditilia, in its notice of December 11: an unauthorized person had full control of the server and could read the database"
   }
+ },
+ {
+  "name": "Banco Nación",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; the bank told customers it had blocked online purchases on their Visa cards and was sending new ones"
+  },
+  "no_data": true
+ },
+ {
+  "name": "Santander Argentina",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; customers of this bank received notices of a preventive card block, per Clarín"
+  },
+  "no_data": true
+ },
+ {
+  "name": "Banco Provincia",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; customers of this bank received notices of a preventive card block, per Clarín"
+  },
+  "no_data": true
+ },
+ {
+  "name": "ICBC Argentina",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; customers of this bank received notices of a preventive card block, per Clarín"
+  },
+  "no_data": true
+ },
+ {
+  "name": "Banco Macro",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; customers of this bank received notices of a preventive card block, per Clarín"
+  },
+  "no_data": true
+ },
+ {
+  "name": "Banco Hipotecario",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; customers of this bank received notices of a preventive card block, per Clarín"
+  },
+  "no_data": true
+ },
+ {
+  "name": "Banco Comafi",
+  "country": "Argentina",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Cards blocked after a break-in at card processor Prisma",
+  "source": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+  "bank": true,
+  "via": "Prisma",
+  "hack": {
+   "basis": "access stated",
+   "by": "Prisma, its card processor, in a public statement",
+   "words": "information on some cards was compromised by unauthorized access; the bank told customers that Prisma had warned it that their Visa and Mastercard data may be compromised"
+  }
+ },
+ {
+  "name": "Smriti Nagrik Sahakari Bank",
+  "country": "India",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Taken from 36 accounts after its server was hacked",
+  "source": "https://www.amarujala.com/madhya-pradesh/mandsaur-cooperative-bank-server-hacked-75-lakh-stolen-from-36-accounts-2027-01-01",
+  "bank": true,
+  "no_data": true,
+  "usd": 81500,
+  "hack": {
+   "basis": "money taken",
+   "by": "Mandsaur police, on the bank's complaint, as reported by Amar Ujala and Hindusthan Samachar",
+   "words": "the bank's server was hacked and about Rs 75 lakh was taken from 36 accounts; police froze Rs 25 lakh of it"
+  }
+ },
+ {
+  "name": "WorldFirst",
+  "country": "UK",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Names, birth dates, ID or passport numbers and photos",
+  "source": "https://www.mesec.cz/aktuality/hackeri-se-dostali-do-worldfirst-incident-zasahl-i-coinbase-a-brokery-saxo-bank-a-dalsi-brokery/",
+  "kyc": true,
+  "sector": "Payments",
+  "via": "AU10TIX",
+  "kyc_test": {
+   "covered": "Payments company that must identify its customers; the files were held by its ID-check supplier AU10TIX",
+   "ids": "ID card or passport number and birth date, with the name",
+   "by": "WorldFirst's email of January 1 to clients, former clients and applicants, as reported by Měšec.cz"
+  }
  }
 ]
