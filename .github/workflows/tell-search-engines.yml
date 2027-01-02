@@ -1,0 +1,20 @@
+name: Tell search engines
+# IndexNow: tells Bing (which Copilot uses, and ChatGPT in part) and its partners that a table or chart page has changed. WordPress does this for articles only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [banks-hacked.html, kyc-breaches.html, banks-offline.html, index.html, mitigated.html, intensity.html, since-2019.html, .github/workflows/tell-search-engines.yml]
+concurrency:
+  group: tell-search-engines
+  cancel-in-progress: true   # several pushes in a row send one notice
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 240   # the page has to be live first
+          curl -sS -w '\nanswer %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d '{
+            "host": "batcoinz.com", "key": "8f520c648bcecd4d3eee1604d2f2a6ea", "keyLocation": "https://batcoinz.com/8f520c648bcecd4d3eee1604d2f2a6ea.txt",
+            "urlList": ["https://batcoinz.com/banks-hacked", "https://batcoinz.com/kyc-data-breaches", "https://batcoinz.com/banks-offline", "https://batcoinz.com/beest/", "https://batcoinz.com/beest/mitigated.html", "https://batcoinz.com/beest/intensity.html", "https://batcoinz.com/beest/since-2019.html"]}' | tee out.txt
+          grep -Eq 'answer 20[02]' out.txt
