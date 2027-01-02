@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KYC data breaches: 45.5M customer records exposed in the last 60 days</title>
 <meta name="description" content="Which companies had a data breach? 97 that check customers&#x27; IDs, in the 60 days to Jan 2, 2027. Includes the identity theft risk from KYC data, and a source for each breach.">
-<meta name="beest-build" content="076790aff1">
+<meta name="beest-build" content="6ed48530a5">
 <link rel="canonical" href="https://batcoinz.com/kyc-data-breaches">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/kyc-data-breaches"><meta property="og:title" content="KYC data breaches: 45.5M customer records exposed in the last 60 days"><meta property="og:description" content="Which companies had a data breach? 97 that check customers&#x27; IDs, in the 60 days to Jan 2, 2027. Includes the identity theft risk from KYC data, and a source for each breach.">
@@ -116,7 +116,7 @@
 </head><body>
 <div class="site">
 <div class="wrap">
-  <h1>KYC data breaches in the last 60 days</h1><p class="scope">We only count leaks of the passports, ID numbers and birth dates that customers must hand over by law, not general name and address data.</p>
+  <h1>KYC data breaches in the last 60 days</h1><p class="scope">We only count leaks of <a href="#id-data">ID data</a> customers must hand over by law, not general name and address data.</p>
   <p class="followrow kyc"><a class="follow kyc" href="https://x.com/DSBatten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @dsbatten</a></p>
   <div class="big kyc"><span class="bigwrap">45.5M<span class="biglabel">records exposed</span></span></div>
   <div class="stats"><div><b>97</b><span>companies</span></div><div><b>21</b><span>countries</span></div><div><b>71K</b><span>records added today</span></div></div>
@@ -282,9 +282,13 @@
 <div class="below"><section class="method" id="methodology">
 <h2>Methodology</h2>
 <p><b>Confirmed by:</b> the company, a regulator, a court or an exchange filing.</p>
+<h3 id="id-data">What counts as ID data</h3>
+<p>ID data is what customers hand over to prove who they are, under Know Your Customer (KYC) rules. We count a breach when customers’ names were exposed together with at least one of these:</p>
+<ul><li>an ID number, such as a passport, driver’s license, national ID, tax or Social Security number</li><li>a birth date</li><li>a copy or photo of an ID document, such as a passport or driver’s license</li></ul>
+<p>We don’t count a breach that exposed only names with addresses, emails, phone numbers, account numbers or passwords.</p>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from companies and regulators, stock exchange filings, and the breach lists that US states publish. We add a company when all three of these are true:</p>
-<ul><li>It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.</li><li>The breach exposed customers’ names together with an ID number, a birth date or an ID document.</li><li>The company, a regulator or another official body has confirmed the breach. If only the hackers say it happened, it isn’t listed.</li></ul>
+<ul><li>It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.</li><li>The breach exposed its customers’ ID data, as described above.</li><li>The company, a regulator or another official body has confirmed the breach. If only the hackers say it happened, it isn’t listed.</li></ul>
 <p>We apply those tests to every breach, so most of them are left out, including much bigger ones. DoorDash is an example: hackers took a file with <a href="https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992" target="_blank" rel="noopener">273.9 million email addresses</a>. It isn’t in the table or in our crime estimates, because KYC rules don’t apply to customers ordering food, and DoorDash said that most of what was exposed was contact details. When a company on the list says that some of its customers only had their contact or account details exposed, we leave those customers out too. Two examples:</p>
 <div class="eg"><table><thead><tr><th>Company</th><th>People in the breach</th><th>Counted here</th><th>Left out</th></tr></thead><tbody>
 <tr><th scope="row">UOB Kay Hian</th><td>95,000</td><td><b>12,400</b></td><td>82,600 whose account details were exposed, not their ID</td></tr>

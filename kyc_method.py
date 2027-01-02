@@ -93,10 +93,14 @@ def method(records, attempts, crimes, blank, entries, evidence_checked, sources,
     return f"""<section class="method" id="methodology">
 <h2>Methodology</h2>
 <p><b>Confirmed by:</b> the company, a regulator, a court or an exchange filing.</p>
+<h3 id="id-data">What counts as ID data</h3>
+<p>ID data is what customers hand over to prove who they are, under Know Your Customer (KYC) rules. We count a breach when customers’ names were exposed together with at least one of these:</p>
+{li(["an ID number, such as a passport, driver’s license, national ID, tax or Social Security number", "a birth date", "a copy or photo of an ID document, such as a passport or driver’s license"])}
+<p>We don’t count a breach that exposed only names with addresses, emails, phone numbers, account numbers or passwords.</p>
 <h3>How the table is built</h3>
 <p>Every day, we search news reports in several languages, notices from companies and regulators, stock exchange filings, and the breach lists that US states publish. We add a company when all three of these are true:</p>
 {li(["It has to check its customers’ identity by law (Know Your Customer rules, or KYC), or it handles those checks or files for companies that do.",
-     "The breach exposed customers’ names together with an ID number, a birth date or an ID document.",
+     "The breach exposed its customers’ ID data, as described above.",
      "The company, a regulator or another official body has confirmed the breach. If only the hackers say it happened, it isn’t listed."])}
 <p>We apply those tests to every breach, so most of them are left out, including much bigger ones. DoorDash is an example: hackers took a file with {a('https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992', '273.9 million email addresses')}. It isn’t in the table or in our crime estimates, because KYC rules don’t apply to customers ordering food, and DoorDash said that most of what was exposed was contact details. When a company on the list says that some of its customers only had their contact or account details exposed, we leave those customers out too. Two examples:</p>
 <div class="eg"><table><thead><tr><th>Company</th><th>People in the breach</th><th>Counted here</th><th>Left out</th></tr></thead><tbody>

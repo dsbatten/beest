@@ -428,7 +428,7 @@ def page(kind, entries, today, checked, whole=False):
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + notcounted + figures + btc + source + related
     rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1,
            # One line under the KYC heading, so a first-time visitor knows what is counted (Daniel, January 2, 2027).
-           "SCOPE": "" if kind == "banks" else '<p class="scope">We only count leaks of the passports, ID numbers and birth dates that customers must hand over by law, not general name and address data.</p>',
+           "SCOPE": "" if kind == "banks" else '<p class="scope">We only count leaks of <a href="#id-data">ID data</a> customers must hand over by law, not general name and address data.</p>',
            "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
