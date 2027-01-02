@@ -1,0 +1,54 @@
+# Batcoinz
+
+> Charts, daily tables and articles about Bitcoin by Daniel Batten, an investor, advisor to boards and CEOs, and Bitcoin analyst. Covers bank hacks and identity data breaches, illicit finance, quantum risk, and Bitcoin mining's energy use, emissions and social impact. Every table links each entry to its source, and every chart has a published methodology.
+
+To cite: Daniel Batten, page title, page address. The tables change daily, so please give the date you read them.
+
+## Live data
+- [Banks hacked in the last 60 days](https://batcoinz.com/banks-hacked): Updated daily. Each bank with its country, date, records exposed, money taken and source. Only confirmed break-ins. [CSV](https://beest.batcoinz.com/data/banks-hacked.csv)
+- [KYC data breaches in the last 60 days](https://batcoinz.com/kyc-data-breaches): Updated daily. Breaches of the ID data that customers must hand over by law, with company, country, records exposed and source. [CSV](https://beest.batcoinz.com/data/kyc-data-breaches.csv)
+- [Banks offline in the last 60 days](https://batcoinz.com/banks-offline): Updated daily. Banks that took a service offline over a cyberattack or as a precaution, with country, cause, time offline and source. [CSV](https://beest.batcoinz.com/data/banks-offline.csv)
+- [Bitcoin mining's sustainable energy share](https://batcoinz.com/beest/): Updated weekly, compared with banking. [Data since December 2025](https://beest.batcoinz.com/series.json), [data since 2019](https://beest.batcoinz.com/history.json)
+- [Bitcoin emissions mitigated](https://batcoinz.com/beest/mitigated.html): Emissions avoided by mining on gas that would have been flared, updated weekly.
+- [Bitcoin emission intensity](https://batcoinz.com/beest/intensity.html): Emissions per unit of energy, compared with banking, updated weekly.
+- [Bitcoin growth vs emissions since 2019](https://batcoinz.com/beest/since-2019.html): Hashrate, price and net emissions, updated weekly.
+- [How these Bitcoin energy figures are calculated](https://batcoinz.com/beest/methodology.html)
+
+## Charts
+- [Which form of money do criminals prefer?](https://batcoinz.com/criminals/): Illicit funds as a share of all money in stablecoins, traditional finance, Ethereum and Bitcoin, and news articles per $1 billion of illicit funds.
+
+## Banks, identity data and CBDCs
+- [After a bank hack, what happens to your data?](https://batcoinz.com/bank-hacks-2026/): The scams that follow once customers' details have leaked.
+- [How CBDCs, biometric data and digital IDs together expose you to risk in the AI age](https://batcoinz.com/cbdc-digital-id-biometrics-risks/)
+- [Banking on biometrics: is fraud prevention the real goal?](https://batcoinz.com/banking-on-biometrics-is-fraud-prevention-the-real-goal/)
+
+## Bitcoin and quantum computing
+- [Fear of quantum theft has already cost Bitcoin more than a theft would](https://batcoinz.com/quantum-computing-bitcoin-price-impact/): What a quantum theft would do to Bitcoin's price. [Full paper](https://batcoinz.com/quantum-computing-bitcoin-price-impact-full-paper/)
+- [Quantum theft price calculator](https://batcoinz.com/qasom/), and [its methodology](https://batcoinz.com/qasom-methodology/)
+
+## Bitcoin's social impact
+- [21 Bitcoin use cases already working at scale](https://batcoinz.com/21-bitcoin-use-cases/)
+- [Bitcoin's value, explained by a refugee](https://batcoinz.com/bitcoin-value-explained-by-a-refugee/)
+- [No country for old money](https://batcoinz.com/no-country-for-old-money/)
+
+## Bitcoin, energy and the environment
+- [Start here](https://batcoinz.com/start-here/): Five articles, in order, from the basics to where Bitcoin's emissions are heading.
+- [Bitcoin energy facts](https://batcoinz.com/bitcoin-energy-facts/): Short, sourced answers to the most common questions.
+- [Common concerns about Bitcoin](https://batcoinz.com/common-concerns/): Short answers, with sources.
+- [Bitcoin energy misconceptions](https://batcoinz.com/common-bitcoin-energy-misconceptions/): The best-known claims about energy, water, e-waste and emissions, where each began and why it stopped.
+- [Bitcoin mining, energy and the environment: the new (data-backed) story](https://batcoinz.com/the-changing-narrative-on-bitcoin-mining/): The peer-reviewed papers that found benefits, with a plain-English finding for each.
+- [AI vs BTC: who's best for the grid?](https://batcoinz.com/ai-data-centers-vs-bitcoin-mining-grid/)
+- [How Bitcoin mining keeps energy prices low](https://batcoinz.com/how-bitcoin-mining-keeps-energy-prices-low/)
+- [The renewable grid needs Bitcoin mining](https://batcoinz.com/the-renewable-energy-cannot-happen-without-bitcoin-mining/): Curtailment, stranded power and grid balancing.
+- [Why Bitcoin energy per transaction is a spurious measure](https://batcoinz.com/why-the-per-transaction-way-of-measuring-bitcoin-energy-use-is-objectively-wrong-and-why-it-matters/)
+- [What really happens to old Bitcoin mining rigs?](https://batcoinz.com/bitcoin-e-waste/)
+- [How Bitcoin can help nations out of water scarcity](https://batcoinz.com/how-bitcoin-can-help-nations-out-of-water-scarcity/)
+- [Bitcoin mining's potential impact on global methane emissions](https://batcoinz.com/quantifying-the-potential-impact-of-bitcoin-mining-on-global-methane-emissions/)
+- [Five ways Bitcoin gets to net emission reducing by 2031](https://batcoinz.com/bitcoin-could-be-carbon-negative-by-2031-here-are-5-ways-it-gets-there/)
+- [The Bitcoin facts that every investment committee must know](https://batcoinz.com/the-bitcoin-facts-that-every-esg-investment-committee-should-know/)
+
+## About
+- [About Daniel Batten](https://batcoinz.com/about/)
+- [Advisory](https://batcoinz.com/work-with-me/): Briefings and advice for boards, regulators and policymakers.
+- [Media: talks, podcasts and research](https://batcoinz.com/media/)
+- [All articles](https://batcoinz.com/articles/)
