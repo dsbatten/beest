@@ -381,13 +381,15 @@ def page(kind, entries, today, checked, whole=False):
         unit = "banks" if kind == "banks" else "companies"
         ask = "How many bank hacks were disclosed" if kind == "banks" else "How many KYC data breaches were disclosed"
         def within(n):
+            # "today" counts what was ADDED today (Daniel, January 2, 2027): the search runs at 2:33 am, so almost nothing is ever disclosed on the same day.
             c = (today - dt.timedelta(days=n - 1)).isoformat()
-            r = [e for e in flagged if start(e) >= c]
+            new = NEW_BANKS if kind == "banks" else NEW_TODAY
+            r = [e for e in rows if (e["name"], e["disclosed"]) in new] if n == 1 else [e for e in flagged if start(e) >= c]
             if not r:
                 return "None so far." if n == 1 else f"No {unit}."
             one = unit[:-1] if unit == "banks" else "company"
             return f"{names(r)} {one if names(r) == 1 else unit} in {places(r)} {'country' if places(r) == 1 else 'countries'}."
-        pairs = [(f"{ask} today?", within(1))] + [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30, DAYS)]   # today, 7 days, 30 days, in that order
+        pairs = [(ask.replace("disclosed", "added") + " today?", within(1))] + [(f"{ask} in the last {n} days?", within(n)) for n in (7, 30, DAYS)]   # today, 7 days, 30 days, in that order
         qa = "".join(f'  <p class="qa{" first" if i == 0 else ""}"><b>{q}</b> {a}</p>\n' for i, (q, a) in enumerate(pairs[:3]))
         faq = {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
