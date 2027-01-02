@@ -14,6 +14,7 @@ UA = "batcoinz-breach-tables/1.0 (+https://batcoinz.com/banks-hacked)"
 TODAY = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6)).date()
 DAYS = 3        # how long an item stays on the list
 LOOKBACK = 21   # a dated entry older than this is not news, even when first seen today
+REGISTER = 60   # official breach lists reach back the full 60 days of the tables: a company found late there still counts
 FIN = re.compile(r"bank|credit|lend|loan|mortgage|financ|capital|insur|life|assurance|broker|securit|invest|wealth|pay|fund|trust|crypto|coin|advis|exchange|retire|asset|annuit|equit|fintech|leasing|savings", re.I)
 TITLE = re.compile(r"hack|breach|cyber|leak|ransom|stolen|attack|outage|offline|suspend|ciber|filtra|ataque|vazament|pirat|fuite|datenleck|datenpanne|angriff|violazione|attacc|furto|유출|해킹|침해|漏えい|漏洩|不正アクセス|サイバー|攻撃|泄露|外洩|外泄|攻击|駭|黑客|утечк|кибер|взлом|siber|wyciek|cyberat|únik|kyber", re.I)
 _robots = {}
@@ -156,6 +157,7 @@ def main():
     seen = json.load(open("collected.json", encoding="utf-8")) if os.path.exists("collected.json") else {}
     names, lines, t = decided(), [], TODAY.isoformat()
     since, old = (TODAY - dt.timedelta(days=DAYS - 1)).isoformat(), (TODAY - dt.timedelta(days=LOOKBACK)).isoformat()
+    reg = (TODAY - dt.timedelta(days=REGISTER - 1)).isoformat()
     for source, f in SOURCES.items():
         first = not any(v["source"] == source for v in seen.values())
         try:
@@ -166,7 +168,7 @@ def main():
         for k, n, d, note, url in items:
             # The first time a source without dates is read, all of it is history.
             seen.setdefault(k, {"source": source, "name": n, "date": d, "note": note, "url": url, "first": "2026-01-01" if first and not d else t})
-        new = [v for v in seen.values() if v["source"] == source and v["first"] >= since and (not v["date"] or v["date"] >= old)]
+        new = [v for v in seen.values() if v["source"] == source and v["first"] >= since and (not v["date"] or v["date"] >= (reg if "attorney general" in source else old))]
         fresh = sorted((v for v in new if not known(v["name"], names)), key=lambda v: v["date"], reverse=True)
         print(f"{source}: {state}; {len(new)} recent, {len(fresh)} not in our lists", flush=True)
         lines += [f"\n## {source}", f"{state}. {len(fresh)} not in our lists."] + [f"- {v['date']} **{v['name']}** {v['note']} {v['url']}" for v in fresh]

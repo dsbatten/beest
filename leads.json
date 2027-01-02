@@ -112,5 +112,65 @@
   "table": "banks",
   "seen": "2027-01-02",
   "note": "listed in backfill-notes.md under January 1; split into one lead each"
+ },
+ {
+  "name": "TantumPay (Liechtenstein)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "customers' identity data taken December 12, reported to the data protection office. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "CIM Financial Services (Mauritius)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "names, identity numbers and loan details taken from a supplier's system, December 24. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "PayEx, Coop Matkonto (Sweden)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "about 200,000 people through a supplier; personal identity numbers included?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "MiDinero (Uruguay)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "e-money company offline from December 20; was ID data exposed?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "Canet (Japan, lender, Kagoshima and Sapporo)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "break-in suspected at a contractor; confirmed? ID data?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "Paymove (Poland)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "payers' and partners' data; ID numbers included?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "GoFundMe (US)",
+  "table": "kyc",
+  "seen": "2027-01-02",
+  "note": "7,045 Washington residents, name and birth date; must it identify customers?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "Oldenburgische Landesbank (Germany)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "app switched off January 2 as a precaution after an attack on a supplier; for Banks Offline. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "KommuneKredit (Denmark)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "attackers got into email accounts, December 10; does it count as a bank?. Lead from https://bankincidents.org (collected January 2)"
+ },
+ {
+  "name": "Uwharrie Capital (US)",
+  "table": "banks",
+  "seen": "2027-01-02",
+  "note": "ransomware confirmed in December; already on a table under another name?. Lead from https://bankincidents.org (collected January 2)"
  }
 ]
