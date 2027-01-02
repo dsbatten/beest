@@ -426,7 +426,10 @@ def page(kind, entries, today, checked, whole=False):
             notcounted = (f'  <p class="notcounted">Not counted: <a href="https://batcoinz.com/banks-offline">{n} more bank{"" if n == 1 else "s"}</a> that shut services over an attack or suspected attack, '
                           "where no one has confirmed a break-in.</p>\n")
     header = f'  <div class="big {kind}"><span class="bigwrap">{big}{label}</span></div>\n' + notcounted + figures + btc + source + related
-    rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+    rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1,
+           # One line under the KYC heading, so a first-time visitor knows what is counted (Daniel, January 2, 2027).
+           "SCOPE": "" if kind == "banks" else '<p class="scope">We only count leaks of the passports, ID numbers and birth dates that customers must hand over by law, not general name and address data.</p>',
+           "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                       "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
            "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{SORTS.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
