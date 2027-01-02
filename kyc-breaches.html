@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Customer data breaches: 45.5M records exposed in the last 60 days</title>
 <meta name="description" content="Which companies had a data breach? 97 that check customers&#x27; IDs, in the 60 days to Jan 2, 2027. Includes the identity theft risk from KYC data, and a source for each breach.">
-<meta name="beest-build" content="c08f7bd9db">
+<meta name="beest-build" content="deccb2aa28">
 <link rel="canonical" href="https://batcoinz.com/kyc-data-breaches">
 <link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-150x150.png" sizes="32x32"><link rel="icon" href="https://batcoinz.com/wp-content/uploads/2026/11/batcoinz-site-icon-300x300.png" sizes="192x192">
 <meta property="og:type" content="website"><meta property="og:url" content="https://batcoinz.com/kyc-data-breaches"><meta property="og:title" content="Customer data breaches: 45.5M records exposed in the last 60 days"><meta property="og:description" content="Which companies had a data breach? 97 that check customers&#x27; IDs, in the 60 days to Jan 2, 2027. Includes the identity theft risk from KYC data, and a source for each breach.">
@@ -86,6 +86,8 @@
   .showall { display: none; text-align: center; margin: 16px 0 0; }
   .showall button { font: inherit; font-size: 16px; font-weight: 600; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 999px; padding: 10px 22px; cursor: pointer; }
   table.short tr.more { display: none; } .showall.on { display: block; }
+  table.today tbody tr { display: none; } table.today tbody tr.new { display: table-row; } p.showall.hid { display: none; }
+  .key button { font: inherit; font-weight: 600; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 999px; padding: 3px 12px; margin-left: 10px; cursor: pointer; white-space: nowrap; }
   .related { text-align: center; font-size: 16px; line-height: 1.5; margin: 0 auto 16px; max-width: 820px; color: var(--ink-muted); text-wrap: balance; }
   .related a, .far a { font-weight: 600; }
   .keyrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; } .keyrow > span:first-child { flex: none; }
@@ -237,6 +239,15 @@
     function show() { t.classList.remove("short"); if (p.parentNode) p.remove(); var a = document.getElementById("added-today"); if (a) a.closest("tr").scrollIntoView({ block: "center" }); }
     document.querySelectorAll('a[href="#added-today"]').forEach(function (l) { l.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
     if (location.hash === "#added-today") window.addEventListener("load", show);
+  })();
+  // A button beside the "added today" key shows only today's rows, then every row again.
+  (function () {
+    var t = document.getElementById("kyc"), n = t ? t.querySelectorAll("tbody tr.new").length : 0, k = t && t.querySelector("tr.key:not(.only) td");
+    if (!n || !k) return;
+    var b = document.createElement("button"), p = document.querySelector(".showall"), on = false; b.type = "button";
+    function label() { b.textContent = on ? "Show all" : "Show only today’s " + n; b.setAttribute("aria-pressed", on); }
+    b.addEventListener("click", function () { on = !on; t.classList.toggle("today", on); if (p) p.classList.toggle("hid", on); label(); });
+    label(); (k.querySelector(".keyrow > span") || k).appendChild(b);
   })();
   // Sorting: a click on a column heading reorders the rows. Figures and dates start from the biggest or newest, names from A.
   (function () {
