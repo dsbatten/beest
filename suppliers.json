@@ -155,5 +155,18 @@
   "country": "Spain",
   "break_in": "confirmed",
   "since": "2026-12-30"
+ },
+ {
+  "name": "Amplifin",
+  "country": "South Africa",
+  "break_in": "confirmed",
+  "since": "2026-12-16",
+  "last_expanded": "2027-01-02"
+ },
+ {
+  "name": "Nightfall",
+  "country": "US",
+  "break_in": "confirmed",
+  "since": "2026-12-29"
  }
 ]

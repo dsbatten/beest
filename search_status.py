@@ -78,6 +78,11 @@ if __name__ == "__main__":
     lists = {k: x.load(k) for k in x.FILES}
     bad += x.problems(lists, now)
     waiting = x.due(lists, now)
+    # kyc-leads.json: every KYC lead seen and not yet decided. Leads sat unnoticed from December 28 to January 2; now a wait of more than 3 days is emailed.
+    leads = load("kyc-leads.json")
+    stale = [l["name"] for l in leads if (dt.date.fromisoformat(now) - dt.date.fromisoformat(max(l["seen"], "2027-01-02"))).days > 3]
+    if stale:
+        bad.append("KYC leads waiting more than 3 days: " + "; ".join(stale))
     old = [s["name"] for s in lists["suppliers"] if s["name"] in waiting and (dt.date.fromisoformat(now) - dt.date.fromisoformat(s.get("last_expanded", START))).days > 10]
     if old:
         bad.append("Supplier bank lists not searched for more than 10 days: " + ", ".join(old))

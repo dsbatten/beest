@@ -1453,7 +1453,14 @@
   "source": "https://www.zonamovilidad.es/cajamar-kutxabank-sufren-ciberataques-comprometen-datos-personales-clientes",
   "bank": true,
   "rechecked": "2027-01-01",
-  "not_kyc": "Access confirmed, but the bank says only that ID numbers may have been exposed"
+  "kyc": true,
+  "sector": "Bank",
+  "kyc_what": "Names, ID numbers and phone numbers",
+  "kyc_test": {
+   "covered": "Bank",
+   "ids": "national ID numbers (DNI), with names",
+   "by": "Cajamar's notice to customers: unauthorized access confirmed, these details may be affected (same test as Saxo Bank)"
+  }
  },
  {
   "name": "Citizens Bank",
@@ -2976,6 +2983,121 @@
    "basis": "records exposed",
    "by": "Banca Ifis, in its notice to customers, as reported by La Repubblica and businessonline.it",
    "words": "someone got into its systems on December 24 and took customers' personal and contact details"
+  }
+ },
+ {
+  "name": "Consumer Portfolio Services",
+  "country": "US",
+  "disclosed": "2026-12-18",
+  "records": 71185,
+  "what": "Names and birth dates (Washington state residents only)",
+  "source": "https://openclassactions.com/news/data-breaches/consumer-portfolio-services-data-breach-2026.php",
+  "kyc": true,
+  "sector": "Consumer credit",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Car-loan lender, which checks applicants' identity",
+   "ids": "full birth dates, with names",
+   "by": "the company's report to the Washington attorney general, December 18, 2026"
+  }
+ },
+ {
+  "name": "Hanwha Life",
+  "country": "South Korea",
+  "disclosed": "2026-12-01",
+  "records": 169,
+  "what": "Names, birth dates, addresses and sex",
+  "source": "https://www.businesspost.co.kr/BP?command=article_view&num=453409",
+  "kyc": true,
+  "sector": "Life insurer",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Life insurer",
+   "ids": "birth dates, with names and addresses",
+   "by": "Hanwha Life, December 1, 2026: 169 customers (and 119 agents, not counted here)"
+  }
+ },
+ {
+  "name": "Amplifin",
+  "country": "South Africa",
+  "disclosed": "2026-12-16",
+  "records": null,
+  "what": "Names, ID numbers and bank account details",
+  "source": "https://amplifin.co.za/cyber_security_notice/",
+  "kyc": true,
+  "sector": "Payments",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Registered third-party payment provider; holds lenders' customer files",
+   "ids": "identity numbers, with names",
+   "by": "Amplifin's notice: an attacker copied them between December 6 and 10, 2026"
+  }
+ },
+ {
+  "name": "Letsatsi Finance",
+  "country": "South Africa",
+  "disclosed": "2026-12-15",
+  "records": null,
+  "what": "Names, ID numbers and bank account details",
+  "source": "https://www.letsatsifinance.co.za/loans/",
+  "via": "Amplifin",
+  "kyc": true,
+  "sector": "Consumer credit",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Lender",
+   "ids": "ID numbers, with names",
+   "by": "Letsatsi's notice: all current and former customers on the affected systems should consider themselves affected"
+  }
+ },
+ {
+  "name": "Endowus",
+  "country": "Singapore",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "Names, government ID numbers and broker account numbers",
+  "source": "https://www.thestar.com.my/tech/tech-news/2026/12/30/singapore-wealth-manager-endowus-reports-hack-of-client-data",
+  "via": "Nightfall",
+  "kyc": true,
+  "sector": "Wealth manager",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Licensed wealth manager",
+   "ids": "government ID numbers, with names",
+   "by": "Endowus, in its email to customers of December 29, as reported by Bloomberg"
+  }
+ },
+ {
+  "name": "Croatia osiguranje",
+  "country": "Croatia",
+  "disclosed": "2026-12-31",
+  "records": null,
+  "what": "Names and national ID numbers",
+  "source": "https://www.tportal.hr/tehno/clanak/croatia-osiguranje-prijavila-neovlasten-pristup-podacima-klijenata-20261231",
+  "kyc": true,
+  "sector": "Life insurer",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Insurer that also sells life insurance",
+   "ids": "national ID numbers (OIB), with names",
+   "by": "the company's notice to customers of December 31: unauthorized access confirmed, these details potentially exposed"
+  }
+ },
+ {
+  "name": "Bits of Gold",
+  "country": "Israel",
+  "disclosed": "2026-12-29",
+  "records": null,
+  "what": "ID document details and links to ID photos",
+  "source": "https://www.wireisrael.com/news/bits-gold-au10tix-breach-29",
+  "via": "AU10TIX",
+  "kyc": true,
+  "sector": "Crypto exchange",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Crypto exchange",
+   "ids": "ID document details and links to photos of the documents",
+   "by": "Bits of Gold's notice to customers"
   }
  }
 ]
