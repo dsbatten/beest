@@ -19,10 +19,10 @@ TITLE = re.compile(r"hack|breach|cyber|leak|ransom|stolen|attack|outage|offline|
 _robots = {}
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=3, limit=60):
     p = up.urlsplit(url)
     def get(u):
-        with ur.urlopen(ur.Request(u, headers={"User-Agent": UA}), timeout=60) as r:
+        with ur.urlopen(ur.Request(u, headers={"User-Agent": UA}), timeout=limit) as r:
             return r.read().decode("utf-8", "ignore")
     if p.netloc not in _robots:
         r = rp.RobotFileParser()
@@ -103,11 +103,15 @@ def gdelt():
           '(bank OR banks) ("online banking" OR "mobile banking") (suspended OR outage) (cyberattack OR cybersecurity) sourcelang:english'] + [
           f'{attack} (bank OR insurer OR broker OR lender OR customers) sourcelang:{l}' for l in
           ("spanish", "portuguese", "french", "german", "italian", "japanese", "korean", "chinese", "russian", "turkish", "indonesian", "polish", "arabic", "dutch", "czech")]
-    out, failed = {}, 0
+    # The feed is free and limits how often it can be asked. Ten minutes at most; the order changes daily so the same languages are never always last.
+    k = TODAY.toordinal() % len(qs); qs = qs[:4] + (qs[4:] * 2)[k % 15:k % 15 + 15]
+    out, failed, stop = {}, 0, time.time() + 600
     for q in qs:
+        if time.time() > stop:
+            failed += 1; print("   gdelt, no time left:", q[-24:], flush=True); continue
         try:
             a = json.loads(fetch("https://api.gdeltproject.org/api/v2/doc/doc?" + up.urlencode(
-                {"query": q, "mode": "artlist", "format": "json", "timespan": "3d", "maxrecords": 100, "sort": "datedesc"})) or "{}").get("articles", [])
+                {"query": q, "mode": "artlist", "format": "json", "timespan": "3d", "maxrecords": 100, "sort": "datedesc"}), 2, 40) or "{}").get("articles", [])
         except Exception as e:
             failed += 1; print("   gdelt:", q[-24:], e, flush=True); a = []
         for z in a:
@@ -117,6 +121,7 @@ def gdelt():
         time.sleep(8)
     if failed > len(qs) / 2:
         raise RuntimeError(f"{failed} of {len(qs)} news queries failed")
+    print(f"   gdelt: {len(qs) - failed} of {len(qs)} queries answered", flush=True)
     return list(out.values())
 
 

@@ -406,5 +406,17 @@
   "unsettled_since": "2027-01-02",
   "last_checked": "2027-01-02",
   "note": "LockBit's claim of January 1 came with no samples; deadline January 16"
+ },
+ {
+  "name": "Suryoday Small Finance Bank",
+  "country": "India",
+  "disclosed": "2027-01-02",
+  "records": null,
+  "what": "Cybersecurity incident; internet banking suspended as a precaution",
+  "source": "https://www.tribuneindia.com/news/business/suryoday-small-finance-bank-suspends-internet-banking-after-cybersecurity-incident/",
+  "bank": true,
+  "no_data": true,
+  "unsettled_since": "2027-01-02",
+  "last_checked": "2027-01-02"
  }
 ]

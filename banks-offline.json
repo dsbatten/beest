@@ -1783,5 +1783,18 @@
   "note": "Bank: access restricted to protect funds and client data, amid cyber threats",
   "cause": "precaution",
   "rechecked": "2027-01-02"
+ },
+ {
+  "name": "Suryoday Small Finance Bank",
+  "country": "India",
+  "service": "Internet banking",
+  "since": "2027-01-02",
+  "since_approx": false,
+  "source": "https://www.tribuneindia.com/news/business/suryoday-small-finance-bank-suspends-internet-banking-after-cybersecurity-incident/",
+  "status": "offline",
+  "note": "",
+  "last_report": "2027-01-02",
+  "cause": "precaution",
+  "rechecked": "2027-01-02"
  }
 ]
