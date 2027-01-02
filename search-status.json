@@ -1,15 +1,15 @@
 {
  "first": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "used": 100,
   "parts": {
-   "trackers": "all four opened, but 9 names on them were not searched",
+   "trackers": "all four opened; the 15 or so names left over from January 1 were not searched",
    "news": "done",
    "kyc": "done",
-   "rest": "three more trackers read; only one extra regional news search",
-   "offline": "about 25 older entries not rechecked; new leads not opened",
-   "holding_bay": "done",
-   "figures": "done"
+   "holding_bay": "not due",
+   "figures": "not due",
+   "offline": "22 entries not rechecked, listed in offline-search.md",
+   "rest": "not started: no searches left; most supplier lists not searched"
   },
   "trackers_opened": [
    "matt.security",
@@ -19,11 +19,11 @@
   ],
   "refused": [
    {
-    "url": "https://technewsreel.com/cybersecurity/westport-federal-credit-union-breach-exposes-ssns-and-financial-data",
-    "covered": true
+    "url": "https://the420.in/india-cybercrime-banking-fraud-data-breach-updates/",
+    "covered": false
    },
    {
-    "url": "https://actueel365.nl/cyberaanvallen-nederlandse-banken-update-1-januari-2027",
+    "url": "https://www.penize.cz/osobni-ucty/503236-jt-banka-obnovuje-cast-sluzeb-online-bankovnictvi-zustane-nedostupne",
     "covered": true
    }
   ]

@@ -103,7 +103,7 @@
   "rechecked": "2026-12-29",
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2027-01-01"
+  "last_checked": "2027-01-02"
  },
  {
   "name": "International Bank of Tajikistan",
@@ -139,7 +139,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2027-01-01"
+  "last_checked": "2027-01-02"
  },
  {
   "name": "NIBC",
@@ -151,7 +151,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2027-01-01"
+  "last_checked": "2027-01-02"
  },
  {
   "name": "Ayvens Bank",
@@ -163,7 +163,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-29",
-  "last_checked": "2027-01-01"
+  "last_checked": "2027-01-02"
  },
  {
   "name": "livi bank",
@@ -218,7 +218,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-30",
-  "last_checked": "2027-01-01",
+  "last_checked": "2027-01-02",
   "note": "January 1: the bank reports two servers affected, and so far no customer data leak, no unauthorized access to digital banking and no fraud (itdaily.com, December 30). It has not said whether anyone got into the servers."
  },
  {
@@ -257,7 +257,7 @@
   "bank": true,
   "no_data": true,
   "unsettled_since": "2026-12-31",
-  "last_checked": "2027-01-01",
+  "last_checked": "2027-01-02",
   "note": "Press reports say attackers reached part of its systems, with no source named. The bank says the incident was confined to its internal environment. January 1: two Brazilian outlets write that the attackers reached an intermediate layer of the Pix system, but neither quotes the bank saying so; the bank's words are a security incident restricted to its internal environment."
  },
  {

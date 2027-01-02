@@ -28,9 +28,20 @@ Every bank on the table must be counted. A bank whose stop has no reported lengt
 - Karur Vysya Bank (India), app, Dec 26, back the same day. One outlet says ~3 hours (wellstrack.com), which would rule it out.
 - Bank Van Breda (Belgium), parts of website and app, nights up to Dec 25-26. The bank has not said which services or for how long (brusselstimes.com/2464271).
 
+## Leads from January 2, 2027 (start here)
+- Hamkorbank (Uzbekistan): app off on December 29 and 30 for work "to improve the security and stability" of its systems (uzdaily.uz); no cyber reason given. Tenge Bank was added the same night: find whether its app is back.
+- TJSB Sahakari Bank (India): added; off until a security review ends. Look for the day it comes back.
+- Smriti Nagrik Sahakari Bank (India, hacked table): shut its server after an alert; which services and for how long is not reported.
+- Mediobanca Premier (Italy): instant transfers stopped until January 4, 8 am (it.euronews.com, January 1); start day and its own reason not seen.
+- Agrigento and other Italian customers were told by their banks that a hacker took personal data (agrigentonotizie.it/cronaca/dati-personali-hacker-avviso-banche-via-mail-correntisti.html): not opened. Which banks? For all three tables.
+- Alliance Bank (Malaysia): app not fully back on December 26; no reason given. AmBank: overnight closures only, so out.
+- January 4, 7 am: the Italian CSE banks are due back. BNG Bank's next update is due January 4, noon.
+- J&T Banka: internet and mobile banking due back in the week of January 4. Penta Bank: app back January 1, internet banking still off.
+- Not rechecked on January 2 (take first on the next offline night): VYBE, Mafra, Japan Post Bank, Maybank Singapore, Maybank Indonesia, Himachal Pradesh and Rajasthan co-operative banks, Cathay United Bank, Banca Ifis, Mizuho, Taiko, Docomo SMTB, SBJ and the nine labour banks. Searched, nothing newer found: Bangladesh (16 banks), Hanseatic, Holm Bank, Thémis, Nagelmackers, Degroof Petercam.
+- Done from the January 1 leads: Tenge Bank (added), the recheck of BNG, NIBC, Ayvens and the SBI Neo Banking banks.
+
 ## Leads from the January 1, 2027 daytime search (start here)
 - Ends announced: Taiko Bank January 4, 6 am; Docomo SMTB January 4, midnight; SBJ Bank January 4, 8:30 am (ithome.com.tw/news/181853). Kirayaka and Sendai: online banking off over New Year, end not stated.
-- Tenge Bank (Uzbekistan): app stopped because of cyberattacks, December 29 and 30, per a headline (the-tenge.kz/articles/20261230-175154); page not opened.
 - BNU Timor (Timor-Leste): online banking and app off after a cybersecurity alert, December 28 (cyberoutages.com); no notice opened.
 - Caixa Agrícola de Bombarral (Portugal, back by January 1) and Jodhpur Central Co-operative Bank (India, December 28), per investin.news; no notice opened.
 - CRDB Bank (Tanzania), Frost Bank (US), TSB (UK) and Raiffeisen Bank (Russia): outages on cyberoutages.com, no cyber reason seen.
