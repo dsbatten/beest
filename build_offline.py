@@ -23,6 +23,7 @@
 import json, os, sys, datetime as dt, hashlib
 sys.path.insert(0, os.getcwd())
 import build_breaches as B
+import datafiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 esc, day = B.esc, B.day
@@ -175,7 +176,13 @@ method = f'''<section class="method" id="methodology">
 <p>Some of these banks turn out to have been hacked. When that is confirmed, we add the bank to the <a href="/banks-hacked">banks hacked</a> table as well, and it stays in this one.</p>
 </section>'''
 foot = ""
-ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten"}, "dateModified": today.isoformat()}
+ld = {"@context": "https://schema.org", "@type": "Dataset", "name": h1, "description": desc, "url": url, "creator": {"@type": "Person", "name": "Daniel Batten", "url": "https://batcoinz.com/"},
+      "publisher": {"@type": "Organization", "name": "Batcoinz", "url": "https://batcoinz.com/"}, "isAccessibleForFree": True, "temporalCoverage": f"{cut.isoformat()}/{today.isoformat()}", "dateModified": today.isoformat(),
+      "measurementTechnique": "A bank is listed when it, its supplier, a regulator or a news report says that it took a customer service offline for at least four hours because of a cyberattack, a suspected attack or as a precaution. Each entry links to its source.",
+      "keywords": ["banks offline", "bank outages", "online banking outage", "bank cyberattacks"], "creditText": datafiles.credit(h1, url),
+      "distribution": [datafiles.write("banks-offline", rows, {"bank": lambda e: e["name"], "country": lambda e: e["country"], "service": lambda e: e.get("service"), "offline_since": lambda e: e["since"],
+          "back_online": lambda e: e.get("back"), "status": lambda e: {"back": "back online", "offline": "still offline", "uncertain": "status uncertain"}[e["status"]],
+          "days_offline": lambda e: round(e["h"] / 24, 2), "cause": lambda e: {"hacked": "hacked", "attack": "cyberattack", "precaution": "precaution"}[e["cause"]], "source": lambda e: e["source"]})]}
 def within(n):
     c = today - dt.timedelta(days=n - 1)
     r = [e for e in counted if D(e["since"]) >= c]
@@ -193,7 +200,7 @@ faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@t
 faqld = '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace("</", "<\\/") + '</script>'
 s = open("breaches-template.html", encoding="utf-8").read()
 rep = {"TITLE": esc(title), "DESC": esc(desc), "URL": url, "H1": h1, "SCOPE": "", "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "HEADER": header, "LONGER": "", "MISSED": "bank", "QA": qa, "FAQLD": faqld,
-       "CITEURL": url.replace("https://", ""), "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}", "ALT": esc(title), "NEXT": B.read_next("offline"),
+       "CITEURL": url.replace("https://", ""), "CSV": datafiles.BASE + "banks-offline.csv", "SHORT": B.SHORT, "IMAGE": f"https://beest.batcoinz.com/og/banks-offline.jpg?d={today.isoformat()}-{banks}", "ALT": esc(title), "NEXT": B.read_next("offline"),
        "SHOWALL": (f'<p class="showall"><button type="button">Show all banks</button></p>' if len(rows) > B.SHORT else ""),
        "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{sorts.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)),
        "ROWS": "\n".join(row(n, e) for n, e in enumerate(rows)), "FOOT": foot, "TOP": "", "METHOD": method, "NOTE": "", "KIND": "banks"}

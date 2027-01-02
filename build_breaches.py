@@ -36,6 +36,7 @@ import os
 import re
 
 import kyc_method
+import datafiles
 
 DAYS = 60
 SINCE = "2026-10-28"  # the first day the lists cover
@@ -342,7 +343,7 @@ def page(kind, entries, today, checked, whole=False):
 <p>We may have missed some incidents, because some are reported only in local news or official filings that our daily searches don’t reach. So the real totals are likely higher. Each incident leaves the table after {DAYS} days.</p>
 {sources}
 <h3>What the figures mean</h3>
-{li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
+{li([f"<b>Banks:</b> each bank is counted once, however many incidents it had in the {DAYS} days, so the {len(rows)} entries cover {names(rows)} banks. {suppliers} of the {len(rows)} entries came through a supplier, and those are marked “via”.",
      f"<b>Records:</b> the figure given by the bank, a regulator or a named investigator. “Up to” marks an upper limit. “Not disclosed” means customer records were exposed and no figure has been given ({blank} of the {len(rows)} entries). “None reported” means no exposed records were reported ({no_records} entries). When several banks share one figure from the same supplier breach, we count it once in the total.",
      f"<b>Money taken:</b> the latest amount given by the bank, a regulator, a court or a prosecutor for money stolen from the bank or its customers. Where the source calls the amount provisional, the entry says so. Amounts in other currencies are converted to US dollars at the exchange rate on that date. “Not disclosed” means money was taken, or losses are still being counted, and no amount has been given ({no_usd} entries). “Being verified” means the bank was attacked in an incident where money was taken from other banks, and it has not been confirmed whether this bank lost money ({sum(1 for e in rows if e.get("usd_checking"))} entries). “None reported” means no theft of money was reported. {stolen} banks had money taken, and {told} of them have disclosed the amount. The total covers those {told} only, so the real total is higher.",
      "<b>Follow-up:</b> we check every “Not disclosed” entry again at least every three days, and add the figure as soon as it is disclosed.",
@@ -375,7 +376,20 @@ def page(kind, entries, today, checked, whole=False):
           "measurementTechnique": ("A bank is listed only when the bank itself, a regulator, a court, a government body or a stock exchange filing has confirmed that someone got into its systems or a supplier's without permission. DDoS attacks, blocked attempts and unconfirmed cases are left out. Each entry links to its source."
                                    if kind == "banks" else
                                    "A company is listed only when the company itself, a regulator, a court, a government body or a stock exchange filing has disclosed a breach that exposed customers' identity records. Each entry links to its source."),
+          "keywords": ["bank hacks", "bank cyberattacks", "bank data breaches", "banks hacked 2026", "banks hacked 2027"] if kind == "banks" else ["KYC data breaches", "customer data breaches", "identity data", "Know Your Customer"],
+          "creditText": datafiles.credit(h1, url),
           "isAccessibleForFree": True, "temporalCoverage": f"{cutoff}/{today.isoformat()}", "dateModified": today.isoformat()}
+    csvname = "banks-hacked" if kind == "banks" else "kyc-data-breaches"
+    if not whole:
+        cols = {"bank" if kind == "banks" else "company": lambda e: e["name"], "country": lambda e: e["country"]}
+        if kind != "banks":
+            cols["sector"] = lambda e: e["sector"]
+        cols.update({"disclosed": lambda e: e["disclosed"], "records_exposed": lambda e: e["records"],
+                     "records_note": lambda e: "no exposed records reported" if e.get("no_data") else "not disclosed" if e["records"] is None else "; ".join((["upper limit"] if e.get("max") else []) + (["one figure shared by several entries, count once"] if e.get("group") else []))})
+        if kind == "banks":
+            cols.update({"money_taken_usd": lambda e: e.get("usd"), "money_note": lambda e: "taken, amount not disclosed" if e.get("usd_unknown") else "being verified" if e.get("usd_checking") else ""})
+        cols.update({"supplier": lambda e: e.get("via"), "what_happened" if kind == "banks" else "what_was_exposed": lambda e: e.get("kyc_what", e["what"]) if kind != "banks" else e["what"], "source": lambda e: e["source"]})
+        ld["distribution"] = [datafiles.write(csvname, rows, cols)]
     qa = faqld = ""
     if not whole:
         unit = "banks" if kind == "banks" else "companies"
@@ -430,7 +444,7 @@ def page(kind, entries, today, checked, whole=False):
            # One line under the KYC heading, so a first-time visitor knows what is counted (Daniel, January 2, 2027).
            "SCOPE": "" if kind == "banks" else '<p class="scope">We only count leaks of <a href="#id-data">ID data</a> customers must hand over by law, not general name and address data.</p>',
            "LD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
+                      "HEADER": header, "LONGER": longer, "MISSED": "hack" if kind == "banks" else "breach", "QA": qa, "FAQLD": faqld, "CITEURL": url.replace("https://", ""), "CSV": datafiles.BASE + csvname + ".csv", "SHORT": SHORT, "IMAGE": image, "ALT": esc(title), "NEXT": nxt,
            "SHOWALL": (f'<p class="showall"><button type="button">Show all {"incidents" if kind == "banks" else "breaches"}</button></p>' if len(rows) > SHORT else ""),
            "HEAD": "".join(f'<th scope="col" class="sort" tabindex="0"{SORTS.get(h, "")}>{h}</th>' if n < len(head) - 1 else f'<th scope="col">{h}</th>' for n, h in enumerate(head)), "ROWS": rows_html(rows, kind), "FOOT": foot, "TOP": top, "METHOD": method, "NOTE": f'<p class="note">{note}</p>' if note else "", "KIND": kind}
     for k, v in rep.items():

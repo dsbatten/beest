@@ -1,0 +1,143 @@
+bank,country,service,offline_since,back_online,status,days_offline,cause,source
+Kirayaka Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://www.kirayaka.co.jp/release/pdf/20261222.pdf
+Sendai Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://www.kirayaka.co.jp/release/pdf/20261222.pdf
+Chikuho Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Towa Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Miyazaki Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Nanto Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Yamaguchi Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Momiji Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Kitakyushu Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Ehime Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Tomato Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Tsukuba Bank,Japan,Banking app,2026-12-18,,still offline,15.0,hacked,https://teleport.jp/dataiscity/news-bank-apps-20261220-live/
+Hanseatic Bank,Germany,Online banking and app,2026-12-21,,still offline,12.0,hacked,https://www.ad-hoc-news.de/wissenschaft/hanseatic-bank-cybervorfall-legt-app-und-kundenportal-seit-21-dezember-lahm/70711404
+Penta Bank,Slovakia,Internet and mobile banking,2026-12-22,,still offline,11.0,precaution,https://www.zive.cz/clanky/dve-ceske-banky-jsou-mimo-provoz-jednu-odstavil-kyberutok-a-unikla-ji-data/sc-3-a-245233/default.aspx
+Maybank (Malaysia),Malaysia,Web banking,2026-12-25,,still offline,8.0,precaution,https://www.lowyat.net/2026/412276/maybank-singapore-hit-by-cyberattack/
+Maybank Singapore,Singapore,Web banking,2026-12-25,,still offline,8.0,hacked,https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page
+Bank Islam,Malaysia,Web banking,2026-12-25,,still offline,8.0,precaution,https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security
+Affin Bank,Malaysia,Web banking,2026-12-25,,still offline,8.0,precaution,https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security
+J&T Banka,Czechia,Internet and mobile banking,2026-12-25,,still offline,8.0,hacked,https://www.ceskenoviny.cz/zpravy/2920731
+Tamil Nadu Grama Bank,India,Mobile banking app,2026-12-25,,still offline,8.0,precaution,https://theheadandtale.com/fintech-news/tamil-nadu-grama-bank-temporarily-suspends-mobile-banking-app-amid-cyber-threat/
+Tenge Bank,Uzbekistan,Banking app,2026-12-25,,still offline,8.0,precaution,https://the-tenge.kz/articles/20261230-175154
+Bank of Valletta,Malta,Online banking,2026-12-27,,still offline,6.0,hacked,https://theshiftnews.com/2026/12/31/bov-restores-payment-systems-but-online-banking-remains-suspended/
+Deželna banka Slovenije,Slovenia,Online and mobile banking,2026-12-27,,still offline,6.0,cyberattack,https://www.24ur.com/novice/slovenija/dezelna-banka-po-kibernetskem-incidentu-znova-odpira-poslovalnice.html
+Saraswat Co-operative Bank,India,"App, internet banking and website",2026-12-27,,still offline,6.0,hacked,https://news24online.com/india/saraswat-bank-cyber-incident-digital-banking-restoration/966595/
+Nagelmackers,Belgium,"Online banking, app and website",2026-12-27,,still offline,6.0,cyberattack,https://belgiumcloud.com/2026/12/30/nagelmackers-verscherpt-zijn-beveiligingsmaatregelen-en-bereidt-het-geleidelijke-herstel-van-zijn-dienstverlening-voor/
+FIMBank,Malta,Online banking and savings platform,2026-12-27,,still offline,6.0,cyberattack,https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta
+Holm Bank,Estonia,Credit cards,2026-12-27,,still offline,6.0,hacked,https://www.err.ee/1610237215/kuberrunnaku-tottu-paasesid-kurjategijad-ligi-holm-panga-kliendiandmetele
+BNG Bank,Netherlands,Customer portal and payments,2026-12-28,,still offline,5.0,cyberattack,https://www.rd.nl/a/meerdere-banken-offline-door-veiligheidsincident-oorzaak-lijkt-breder-dan-een-softwarebedrijf
+Degroof Petercam,Belgium,Website and app,2026-12-28,,still offline,5.0,precaution,https://whtc.com/2026/12/30/belgian-and-dutch-banks-continue-to-limit-services-due-to-cyber-threats/
+Ayvens Bank,Netherlands,Savings app,2026-12-28,,still offline,5.0,precaution,https://financieel-management.nl/artikel/ayvens-bank-heropent-spaaromgeving-na-cyberdreiging/
+Dubai Islamic Bank Pakistan,Pakistan,Instant transfers (Raast) in the app,2026-12-28,,still offline,5.0,precaution,https://salaamgateway.com/story/dubai-islamic-bank-restores-fund-transfers-in-pakistan-raast-services-remain-suspended
+NIBC,Netherlands,Savings accounts online,2026-12-29,,still offline,4.0,precaution,https://whtc.com/2026/12/30/belgian-and-dutch-banks-continue-to-limit-services-due-to-cyber-threats/
+Bank Muamalat,Malaysia,Web banking,2026-12-30,,still offline,3.0,precaution,https://adamlobo.tv/online-banking-hours-malaysia-new-year
+MBSB Bank,Malaysia,Web banking,2026-12-30,,still offline,3.0,precaution,https://adamlobo.tv/online-banking-hours-malaysia-new-year
+Bank Simpanan Nasional (BSN),Malaysia,Web banking,2026-12-30,,still offline,3.0,precaution,https://adamlobo.tv/online-banking-hours-malaysia-new-year
+MCB Bank,Pakistan,App and internet banking,2026-12-30,,still offline,3.0,precaution,https://pakera.pk/bank-apps-down-pakistan-status/
+Banco de Brasília (BRB),Brazil,Instant payments (Pix),2026-12-30,,still offline,3.0,cyberattack,https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2026-12/brb-suspende-pix-apos-ataque-hacker-e-nao-indica-prazo-de-volta
+Izola Bank,Malta,Online and mobile banking,2026-12-30,,still offline,3.0,precaution,https://www.maltanewsagency.com/2027/01/malta-cyber-attack-alert-on-banks-online-services-still-limited/
+Banca Generali,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Cassa di Ravenna,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Banca Popolare Pugliese,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Banca di Piacenza,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Banca di Imola,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Banco di Lucca e del Tirreno,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Imprebanca,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Tyche Bank,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Banca Più,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+SANFELICE 1893 Banca Popolare,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.sudefuturi.it/2026/12/31/home-banking-sospeso-fino-al-4-gennaio-quali-banche-sono-coinvolte-e-cosa-succede-ai-conti-correnti/
+Beobank,Belgium,Instant payments,2026-12-31,,still offline,2.0,precaution,https://techpulse.be/nieuws/509634/beobank-zet-instantbetalingen-opnieuw-uit-tot-en-met-4-januari-vanwege-cyberaanvallen/
+Taiko Bank,Japan,Banking app,2026-12-31,,still offline,2.0,precaution,https://www.ithome.com.tw/news/181853
+SBJ Bank,Japan,Transfers to other banks,2026-12-31,,still offline,2.0,precaution,https://www.ithome.com.tw/news/181853
+Banca Popolare di Puglia e Basilicata,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.avvocatoticozzi.it/it/blog/577/home-banking-sospeso
+Banca Ifis,Italy,App and online banking,2026-12-31,,still offline,2.0,hacked,https://www.quotidiano.net/cronaca/oltre-220-banche-colpite-da-attacchi-cyber-scatta-il-lockdown-digitale-app-e-home-banking-chiusi-fino-al-4-gennaio-dquua4qb
+Banca Popolare del Lazio,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.liberoquotidiano.it/news/italia/bonifici-online-bloccati-per-tre-giorni-ecco-chi-non-potra-farli/
+Banca Finnat,Italy,App and online banking,2026-12-31,,still offline,2.0,cyberattack,https://www.liberoquotidiano.it/news/italia/bonifici-online-bloccati-per-tre-giorni-ecco-chi-non-potra-farli/
+Chuo Labour Bank,Japan,Banking app,2026-12-31,,still offline,2.0,precaution,https://chuo.rokin.com/oshirase/__icsFiles/afieldfile/2026/12/31/20261231_oshirase_maintenance.pdf
+Tokai Labour Bank,Japan,Banking app,2026-12-31,,still offline,2.0,precaution,https://tokai.rokin.or.jp/
+TJSB Sahakari Bank,India,"App, internet banking and transfers",2026-12-31,,still offline,2.0,cyberattack,https://www.etvbharat.com/en/state/cyberattack-attempt-on-tjsb-sahakari-bank-4-digital-services-suspended-bank-claims-vigilant-security-systems-prevented-major-incident-enn27010106846
+Mizuho Bank,Japan,"Online banking, app and phone banking",2027-01-01,,still offline,1.0,precaution,https://finance.yahoo.com/technology/articles/japans-mizuho-bank-halt-online-013619877.html
+Docomo SMTB,Japan,Transfers,2027-01-01,,still offline,1.0,precaution,https://www.ithome.com.tw/news/181853
+Suryoday Small Finance Bank,India,Internet banking,2027-01-02,,still offline,0.17,precaution,https://www.tribuneindia.com/news/business/suryoday-small-finance-bank-suspends-internet-banking-after-cybersecurity-incident/
+Bank of Khyber,Pakistan,App and internet banking,2026-12-07,,status uncertain,14.0,hacked,https://en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking
+Kinki Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://atsoho.com/blog/rokin-loan-system-unauthorized-access
+Tohoku Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://www.tohoku-rokin.or.jp/media/files/whatsnew/2026/20261223.pdf
+Okinawa Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://www.okinawa-rokin.or.jp/userfiles/files/autoupload/20261223ro-nuketuke.pdf
+Kyushu Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://kyusyu-rokin.com/article_source/data/important/files/important_20261223.pdf
+Nagano Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://www.nagano-rokin.co.jp/storage/upload/news/7DkiYGkVULuisc5JUBR8rybvz8yDbvRd7uVa7VPj.pdf
+Hokkaido Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://atsoho.com/blog/rokin-loan-system-unauthorized-access
+Shizuoka Labour Bank,Japan,Online loan applications,2026-12-15,,status uncertain,8.0,hacked,https://rocket-boys.co.jp/security-measures-lab/rokin-loan-application-system-unauthorized-access-20261222/
+Bank of the Philippine Islands (VYBE),Philippines,E-wallet app,2026-12-16,,status uncertain,6.0,hacked,https://bitpinas.com/fintech/bpi-vybe-app-remains-offline/
+Bank of India,India,Online transfers,2026-12-24,,status uncertain,5.0,hacked,https://www.thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt
+Japan Post Bank,Japan,Overseas transfers online,2026-12-24,,status uncertain,5.0,hacked,https://www.gizmotimes.com/news/japan-post-bank-international-remittance-customer-data-leak-december-2026/61545
+Maybank Indonesia,Indonesia,Web banking,2026-12-25,,status uncertain,4.0,precaution,https://finance.detik.com/moneter/d-8816631/kena-serangan-siber-di-singapura-maybank-di-ri-nonaktifkan-internet-banking
+Caixa Agrícola de Mafra,Portugal,Online banking for businesses,2026-12-21,,status uncertain,3.0,cyberattack,https://www.ciberseguranca.pt/quatro-bancos-portugueses-ciberataques-dezembro-2026-o-que-fazer/
+Thémis Banque,France,Online banking portal,2026-12-22,,status uncertain,3.0,hacked,https://www.linformatique.org/cegid-cyberattaque-plateformes-crb-csb-qonto-themis-banque/
+Rajasthan State Co-operative Bank (Apex),India,Online banking,2026-12-25,,status uncertain,3.0,cyberattack,https://the420.in/rajasthan-cooperative-banks-cyberattack-farmers-affected/
+Bank of India (Kenya),Kenya,Mobile banking app,2026-12-19,,status uncertain,3.0,cyberattack,https://techtrendske.co.ke/2026/12/22/bank-of-india-kenya-mobile-banking-suspension/
+Bank of India (Uganda),Uganda,Mobile banking,2026-12-21,,status uncertain,3.0,cyberattack,https://www.ceo.co.ug/cyber-hit-and-run-bank-of-india-suspends-mobile-banking-in-uganda-two-days-after-disclosing-attempted-hack-in-kenya/
+Himachal Pradesh State Co-operative Bank,India,App and outgoing transfers,2026-12-25,,status uncertain,2.0,hacked,https://www.indiancooperative.com/co-op-news-snippets/himachal-stcb-hit-by-rs-90-lakh-cyber-fraud-one-arrested/
+Cathay United Bank,Taiwan,Web banking,2026-12-20,,status uncertain,1.0,cyberattack,https://www.cna.com.tw/news/afe/202612210020.aspx
+Krishi Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+Prime Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+Madhumati Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+ONE Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+Standard Islami Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Shahjalal Islami Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Agrani Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+Trust Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Shimanto Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+NRBC Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+NRB Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+National Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Uttara Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+AB Bank,Bangladesh,Online banking and app,2026-12-21,,status uncertain,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Banco de la Nación,Peru,Online payments platform,2026-12-08,2026-12-22,back online,14.0,cyberattack,https://blog.nivel4.com/incidente/banco-nacion-restablece-pagalo-incidente
+BAI Europa,Portugal,Digital channels,2026-12-11,2027-01-01,back online,13.0,cyberattack,https://www.bancobaieuropa.pt/pt/empresas/
+Energbank,Moldova,App and online payments,2026-12-10,2026-12-19,back online,9.0,hacked,https://bancamea.md/news/energbank-anunta-masuri-de-protectie-a-clientilor-pe-fondul-atacurilor-cibernetice/
+Sonali Bank,Bangladesh,Online banking and app,2026-12-15,2026-12-21,back online,6.0,hacked,https://en.prothomalo.com/business/local/nb00r0d5vq
+Dutch-Bangla Bank,Bangladesh,Online banking and app,2026-12-21,2026-12-27,back online,6.0,hacked,https://www.tbsnews.net/economy/banking/most-banks-restore-digital-banking-services-bkash-nagad-fully-operational-1644326
+Jamuna Bank,Bangladesh,Online banking and app,2026-12-21,2026-12-27,back online,6.0,precaution,https://www.thedailystar.net/business/news/banks-bangladesh-resume-online-services-4371106
+Public Service Credit Union,US,Mobile app,2026-12-18,2026-12-23,back online,5.0,cyberattack,https://www.mypscu.com/mobile-banking-down/
+Caixa Geral de Depósitos,Portugal,"Website, app and online banking",2026-12-20,2026-12-24,back online,4.0,cyberattack,https://www.noticiasaominuto.com/economia/3104736/app-e-homebanking-da-cgd-ja-estao-a-funcionar
+Banca Generali,Italy,App and online banking,2026-12-24,2026-12-28,back online,4.0,cyberattack,https://www.cybersecurity360.it/nuove-minacce/attacco-a-cse-che-cosa-si-sa-del-blocco-su-milioni-di-conti-correnti/
+NBS Bank,Malawi,Digital banking,2026-12-22,2026-12-26,back online,4.0,hacked,https://www.nyasatimes.com/nbs-bank-restores-digital-services-after-corporate-account-breach/
+Taipei Star Bank,Taiwan,"App, online banking and account opening",2026-12-24,2026-12-28,back online,4.0,hacked,https://bankincidents.org/incidents/tw-2026-06-ruixing-bank/
+Beobank,Belgium,Instant payments,2026-12-24,2026-12-28,back online,4.0,precaution,https://www.dutchitchannel.nl/news/768476/drie-belgische-banken-beperken-digitale-diensten-door-cyberdreiging
+Banca Popolare Pugliese,Italy,App and online banking,2026-12-24,2026-12-28,back online,4.0,cyberattack,https://www.pugliapress.org/2026/12/29/attacco-hacker-banche-natale-popolare-pugliese/
+Indian Bank,India,Internet banking,2026-12-20,2026-12-23,back online,3.0,cyberattack,https://freepressjournal.in/tech/indian-bank-restores-internet-banking-services-after-bot-based-cyberattack-forces-temporary-suspension
+Banestes,Brazil,Instant payments (Pix),2026-12-24,2026-12-27,back online,3.0,cyberattack,https://www.agazeta.com.br/es/cotidiano/banestes-investiga-atividades-atipicas-nos-sistemas-do-banco-1226
+Cassa di Ravenna,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.blogsicilia.it/oltrelostretto/attacco-hacker-cse-home-banking-bloccato-banche-stop-capodanno-cosa-fare/1353166/
+Banca Agricola Popolare di Sicilia,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/
+Banca Popolare del Lazio,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/
+Blu Banca,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/
+Banca Popolare di Puglia e Basilicata,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.punto-informatico.it/attacco-banche-spegnimento-emergenza-natale/
+SANFELICE 1893 Banca Popolare,Italy,App and online banking,2026-12-25,2026-12-28,back online,3.0,cyberattack,https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722
+TruNorth Federal Credit Union,US,Online banking,2026-12-18,2026-12-21,back online,3.0,cyberattack,https://dysruptionhub.com/cu-answers-credit-union-cyberattack/
+Belize Bank,Belize,Online and mobile banking,2026-12-21,2026-12-23,back online,2.0,cyberattack,https://www.riotimesonline.com/belize-bank-digital-banking-offline-cyberattack-2026/
+Hranilnica LON,Slovenia,Online and mobile banking,2026-12-28,2026-12-30,back online,2.0,cyberattack,https://www.rtvslo.si/gospodarstvo/spletna-in-mobilna-banka-hranilnice-lon-znova-delujeta-dbs-odprl-poslovalnice-in-zagnal-bankomate/804720
+BRED Banque Populaire,France,Online banking and app,2026-12-01,2026-12-03,back online,2.0,hacked,https://selectra.info/finance/actualites/marche/bred-banque-populaire-2026-cyberattaque-donnees
+Banpara (Banco do Estado do Para),Brazil,Instant payments (Pix),2026-11-23,2026-11-25,back online,2.0,hacked,https://brasilemfolhas.com.br/2026/11/banpara-retoma-servico-de-pix-apos-ataque-cibernetico/
+Interbank,Peru,"App, website and cash machines",2026-12-20,2026-12-22,back online,2.0,cyberattack,https://www.primicias.ec/internacional/banco-peru-ciberataques-ia-interbank-clientes-dinero-140155/
+International Bank of Tajikistan,Tajikistan,App and transfers,2026-12-25,2026-12-27,back online,2.0,cyberattack,https://www.rbc.ru/finances/26/12/2026/6b2fdc670d5d9f8bb26fe242
+Southeast Bank,Bangladesh,Online banking and app,2026-12-20,2026-12-22,back online,2.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+livi bank,Hong Kong,Fast transfers (FPS) in the app,2026-12-26,2026-12-28,back online,2.0,cyberattack,https://www.wepro180.com/livi-bank-fps-unusual-activity-2026-12-29/
+Shinhan Bank Vietnam,Vietnam,Internet banking and app,2026-11-27,2026-11-28,back online,1.79,cyberattack,https://www.newstopkorea.com/en-us/articles/49491
+Bank of Cyprus,Cyprus,Web banking and Joey app,2026-12-27,2026-12-28,back online,1.0,cyberattack,https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack
+Kotak Mahindra Bank,India,"Net banking, app and UPI",2026-12-13,2026-12-14,back online,1.0,cyberattack,https://thefederal.com/category/business/cyber-attack-indian-banks-11-banks-in-14-days-heres-what-happened-267860
+BGL BNP Paribas,Luxembourg,Website and online banking,2026-12-22,2026-12-23,back online,1.0,cyberattack,https://www.lemondeinformatique.fr/cybersecurite-conformite/bnp-paribas-factor-suspend-son-portail-apres-la-detection-d-operations-inhabituelles
+Standard Chartered,Asia and Africa,Online and mobile banking,2026-12-05,2026-12-06,back online,1.0,precaution,https://news.theonlinecitizen.com/2026/12/07/standard-chartered-restores-singapore-mobile-banking-after-two-day-digital-services-suspension
+City Bank,Bangladesh,Online banking and app,2026-12-20,2026-12-21,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+BRAC Bank,Bangladesh,Online banking and app,2026-12-20,2026-12-21,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Eastern Bank,Bangladesh,Online banking and app,2026-12-20,2026-12-21,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+United Commercial Bank,Bangladesh,Online banking and app,2026-12-20,2026-12-21,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Dhaka Bank,Bangladesh,Online banking and app,2026-12-21,2026-12-22,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Mutual Trust Bank,Bangladesh,Online banking and app,2026-12-21,2026-12-22,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Bank Asia,Bangladesh,Online banking and app,2026-12-21,2026-12-22,back online,1.0,precaution,https://en.prothomalo.com/business/local/nb00r0d5vq
+Banco do Nordeste,Brazil,Some digital channels,2026-11-23,2026-11-24,back online,1.0,cyberattack,https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-adota-medidas-de-seguran%C3%A7a-para-os-seus-canais-digitais/44540
+APS Bank,Malta,Online banking,2026-12-24,2026-12-25,back online,0.33,precaution,https://theshiftnews.com/2026/12/28/bov-suspends-online-banking-for-third-time-in-five-days/
+Sparda-Bank Baden-Württemberg,Germany,One type of debit card,2026-12-22,2026-12-23,back online,0.33,hacked,https://www.stuttgarter-nachrichten.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html
+Bank Delen,Belgium,Website and app,2026-12-25,2026-12-26,back online,0.33,precaution,https://www.brusselstimes.com/2464271/belgian-banks-disable-apps-overnight-as-cyber-threat-rises
+BAWAG and easybank,Austria,Apps and online banking,2026-12-21,2026-12-21,back online,0.25,hacked,https://www.derstandard.at/story/3000000355703/dubiose-nachrichten-der-easybank-app-waren-folge-von-sicherheitsproblem
+National Australia Bank,Australia,Online and mobile banking,2026-12-09,2026-12-09,back online,0.21,cyberattack,https://www.indailysa.com.au/news/just-in/2026/12/10/cyberattack-nab
