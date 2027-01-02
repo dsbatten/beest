@@ -1594,10 +1594,11 @@
   "since_approx": false,
   "source": "https://www.quotidiano.net/cronaca/oltre-220-banche-colpite-da-attacchi-cyber-scatta-il-lockdown-digitale-app-e-home-banking-chiusi-fino-al-4-gennaio-dquua4qb",
   "status": "offline",
-  "last_report": "2026-12-31",
+  "last_report": "2027-01-01",
   "note": "To secure its systems; planned to end Jan 4, morning",
-  "cause": "precaution",
-  "rechecked": "2027-01-01"
+  "cause": "hacked",
+  "rechecked": "2027-01-02",
+  "announced_until": "2027-01-04"
  },
  {
   "name": "Banca Popolare del Lazio",

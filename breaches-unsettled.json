@@ -394,5 +394,17 @@
   "via": "a supplier",
   "unsettled_since": "2027-01-01",
   "last_checked": "2027-01-01"
+ },
+ {
+  "name": "Poste Italiane (BancoPosta)",
+  "country": "Italy",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Attacks detected; checking whether data was taken",
+  "source": "https://www.businessonline.it/news/dati-dei-clienti-rubati-a-banca-mediolanum-e-banca-ifis-controlli-in-corso-su-poste-cosa-rischia-chi-ha-un-conto_n90214.html",
+  "bank": true,
+  "unsettled_since": "2027-01-02",
+  "last_checked": "2027-01-02",
+  "note": "LockBit's claim of January 1 came with no samples; deadline January 16"
  }
 ]

@@ -67,7 +67,8 @@
   "name": "Redsys",
   "country": "Andorra",
   "break_in": "confirmed",
-  "since": "2026-12-12"
+  "since": "2026-12-12",
+  "last_expanded": "2027-01-01"
  },
  {
   "name": "Generic Solution",

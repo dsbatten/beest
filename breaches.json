@@ -2940,5 +2940,42 @@
    "ids": "ID card or passport number and birth date, with the name",
    "by": "WorldFirst's email of January 1 to clients, former clients and applicants, as reported by Měšec.cz"
   }
+ },
+ {
+  "name": "Banca Mediolanum",
+  "country": "Italy",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Names, tax codes, ID document numbers, emails and phone numbers",
+  "source": "https://www.riccardoporta.it/a-ruota-libera/bucata-anche-banca-mediolanum/",
+  "bank": true,
+  "kyc": true,
+  "sector": "Bank",
+  "rechecked": "2027-01-02",
+  "hack": {
+   "basis": "records exposed",
+   "by": "Banca Mediolanum, in its email to customers (reproduced on the linked page; also reported by Repubblica)",
+   "words": "on December 30 we detected unauthorized access to one of the bank's information systems; some customer data was acquired"
+  },
+  "kyc_test": {
+   "covered": "Bank: must identify its customers by law",
+   "ids": "ID document number and tax code, with the name",
+   "by": "Banca Mediolanum, in its email to customers"
+  }
+ },
+ {
+  "name": "Banca Ifis",
+  "country": "Italy",
+  "disclosed": "2027-01-01",
+  "records": null,
+  "what": "Personal and contact details",
+  "source": "https://www.businessonline.it/news/dati-dei-clienti-rubati-a-banca-mediolanum-e-banca-ifis-controlli-in-corso-su-poste-cosa-rischia-chi-ha-un-conto_n90214.html",
+  "bank": true,
+  "rechecked": "2027-01-02",
+  "hack": {
+   "basis": "records exposed",
+   "by": "Banca Ifis, in its notice to customers, as reported by La Repubblica and businessonline.it",
+   "words": "someone got into its systems on December 24 and took customers' personal and contact details"
+  }
  }
 ]
