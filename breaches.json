@@ -1449,10 +1449,11 @@
   "country": "Spain",
   "disclosed": "2026-12-22",
   "records": null,
-  "what": "Some personal data may be affected",
+  "what": "Names, ID numbers and phone numbers may be affected",
   "source": "https://www.zonamovilidad.es/cajamar-kutxabank-sufren-ciberataques-comprometen-datos-personales-clientes",
   "bank": true,
-  "rechecked": "2027-01-01"
+  "rechecked": "2027-01-01",
+  "not_kyc": "Access confirmed, but the bank says only that ID numbers may have been exposed"
  },
  {
   "name": "Citizens Bank",
@@ -2748,6 +2749,53 @@
    "basis": "access stated",
    "by": "Rokinren Bank, which runs the system the labour banks share",
    "words": "traces of unauthorized access from outside were found in the shared loan application system"
+  }
+ },
+ {
+  "name": "ABANCA",
+  "country": "Spain",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Names, phone numbers and email addresses",
+  "source": "https://brechas.es/brecha/abanca-2026-12-30/",
+  "bank": true,
+  "via": "Confirmsign",
+  "rechecked": "2027-01-01",
+  "hack": {
+   "basis": "access stated",
+   "by": "ABANCA, in its email to customers",
+   "words": "unauthorized access to the servers of Confirmsign, a company that certifies electronic communications for the bank"
+  }
+ },
+ {
+  "name": "ABANCA",
+  "country": "Spain",
+  "disclosed": "2026-12-16",
+  "records": 397000,
+  "what": "Card numbers and security codes (total for all Spanish banks)",
+  "source": "https://www.xataka.com/seguridad/unos-bloquean-otros-vigilan-otros-renuevan-que-esta-haciendo-cada-banco-espana-tu-tarjeta-ciberataque-a-redsys",
+  "bank": true,
+  "via": "Redsys",
+  "group": "redsys-spain",
+  "hack": {
+   "basis": "records exposed",
+   "by": "Redsys, and ABANCA in its notice to customers",
+   "words": "Redsys confirmed card details were exposed; ABANCA is telling every affected customer and has switched cards off"
+  }
+ },
+ {
+  "name": "Creditilia",
+  "country": "Spain",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Names, ID numbers, birth dates and bank account numbers",
+  "source": "https://www.creditilia.es/aviso11diciembre/",
+  "kyc": true,
+  "sector": "Loan broker",
+  "kyc_test": {
+   "covered": "Spain's anti-money-laundering law (Law 10/2010, article 2) covers businesses that arrange loans",
+   "ids": "ID number and birth date, with the name",
+   "by": "Creditilia, in its notice of December 11: an unauthorized person had full control of the server and could read the database"
   }
  }
 ]

@@ -145,5 +145,11 @@
   "country": "Argentina",
   "break_in": "unconfirmed",
   "since": "2026-12-31"
+ },
+ {
+  "name": "Confirmsign",
+  "country": "Spain",
+  "break_in": "confirmed",
+  "since": "2026-12-30"
  }
 ]

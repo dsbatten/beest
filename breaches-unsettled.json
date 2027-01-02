@@ -425,5 +425,30 @@
   "last_checked": "2027-01-01",
   "not_kyc": "Already on the KYC table",
   "note": "Its letter of December 21 gives no cause and does not say anyone got in."
+ },
+ {
+  "name": "Unicaja",
+  "country": "Spain",
+  "disclosed": "2026-12-11",
+  "records": null,
+  "what": "Names, tax ID numbers, emails and phone numbers, in an incident at a supplier",
+  "source": "https://brechas.es/brecha/unicaja-2026-12-11/",
+  "bank": true,
+  "via": "a supplier",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "note": "The bank has not said anyone got in, and says it has no evidence that data was stolen"
+ },
+ {
+  "name": "Banco BiG (Spain)",
+  "country": "Spain",
+  "disclosed": "2026-12-30",
+  "records": null,
+  "what": "Some customers' data may be affected, in an incident at a supplier",
+  "source": "https://brechas.es/brecha/bancobig-2026-12-30/",
+  "bank": true,
+  "via": "a supplier",
+  "unsettled_since": "2027-01-01",
+  "last_checked": "2027-01-01"
  }
 ]
