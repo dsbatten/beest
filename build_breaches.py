@@ -332,7 +332,7 @@ def page(kind, entries, today, checked, whole=False):
      "<b>Outages</b> whose cause hasn’t been disclosed.",
      "<b>Leaks by a bank’s own staff.</b>"])}
 <h3 id="bitcoin">The Bitcoin network</h3>
-<p>The Bitcoin network was last hacked on August 15, 2010, when someone used <a href="https://decrypt.co/39750/184-billion-bitcoin-anonymous-creator" target="_blank" rel="noopener">a flaw in the code</a> to create 184 billion bitcoin. Developers released a fix within five hours, and the extra coins were erased. Thefts from exchanges are hacks of those companies, and the Bitcoin network kept running through each one.</p>
+<p>The Bitcoin network was last hacked on August 15, 2010, when someone used <a href="https://decrypt.co/39750/184-billion-bitcoin-anonymous-creator" target="_blank" rel="noopener">a flaw in the code</a> to create additional bitcoin. Developers released a fix within five hours, and the additional coins were erased. Thefts of bitcoin since then have come through hacks of wallets and exchanges. The Bitcoin network itself has not been hacked again. It is the same when a thief empties an ATM: the machine was broken into, and the dollar still works.</p>
 <h3 id="unsettled">When a bank doesn’t say whether anyone got in</h3>
 <p>Some banks confirm an attack and shut a service, and don’t say whether the attackers gained access. Those banks aren’t in the table. We add a bank only once a hack is confirmed. We take three steps with each unsettled case:</p>
 <ol><li>We read the bank’s own statement, and any notice from its regulator, its supplier or a stock exchange.</li>

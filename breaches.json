@@ -3099,5 +3099,22 @@
    "ids": "ID document details and links to photos of the documents",
    "by": "Bits of Gold's notice to customers"
   }
+ },
+ {
+  "name": "Eurizon",
+  "country": "Italy",
+  "disclosed": "2026-12-16",
+  "records": null,
+  "what": "Names, tax codes, birth dates and addresses",
+  "source": "https://www.eurizoncapital.com/-/media/Project/Eurizon/EurizonPortals/EurizonPortal/Files/Footer/Allegato-avviso_20261215.pdf",
+  "via": "Xchanging Italy",
+  "kyc": true,
+  "sector": "Asset manager",
+  "rechecked": "2027-01-02",
+  "kyc_test": {
+   "covered": "Fund manager, which must identify its customers",
+   "ids": "birth date and tax code, with the name",
+   "by": "Eurizon's notice to customers under article 34 of the GDPR, dated December 2026: data taken at a sub-supplier, which Reuters names as Xchanging Italy"
+  }
  }
 ]
